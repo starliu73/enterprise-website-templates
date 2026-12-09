@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>沃丰农业 · 大米与杂粮种植供应</title>
+<style>
+  :root{
+    --olive:#5a6b2b; --olive-2:#3f4d1d; --straw:#d9b44a; --straw-2:#f3e6c2;
+    --bg:#f7f4ea; --ink:#2c2e21; --ink-2:#6e7158; --line:#e2ddcc;
+    --font:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:#fff;color:var(--ink);font-family:var(--font);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+
+  header{position:fixed;top:0;left:0;right:0;z-index:50;transition:.3s;background:rgba(255,255,250,.94);backdrop-filter:blur(12px)}
+  header.sc{border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--olive-2)}
+  .logo i{width:34px;height:34px;border-radius:50%;background:var(--olive);color:#fff;display:grid;place-items:center;font-style:normal;font-size:15px}
+  .nl{display:flex;gap:30px;font-size:13.5px;color:var(--ink-2)}
+  .nl a:hover{color:var(--olive-2)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:99px;font-size:13.5px;font-weight:600;cursor:pointer;border:none;transition:.25s;font-family:var(--font)}
+  .bo2{background:var(--olive);color:#fff}
+  .bo2:hover{background:var(--olive-2);transform:translateY(-1px)}
+  .bs2{background:var(--straw);color:#3d3113}
+  .bs2:hover{background:#e6c65e;transform:translateY(-1px)}
+  .bd2{border:1px solid #cccfae;color:var(--olive-2);background:#fff}
+  .bd2:hover{background:var(--bg)}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+  .burger span{width:22px;height:2px;background:var(--ink)}
+
+  /* HERO */
+  .hero{padding:124px 0 70px;background:linear-gradient(180deg,#f0eccb,#fff)}
+  .hg{display:grid;grid-template-columns:1.02fr .98fr;gap:54px;align-items:center}
+  .kick{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;font-weight:700;color:var(--olive-2);background:#fff;border:1px solid var(--line);padding:7px 15px;border-radius:99px}
+  h1{font-size:clamp(31px,4.5vw,54px);line-height:1.2;letter-spacing:-.025em;font-weight:800;margin-top:22px}
+  h1 em{font-style:normal;color:var(--olive)}
+  .hsub{margin-top:20px;font-size:15px;color:var(--ink-2);max-width:440px;line-height:1.9}
+  .hact{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+  .hps{display:flex;gap:34px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line);flex-wrap:wrap}
+  .hp b{font-size:26px;font-weight:800;color:var(--olive-2);display:block;line-height:1.1}
+  .hp b i{font-size:12px;font-style:normal;color:var(--straw)}
+  .hp span{font-size:11.5px;color:var(--ink-2)}
+
+  /* TRACE CARD */
+  .trace{background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:0 36px 70px -56px rgba(63,77,29,.5)}
+  .trace h3{font-size:16px;color:var(--olive-2)}
+  .trace .hint{font-size:12px;color:var(--ink-2);margin:4px 0 18px}
+  .trace .tb{display:flex;gap:8px}
+  .trace input{flex:1;border:1px solid #d9d4c0;border-radius:99px;background:#fdfcf7;padding:12px 18px;font-size:13.5px;font-family:var(--font);outline:none}
+  .trace input:focus{border-color:var(--olive);box-shadow:0 0 0 3px rgba(90,107,43,.08)}
+  .trace .res{display:none;margin-top:18px;border:1px dashed var(--line);border-radius:14px;padding:18px 20px;font-size:13px}
+  .trace .res.on{display:block}
+  .trace .res .tagline{display:inline-block;font-size:10.5px;background:var(--straw-2);color:var(--olive-2);padding:3px 10px;border-radius:99px;font-weight:700;margin-bottom:12px}
+  .trace .res .grid-t{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-bottom:14px}
+  .trace .res .grid-t b{display:block;font-size:11px;color:var(--ink-2);margin-bottom:2px}
+  .trace .res .foot{font-size:11.5px;color:var(--ink-2);border-top:1px solid var(--line);padding-top:12px;line-height:1.8}
+
+  section{padding:96px 0}
+  .sh{max-width:630px;margin-bottom:48px}
+  .stag{font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--olive);display:block;margin-bottom:13px}
+  h2{font-size:clamp(25px,3.4vw,40px);line-height:1.25;letter-spacing:-.02em;font-weight:800;color:var(--olive-2)}
+  .sdesc{margin-top:14px;color:var(--ink-2);font-size:14.5px}
+
+  /* PRODUCTS */
+  .pgrid2{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .pr2{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;transition:.3s}
+  .pr2:hover{transform:translateY(-5px);box-shadow:0 26px 48px -40px rgba(63,77,29,.5)}
+  .pr2 .img2{aspect-ratio:1/1;background:linear-gradient(160deg,var(--straw-2),#e8d9a8);display:grid;place-items:center;position:relative}
+  .pr2 .img2 svg{width:58%}
+  .pr2 .img2 .tb{position:absolute;bottom:12px;right:12px;font-size:9.5px;background:rgba(255,255,255,.9);padding:4px 9px;border-radius:99px;color:var(--olive-2);font-weight:700}
+  .pr2 .in{padding:20px 20px 22px}
+  .pr2 .in h3{font-size:15.5px}
+  .pr2 .in .spec{font-size:11.8px;color:var(--ink-2);margin-top:4px}
+  .pr2 .in .row{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding-top:13px;border-top:1px dashed var(--line)}
+  .pr2 .in .row b{color:var(--olive-2);font-weight:800;font-size:16px}
+  .pr2 .in .row i{font-style:normal;font-size:10.5px;color:var(--ink-2)}
+
+  /* BASES */
+  .bases{background:var(--olive-2);color:#fff;padding:96px 0}
+  .bases h2{color:#fff}
+  .bases .stag{color:var(--straw)}
+  .bases .sdesc{color:#b9c49a}
+  .bg5{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:0}
+  .bs3{background:rgba(255,255,255,.05);border:1px solid rgba(217,180,74,.25);border-radius:18px;padding:32px 28px;transition:.3s}
+  .bs3:hover{background:rgba(217,180,74,.12);border-color:rgba(217,180,74,.5)}
+  .bs3 .loc{font-size:11px;letter-spacing:.14em;color:var(--straw);font-weight:700}
+  .bs3 h3{font-size:19px;margin:10px 0 12px}
+  .bs3 p{font-size:12.6px;color:#b9c49a;line-height:1.85}
+  .bs3 .nums2{display:flex;gap:26px;margin-top:20px;padding-top:16px;border-top:1px solid rgba(217,180,74,.2)}
+  .bs3 .nums2 b{display:block;font-size:18px;color:var(--straw)}
+  .bs3 .nums2 span{font-size:10.5px;color:#8f9a75}
+
+  /* WHY */
+  .whys{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .wh{border:1px solid var(--line);border-radius:18px;padding:30px 26px;background:#fff;transition:.3s}
+  .wh:hover{border-color:#c8cf9f;transform:translateY(-4px)}
+  .wh .em{font-size:24px}
+  .wh h3{font-size:16.5px;margin:14px 0 8px}
+  .wh p{font-size:12.8px;color:var(--ink-2);line-height:1.85}
+
+  /* B2B */
+  .cta{padding:0 0 96px}
+  .ctag{display:grid;grid-template-columns:1fr 1.05fr;gap:60px;background:linear-gradient(150deg,var(--bg),#eee8d0);border:1px solid #d6d2b8;border-radius:26px;padding:56px;align-items:start}
+  .cta h2{font-size:clamp(24px,3vw,36px)}
+  .clist{margin-top:26px;display:grid;gap:13px;font-size:13.5px;color:var(--ink-2)}
+  .clist div{display:flex;gap:10px}
+  .clist div:before{content:"✓";color:var(--olive);font-weight:800}
+  .cinfo{margin-top:26px;display:grid;gap:7px;font-size:13px;color:var(--ink-2)}
+  .form{background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:0 30px 60px -52px rgba(63,77,29,.55)}
+  .form h3{font-size:17px;color:var(--olive-2)}
+  .form .hint{font-size:12px;color:var(--ink-2);margin:4px 0 18px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .f{margin-bottom:12px}
+  .f label{display:block;font-size:11.5px;color:var(--ink-2);margin-bottom:6px}
+  .f input,.f select,.f textarea{width:100%;border:1px solid #d9d4c0;background:#fffef9;border-radius:10px;padding:11px 13px;font-size:13.5px;font-family:var(--font);color:var(--ink);outline:none;transition:.2s}
+  .f input:focus,.f select:focus,.f textarea:focus{border-color:var(--olive);box-shadow:0 0 0 3px rgba(90,107,43,.1)}
+  .f textarea{min-height:64px;resize:vertical}
+  .form .bs2{width:100%;justify-content:center;padding:13px;margin-top:6px}
+  .ok{display:none;margin-top:12px;font-size:12.5px;color:var(--olive-2);background:var(--straw-2);padding:10px 13px;border-radius:9px}
+  .note{font-size:10.5px;color:#a8a287;margin-top:10px;line-height:1.6}
+
+  footer{background:#262e17;color:#a3ac8c;padding:50px 0 24px;font-size:13px}
+  .fg{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:38px;padding-bottom:34px}
+  footer h5{color:#e6e9d3;font-size:12.5px;margin-bottom:13px}
+  footer ul{list-style:none;display:grid;gap:8px;font-size:12.5px}
+  footer a:hover{color:var(--straw)}
+  .fc{border-top:1px solid rgba(255,255,255,.1);padding-top:18px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:10.5px;color:#767f5f}
+
+  .rv{opacity:0;transform:translateY(26px);transition:.85s cubic-bezier(.2,.7,.3,1)}
+  .rv.in{opacity:1;transform:none}
+
+  @media(max-width:1000px){
+    .hg,.ctag{grid-template-columns:1fr;gap:44px}
+    .trace{max-width:480px;margin:0 auto}
+    .pgrid2{grid-template-columns:1fr 1fr}
+    .bg5,.whys{grid-template-columns:1fr}
+    .fg{grid-template-columns:1fr 1fr}
+    .ctag{padding:36px 26px}
+  }
+  @media(max-width:720px){
+    .nl{display:none}
+    .burger{display:flex}
+    .nl.open{display:flex;position:absolute;top:78px;left:0;right:0;background:#fff;flex-direction:column;gap:0;padding:6px 28px 18px;border-bottom:1px solid var(--line)}
+    .nl.open a{padding:13px 0;border-bottom:1px solid var(--line)}
+    nav>.btn{display:none}
+    .hero{padding-top:112px}
+    section{padding:66px 0}
+    .pgrid2,.row2,.fg{grid-template-columns:1fr}
+    .trace .res .grid-t{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header id="hd">
+  <nav class="wrap">
+    <a class="logo" href="#"><i>沃</i>沃丰农业</a>
+    <div class="nl" id="nl">
+      <a href="#prod2">产品</a>
+      <a href="#bases">种植基地</a>
+      <a href="#why">为什么选我们</a>
+      <a href="#cta11">B2B 合作</a>
+    </div>
+    <button class="btn bs2" onclick="document.getElementById('cta11').scrollIntoView({behavior:'smooth'})">大宗采购洽谈</button>
+    <div class="burger" onclick="document.getElementById('nl').classList.toggle('open')"><span></span><span></span><span></span></div>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="wrap hg">
+    <div>
+      <span class="kick">自建基地 4.2 万亩 · 批批可溯源</span>
+      <h1>每一粒米，<br><em>有名字有来处</em></h1>
+      <p class="hsub">沃丰在东北与苏北自建四个种植基地，从选种、田间管理到入库加工全程自营。扫包装上的溯源码，能看到这袋米是哪块地、哪一天收的。</p>
+      <div class="hact">
+        <button class="btn bo2" onclick="document.getElementById('cta11').scrollIntoView({behavior:'smooth'})">批发 / 团购询价 →</button>
+        <a class="btn bd2" href="#prod2">看看产品</a>
+      </div>
+      <div class="hps">
+        <div class="hp"><b>4.2<i>万亩</i></b><span>自营基地</span></div>
+        <div class="hp"><b>128<i>个</i></b><span>合作农户</span></div>
+        <div class="hp"><b>26<i>道</i></b><span>质检工序</span></div>
+        <div class="hp"><b>12<i>年</i></b><span>基地运营</span></div>
+      </div>
+    </div>
+    <div class="trace rv">
+      <h3>扫码溯源演示</h3>
+      <p class="hint">输入包装袋上的溯源码（示例：WF2026-A2-0817）</p>
+      <div class="tb">
+        <input id="tcode" placeholder="如 WF2026-A2-0817">
+        <button class="btn bs2" onclick="doTrace()">查一查</button>
+      </div>
+      <div class="res" id="tres">
+        <span class="tagline">✔ 溯源核验通过</span>
+        <div class="grid-t">
+          <div><b>产品</b>五常长粒香米 5kg</div>
+          <div><b>批次</b>2026-A2（第 0817 段）</div>
+          <div><b>种植基地</b>黑龙江五常 · 2 号基地</div>
+          <div><b>收获日期</b>2026 年 10 月 12 日</div>
+          <div><b>加工日期</b>2026 年 10 月 28 日</div>
+          <div><b>农残检测</b>合格 · 报告编号 C2026-00817</div>
+        </div>
+        <div class="foot">🌾 生育期记录：4 月 18 日播种 · 6 月 2 日插秧 · 9 月 20 日齐穗。灌溉水源为拉林河上游。本页为演示数据。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="prod2">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="stag">PRODUCTS / 产品</span>
+      <h2>米、面、杂粮、干货</h2>
+      <p class="sdesc">包装上有什么，袋子里就有什么：产地、品种、加工日期全部上标。</p>
+    </div>
+    <div class="pgrid2">
+      <div class="pr2 rv">
+        <div class="img2"><span class="tb">溯源码上袋</span>
+          <svg viewBox="0 0 200 200"><rect x="46" y="70" width="108" height="84" rx="6" fill="#d9b44a" opacity=".65"/><rect x="58" y="52" width="84" height="20" fill="#a8863a" opacity=".5"/><g fill="#fff" opacity=".75"><ellipse cx="84" cy="122" rx="8" ry="13"/><ellipse cx="104" cy="126" rx="8" ry="13"/><ellipse cx="124" cy="122" rx="8" ry="13"/></g></svg>
+        </div>
+        <div class="in"><h3>五常长粒香米</h3><div class="spec">5kg / 袋 · 一季稻</div><div class="row"><b>¥68</b><i>基地直发</i></div></div>
+      </div>
+      <div class="pr2 rv">
+        <div class="img2"><span class="tb">当年新麦</span>
+          <svg viewBox="0 0 200 200"><rect x="52" y="60" width="96" height="100" rx="8" fill="#c9a961" opacity=".6"/><path d="M52 92c30-12 66-12 96 0" stroke="#a8863a" stroke-width="4" fill="none"/><g stroke="#8f7433" stroke-width="3" fill="none"><path d="M70 130q14-18 0-34M100 130q14-18 0-34M130 130q14-18 0-34"/></g></svg>
+        </div>
+        <div class="in"><h3>石磨全麦粉</h3><div class="spec">2.5kg / 袋 · 低温石磨</div><div class="row"><b>¥32</b><i>低筋 / 全麦可选</i></div></div>
+      </div>
+      <div class="pr2 rv">
+        <div class="img2"><span class="tb">当季杂粮</span>
+          <svg viewBox="0 0 200 200"><g fill="#8f7433" opacity=".7"><ellipse cx="70" cy="80" rx="11" ry="7" transform="rotate(-14 70 80)"/><ellipse cx="132" cy="70" rx="11" ry="7" transform="rotate(12 132 70)"/><ellipse cx="96" cy="118" rx="11" ry="7" transform="rotate(-4 96 118)"/><ellipse cx="150" cy="128" rx="11" ry="7" transform="rotate(20 150 128)"/></g><circle cx="60" cy="150" r="10" fill="#5a6b2b" opacity=".5"/><circle cx="128" cy="160" r="10" fill="#5a6b2b" opacity=".5"/></svg>
+        </div>
+        <div class="in"><h3>五色杂粮礼盒</h3><div class="spec">2kg / 盒 · 黄豆小米等</div><div class="row"><b>¥78</b><i>年节礼盒</i></div></div>
+      </div>
+      <div class="pr2 rv">
+        <div class="img2"><span class="tb">低温烘干</span>
+          <svg viewBox="0 0 200 200"><g stroke="#8f7433" stroke-width="3" fill="none"><path d="M70 60v22l-8 10 8 12-8 12 8 14v18M100 60v22l-8 10 8 12-8 12 8 14v18M130 60v22l-8 10 8 12-8 12 8 14v18"/></g><rect x="46" y="44" width="108" height="6" rx="3" fill="#a8863a" opacity=".6"/></svg>
+        </div>
+        <div class="in"><h3>干香菇 250g</h3><div class="spec">椴木菇 · 厚肉</div><div class="row"><b>¥45</i></b><i>泡发率高</i></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="bases" class="bases">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="stag">BASES / 种植基地</span>
+      <h2>三个基地，三种水土</h2>
+      <p class="sdesc">不是签收购协议那种"合作基地"，是自营土地 + 常驻农艺师。</p>
+    </div>
+    <div class="bg5">
+      <div class="bs3 rv">
+        <div class="loc">黑龙江 · 五常</div>
+        <h3>2 号水稻基地</h3>
+        <p>拉林河灌溉，一季稻，基地面积 1.8 万亩，配套日处理 300 吨的稻米加工线。</p>
+        <div class="nums2"><div><b>1.8万亩</b><span>水稻</span></div><div><b>300吨/日</b><span>加工能力</span></div></div>
+      </div>
+      <div class="bs3 rv">
+        <div class="loc">苏北 · 盐城</div>
+        <h3>6 号麦豆基地</h3>
+        <p>弱筋小麦与大豆轮作，1.5 万亩，紧邻自建石磨面粉车间，实现当季新麦现磨。</p>
+        <div class="nums2"><div><b>1.5万亩</b><span>麦豆轮作</span></div><div><b>120吨/日</b><span>制粉能力</span></div></div>
+      </div>
+      <div class="bs3 rv">
+        <div class="loc">云南 · 楚雄</div>
+        <h3>9 号杂粮基地</h3>
+        <p>高原山地杂粮与食用菌，海拔 1900 米，与 128 户农户签订按标准种植的保底收购协议。</p>
+        <div class="nums2"><div><b>9千亩</b><span>山地杂粮</span></div><div><b>128户</b><span>合作农户</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="stag">WHY US / 为什么</span>
+      <h2>三点，说清楚</h2>
+    </div>
+    <div class="whys">
+      <div class="wh rv"><div class="em">🌾</div><h3>自营基地不掺混</h3><p>一个批次只来自一块地，不收购散户谷子混堆，杜绝"五常米里有外米"。</p></div>
+      <div class="wh rv"><div class="em">🔬</div><h3>批批留样送检</h3><p>每批次留样 90 天，农残与重金属第三方检测，报告编号印在溯源卡上。</p></div>
+      <div class="wh rv"><div class="em">🚛</div><h3>产地直发省中间</h3><p>从加工厂直发商超与食堂，中间不加仓不加手，价格比传统渠道低 12%–18%。</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="cta" id="cta11">
+  <div class="wrap">
+    <div class="ctag rv">
+      <div>
+        <span class="stag">B2B / 大宗合作</span>
+        <h2>商超、食堂、餐饮<br>找源头供应商</h2>
+        <div class="clist">
+          <div>月度固定产能预留，签约客户优先</div>
+          <div>按需分级：餐饮级 / 商超级 / 礼品级</div>
+          <div>支持 OEM 贴牌与定制包装规格</div>
+          <div>提供增值税专用发票与质检批次文件</div>
+        </div>
+        <div class="cinfo">
+          <div>采购热线　400-000-0000（工作日 8:30–17:30）</div>
+          <div>邮箱　supply@example.com</div>
+          <div>地址　黑龙江省哈尔滨市香坊区某路 000 号</div>
+        </div>
+      </div>
+      <form class="form" onsubmit="event.preventDefault();this.querySelector('.ok').style.display='block'">
+        <h3>大宗采购询价</h3>
+        <p class="hint">提交后由销售经理 1 个工作日内联系并出具报价单。</p>
+        <div class="row2">
+          <div class="f"><label>企业名称</label><input required placeholder="如：某某连锁超市有限公司"></div>
+          <div class="f"><label>联系人</label><input required placeholder="姓名"></div>
+        </div>
+        <div class="row2">
+          <div class="f"><label>手机号</label><input required placeholder="用于回电"></div>
+          <div class="f"><label>采购品类</label><select><option>大米</option><option>面粉</option><option>杂粮</option><option>干货</option><option>多品类</option></select></div>
+        </div>
+        <div class="row2">
+          <div class="f"><label>月采购量（约）</label><input placeholder="如 20 吨"></div>
+          <div class="f"><label>合作类型</label><select><option>长期供货</option><option>一次性采购</option><option>OEM 贴牌</option><option>团购 / 福利</option></select></div>
+        </div>
+        <div class="f"><label>补充说明</label><textarea placeholder="规格要求、配送城市、账期要求等"></textarea></div>
+        <button class="btn bs2" type="submit">提交询价 →</button>
+        <div class="ok">✓ 已提交，销售经理会尽快联系你。（演示表单）</div>
+        <p class="note">本页面为农业企业网站演示模板，基地、产能与溯源数据均为示例。</p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div>
+        <a class="logo" href="#" style="color:#e6e9d3"><i>沃</i>沃丰农业</a>
+        <p style="margin-top:14px;font-size:12.5px;color:#8f9a75;max-width:270px;line-height:1.8">自建基地 4.2 万亩，大米杂粮从土地到货架全程自营。</p>
+      </div>
+      <div><h5>产品</h5><ul><li><a href="#prod2">大米</a></li><li><a href="#prod2">面粉</a></li><li><a href="#prod2">杂粮</a></li><li><a href="#prod2">干货</a></li></ul></div>
+      <div><h5>合作</h5><ul><li><a href="#cta11">大宗采购</a></li><li><a href="#cta11">OEM 贴牌</a></li><li><a href="#bases">基地参观</a></li><li><a href="#">礼品定制</a></li></ul></div>
+      <div><h5>联系</h5><ul><li>400-000-0000</li><li>supply@example.com</li><li>哈尔滨 · 香坊区</li></ul></div>
+    </div>
+    <div class="fc"><span>© 2026 沃丰农业发展有限公司　黑 ICP 备 00000000 号</span><span>本页为演示模板 · 溯源数据为示例</span></div>
+  </div>
+</footer>
+
+<script>
+  const hd=document.getElementById('hd');
+  addEventListener('scroll',()=>hd.classList.toggle('sc',scrollY>16));
+  function doTrace(){
+    const v=document.getElementById('tcode').value.trim();
+    if(v){document.getElementById('tres').querySelector('.grid-t div:nth-child(4)').textContent=v;}
+    document.getElementById('tres').classList.add('on');
+  }
+  document.getElementById('tcode').addEventListener('keydown',e=>{if(e.key==='Enter')doTrace()});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+  document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4*70)+'ms';io.observe(el)});
+</script>
+</body>
+</html>

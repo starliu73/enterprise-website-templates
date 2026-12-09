@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>迅链物流 · 合同物流与供应链配送</title>
+<style>
+  :root{
+    --deep:#0d3b45; --deep-2:#082b33; --orange:#ff8a3d; --orange-2:#f2711c;
+    --bg:#f5f8f8; --ink:#0a2830; --ink-2:#5c7480; --line:#dbe7e9;
+    --font:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;
+    --mono:"SFMono-Regular",Consolas,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:#fff;color:var(--ink);font-family:var(--font);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+
+  header{position:fixed;top:0;left:0;right:0;z-index:50;transition:.3s}
+  header.sc{background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--deep);letter-spacing:-.01em}
+  .logo i{width:34px;height:34px;border-radius:8px;background:var(--deep);color:var(--orange);display:grid;place-items:center;font-style:normal}
+  .logo i svg{width:19px;height:19px}
+  .nl{display:flex;gap:30px;font-size:13.5px;color:var(--ink-2)}
+  .nl a:hover{color:var(--deep)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:6px;font-size:13.5px;font-weight:600;cursor:pointer;border:none;transition:.25s;font-family:var(--font)}
+  .bo{background:var(--orange);color:#241100;box-shadow:0 6px 16px -9px rgba(255,138,61,.9)}
+  .bo:hover{background:#ffa15e;transform:translateY(-1px)}
+  .bg{background:var(--deep);color:#fff}
+  .bg:hover{background:#155260}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+  .burger span{width:22px;height:2px;background:var(--ink)}
+
+  /* HERO */
+  .hero{background:var(--deep);color:#fff;padding:130px 0 0;position:relative;overflow:hidden}
+  .hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:52px 52px;mask-image:radial-gradient(ellipse 90% 70% at 60% 20%,#000,transparent 75%)}
+  .hg{position:relative;z-index:2;display:grid;grid-template-columns:1.04fr .96fr;gap:48px;align-items:center;padding-bottom:44px}
+  .kick{display:inline-flex;align-items:center;gap:9px;font-size:11px;letter-spacing:.18em;color:var(--orange);border:1px solid rgba(255,138,61,.4);padding:6px 14px;border-radius:99px}
+  h1{font-size:clamp(33px,4.8vw,58px);line-height:1.15;letter-spacing:-.03em;font-weight:800;margin-top:24px}
+  h1 em{font-style:normal;color:var(--orange)}
+  .hsub{color:#a8c0c6;font-size:15.5px;margin-top:20px;max-width:460px;line-height:1.8}
+  .hmeta{display:flex;gap:42px;margin-top:36px;flex-wrap:wrap}
+  .hm b{display:block;font-size:27px;font-weight:800;line-height:1.1}
+  .hm b i{font-size:12px;color:var(--orange);font-style:normal}
+  .hm span{font-size:11px;color:#8ca7ae;letter-spacing:.05em}
+
+  .netviz{position:relative;aspect-ratio:1/.84;display:grid;place-items:center}
+  .netviz svg{width:100%;height:100%}
+  .nvline{stroke:rgba(168,192,198,.3);stroke-width:1}
+  .nvdash{stroke:var(--orange);stroke-width:1.6;stroke-dasharray:5 9;animation:flow 12s linear infinite}
+  @keyframes flow{to{stroke-dashoffset:-140}}
+  .nvdot{fill:var(--orange)}
+  .nvhub{fill:#0d3b45;stroke:var(--orange);stroke-width:1.6}
+
+  /* QUERY BAR */
+  .qwrap{position:relative;z-index:3;padding-bottom:0}
+  .qbar{background:#fff;border-radius:12px;padding:8px;display:flex;gap:8px;box-shadow:0 30px 60px -30px rgba(0,0,0,.5);margin-bottom:-34px;position:relative;z-index:4}
+  .qbar input{flex:1;border:none;background:#f4f8f8;border-radius:8px;padding:14px 18px;font-size:14px;font-family:var(--font);color:var(--ink);outline:none}
+  .qbar input:focus{background:#eef5f5;box-shadow:0 0 0 2px rgba(255,138,61,.35) inset}
+  .qbar button{border:none;background:var(--orange);color:#241100;padding:0 30px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;transition:.2s;font-family:var(--font)}
+  .qbar button:hover{background:#ffa15e}
+  .qres{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px 26px;margin-top:52px;display:none;box-shadow:0 20px 40px -34px rgba(10,40,48,.5)}
+  .qres.on{display:block;animation:fu .4s ease}
+  @keyframes fu{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .qhead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;flex-wrap:wrap;gap:10px}
+  .qhead b{font-family:var(--mono);font-size:13px;letter-spacing:.04em}
+  .qhead span{font-size:11.5px;background:#fff0e4;color:var(--orange-2);padding:4px 11px;border-radius:99px;font-weight:700}
+  .tline{display:grid;gap:0}
+  .tl2{display:grid;grid-template-columns:18px 1fr auto;gap:16px;padding:0 0 20px;position:relative}
+  .tl2:before{content:"";position:absolute;left:8px;top:14px;bottom:-4px;width:1px;background:var(--line)}
+  .tl2:last-child:before{display:none}
+  .tl2 .d{width:9px;height:9px;border-radius:50%;background:var(--line);margin-top:5px;position:relative;z-index:2;justify-self:center}
+  .tl2.on .d{background:var(--orange);box-shadow:0 0 0 4px rgba(255,138,61,.18)}
+  .tl2 h4{font-size:13.5px;font-weight:600}
+  .tl2 p{font-size:11.5px;color:var(--ink-2);margin-top:2px}
+  .tl2 .t{font-family:var(--mono);font-size:10.5px;color:#9bacb2}
+
+  section{padding:96px 0}
+  .sh{max-width:640px;margin-bottom:48px}
+  .stag{font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--orange-2);display:block;margin-bottom:13px}
+  h2{font-size:clamp(25px,3.3vw,40px);line-height:1.25;letter-spacing:-.025em;font-weight:800;color:var(--deep)}
+  .sdesc{margin-top:14px;color:var(--ink-2);font-size:14.5px}
+
+  /* PRODUCTS */
+  .prg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .pr{border:1px solid var(--line);border-radius:14px;padding:32px 28px;transition:.3s;background:#fff;position:relative;overflow:hidden}
+  .pr:hover{border-color:#c2dadd;box-shadow:0 28px 50px -38px rgba(13,59,69,.6);transform:translateY(-4px)}
+  .pr.feat{background:var(--deep);color:#fff;border-color:var(--deep)}
+  .pr.feat .sd{color:#a8c0c6}
+  .pr .tg{position:absolute;top:18px;right:18px;font-size:10px;background:rgba(255,138,61,.16);color:var(--orange);padding:3px 9px;border-radius:99px;font-weight:700}
+  .pr h3{font-size:20px;font-weight:800;margin-bottom:6px}
+  .pr .sd{font-size:12.5px;color:var(--ink-2)}
+  .pr .tm{font-size:34px;font-weight:800;letter-spacing:-.03em;margin:20px 0 2px;color:var(--orange)}
+  .pr .tm i{font-size:13px;font-style:normal;color:inherit;opacity:.7}
+  .pr ul{list-style:none;margin:22px 0 0;display:grid;gap:10px;font-size:12.5px;opacity:.9}
+  .pr ul li{display:flex;gap:8px;align-items:flex-start}
+  .pr ul li:before{content:"·";color:var(--orange);font-weight:900;font-size:18px;line-height:1}
+
+  /* NUMBERS */
+  .nums{background:var(--bg);border-block:1px solid var(--line)}
+  .ng{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .n2{background:#fff;padding:32px 26px}
+  .n2 b{font-size:34px;font-weight:800;color:var(--deep);letter-spacing:-.03em;line-height:1;display:block}
+  .n2 b i{font-size:13px;color:var(--orange-2);font-style:normal}
+  .n2 span{font-size:11.5px;color:var(--ink-2);display:block;margin-top:9px}
+
+  /* COVERAGE */
+  .cg{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+  .cities{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .ci2{border:1px solid var(--line);border-radius:9px;padding:13px 14px;font-size:12.5px;display:flex;justify-content:space-between;align-items:center;background:#fff}
+  .ci2 b{font-size:10px;color:var(--orange-2);font-weight:700}
+  .ci2 span{font-weight:500}
+
+  /* INDUSTRIES */
+  .ind{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .id{border:1px solid var(--line);border-radius:12px;padding:26px 22px;text-align:center;transition:.25s;background:#fff}
+  .id:hover{border-color:var(--orange);background:#fffaf6}
+  .id .e{font-size:26px;line-height:1;margin-bottom:14px}
+  .id h4{font-size:14.5px;font-weight:700}
+  .id p{font-size:11.5px;color:var(--ink-2);margin-top:6px;line-height:1.6}
+
+  /* CTA */
+  .cta{background:linear-gradient(135deg,#0d3b45,#082b33 65%,#0a3540);color:#fff;padding:88px 0}
+  .ctag{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+  .cta h2{color:#fff}
+  .cta .sdesc{color:#9db6bc}
+  .clist{margin-top:30px;display:grid;gap:14px;font-size:13.5px;color:#c6d9dd}
+  .clist div{display:flex;gap:10px;align-items:circle}
+  .clist div:before{content:"→";color:var(--orange);font-weight:700}
+  .cf{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:32px;backdrop-filter:blur(6px)}
+  .cf h3{font-size:16.5px;margin-bottom:4px}
+  .cf p{font-size:12px;color:#9db6bc;margin-bottom:20px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .f{margin-bottom:12px}
+  .f label{display:block;font-size:11px;color:#9db6bc;margin-bottom:6px}
+  .f input,.f select,.f textarea{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:8px;padding:11px 13px;color:#fff;font-size:13.5px;font-family:var(--font);outline:none;transition:.2s}
+  .f input::placeholder,.f textarea::placeholder{color:#7e979e}
+  .f input:focus,.f select:focus,.f textarea:focus{border-color:var(--orange);background:rgba(255,255,255,.1)}
+  .f select option{color:#0a2830}
+  .f textarea{min-height:70px;resize:vertical}
+  .cf button{width:100%;justify-content:center;padding:14px;margin-top:6px}
+  .ok{display:none;margin-top:12px;font-size:12px;color:#ffc79e}
+
+  footer{background:#06222a;color:#8aa4ab;padding:48px 0 24px;font-size:13px}
+  .fg{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:38px;padding-bottom:34px}
+  footer h5{color:#fff;font-size:12.5px;margin-bottom:12px}
+  footer ul{list-style:none;display:grid;gap:8px;font-size:12.5px}
+  footer a:hover{color:var(--orange)}
+  .fc{border-top:1px solid rgba(255,255,255,.1);padding-top:18px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:10.5px;color:#638086}
+
+  .rv{opacity:0;transform:translateY(24px);transition:.8s cubic-bezier(.2,.7,.3,1)}
+  .rv.in{opacity:1;transform:none}
+
+  @media(max-width:1000px){
+    .hg,.cg,.ctag{grid-template-columns:1fr;gap:40px}
+    .netviz{max-width:440px;margin:0 auto;order:-1}
+    .prg{grid-template-columns:1fr}
+    .ng{grid-template-columns:1fr 1fr}
+    .ind{grid-template-columns:1fr 1fr}
+    .fg{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:720px){
+    .nl{display:none}
+    .burger{display:flex}
+    .nl.open{display:flex;position:absolute;top:78px;left:0;right:0;background:#fff;flex-direction:column;gap:0;padding:6px 28px 18px;border-bottom:1px solid var(--line)}
+    .nl.open a{padding:13px 0;border-bottom:1px solid var(--line)}
+    nav>.btn{display:none}
+    .hero{padding-top:112px}
+    section{padding:66px 0}
+    .qbar{flex-direction:column}
+    .qbar button{padding:13px}
+    .cities,.row2,.ind,.fg{grid-template-columns:1fr}
+    .ng{grid-template-columns:1fr}
+    .hmeta{gap:26px}
+  }
+</style>
+</head>
+<body>
+
+<header id="hd">
+  <nav class="wrap">
+    <a class="logo" href="#"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 3h13v13H1z"/><path d="M14 8h4l3 3v5h-7"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="17.5" cy="18.5" r="2"/></svg></i>迅链物流</a>
+    <div class="nl" id="nl">
+      <a href="#prod">时效产品</a>
+      <a href="#cover">网络覆盖</a>
+      <a href="#ind">行业方案</a>
+      <a href="#cta">合作咨询</a>
+    </div>
+    <button class="btn bo" onclick="document.querySelector('#q').focus()">查询运单</button>
+    <div class="burger" onclick="document.getElementById('nl').classList.toggle('open')"><span></span><span></span><span></span></div>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="wrap hg">
+    <div>
+      <span class="kick">CONTRACT LOGISTICS · 全国 168 城</span>
+      <h1>说好几点到，<br>就<em>几点到</em>。</h1>
+      <p class="hsub">迅链为制造、零售与电商企业提供干线运输、仓配一体与末端配送。自有车队 + 分拨网络，全程可视，异常主动预警。</p>
+      <div class="hmeta">
+        <div class="hm"><b>168<i>城</i></b><span>直达城市</span></div>
+        <div class="hm"><b>99.2<i>%</i></b><span>准时率</span></div>
+        <div class="hm"><b>72<i>个</i></b><span>分拨中心</span></div>
+        <div class="hm"><b>4,800<i>台</i></b><span>自有车辆</span></div>
+      </div>
+    </div>
+    <div class="netviz">
+      <svg viewBox="0 0 460 390">
+        <g class="nvline">
+          <line x1="60" y1="300" x2="200" y2="180"/><line x1="200" y1="180" x2="380" y2="120"/>
+          <line x1="200" y1="180" x2="330" y2="290"/><line x1="60" y1="300" x2="150" y2="330"/>
+          <line x1="380" y1="120" x2="330" y2="290"/><line x1="150" y1="330" x2="330" y2="290"/>
+          <line x1="140" y1="80" x2="200" y2="180"/><line x1="140" y1="80" x2="380" y2="120"/>
+        </g>
+        <path class="nvdash" d="M60 300 L200 180 L380 120"/>
+        <path class="nvdash" style="animation-delay:-4s" d="M140 80 L200 180 L330 290"/>
+        <g>
+          <circle class="nvhub" cx="200" cy="180" r="12"/>
+          <circle cx="200" cy="180" r="4" fill="#ff8a3d"/>
+          <circle class="nvdot" cx="60" cy="300" r="6"/><circle class="nvdot" cx="380" cy="120" r="6"/>
+          <circle class="nvdot" cx="330" cy="290" r="6"/><circle class="nvdot" cx="150" cy="330" r="6"/>
+          <circle class="nvdot" cx="140" cy="80" r="6"/>
+        </g>
+        <g fill="#8ca7ae" font-size="9" font-family="Arial">
+          <text x="40" y="322">成都</text><text x="366" y="108">上海</text><text x="340" y="312">广州</text>
+          <text x="120" y="350">昆明</text><text x="112" y="70">北京</text><text x="210" y="176">武汉</text>
+        </g>
+        <circle cx="200" cy="180" r="70" fill="none" stroke="rgba(255,138,61,.18)" stroke-width="1"/>
+        <circle cx="200" cy="180" r="110" fill="none" stroke="rgba(255,138,61,.1)" stroke-width="1"/>
+      </svg>
+    </div>
+  </div>
+  <div class="wrap qwrap">
+    <div class="qbar">
+      <input id="q" placeholder="输入运单号查询，例如 XL20261207001">
+      <button onclick="track()">立即查询</button>
+    </div>
+    <div class="qres" id="res">
+      <div class="qhead"><b id="qno">XL20261207001</b><span>运输中 · 预计明日送达</span></div>
+      <div class="tline">
+        <div class="tl2 on"><div class="d"></div><div><h4>已到达上海分拨中心</h4><p>正在分拣，下一站：徐汇营业部</p></div><div class="t">12-07 06:41</div></div>
+        <div class="tl2 on"><div class="d"></div><div><h4>干线运输中</h4><p>杭州 → 上海　车牌 沪A·88888</p></div><div class="t">12-06 22:10</div></div>
+        <div class="tl2 on"><div class="d"></div><div><h4>已从杭州分拨中心发出</h4><p>装载完成，共 186 件</p></div><div class="t">12-06 18:26</div></div>
+        <div class="tl2"><div class="d"></div><div><h4>已揽收</h4><p>杭州市余杭区仓前营业部</p></div><div class="t">12-06 14:03</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="prod" style="padding-top:130px">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="stag">SERVICE / 时效产品</span>
+      <h2>按你的承诺时间选产品</h2>
+      <p class="sdesc">所有产品均含全程轨迹、签收回传与异常通知，可按月结算。</p>
+    </div>
+    <div class="prg">
+      <div class="pr rv">
+        <h3>即日达</h3><p class="sd">同城及 300 公里内，当日 24:00 前送达</p>
+        <div class="tm">8<i>小时</i></div>
+        <ul><li>优先揽收与直发</li><li>专人跟车</li><li>超时按运费 50% 赔付</li><li>适合急件、备件、合同</li></ul>
+      </div>
+      <div class="pr feat rv">
+        <div class="tg">主力产品</div>
+        <h3>次日达</h3><p class="sd">全国 168 城次日 18:00 前送达</p>
+        <div class="tm">24<i>小时</i></div>
+        <ul><li>夜间干线 + 早班分拨</li><li>签收回传实时推送</li><li>超时次日免运费</li><li>适合电商、门店补货</li></ul>
+      </div>
+      <div class="pr rv">
+        <h3>经济仓配</h3><p class="sd">仓配一体，2–4 日达，按件计费</p>
+        <div class="tm">3<i>日</i></div>
+        <ul><li>入仓、库存、拣配一体</li><li>支持多平台订单对接</li><li>退货逆向处理</li><li>适合大批量与长尾 SKU</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="nums" id="cover">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="stag">NETWORK / 网络覆盖</span>
+      <h2>72 个分拨中心，织成一张网</h2>
+    </div>
+    <div class="ng">
+      <div class="n2"><b>168<i>城</i></b><span>直达城市</span></div>
+      <div class="n2"><b>72<i>个</i></b><span>分拨中心</span></div>
+      <div class="n2"><b>4,800<i>台</i></b><span>自有车辆</span></div>
+      <div class="n2"><b>26<i>万㎡</i></b><span>仓储面积</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap cg">
+    <div class="rv">
+      <span class="stag">HUBS / 核心枢纽</span>
+      <h2>七个区域枢纽，覆盖全国</h2>
+      <p class="sdesc">每个枢纽配置自动分拣线与 24 小时客服，支撑跨区次日达。</p>
+      <p style="font-size:12.5px;color:var(--ink-2);margin-top:20px;line-height:1.9">支持整车、零担、快递、仓配多种模式组合。可提供专属客户经理与月度运营报告。</p>
+    </div>
+    <div>
+      <div class="cities">
+        <div class="ci2 rv"><span>上海</span><b>枢纽</b></div>
+        <div class="ci2 rv"><span>北京</span><b>枢纽</b></div>
+        <div class="ci2 rv"><span>广州</span><b>枢纽</b></div>
+        <div class="ci2 rv"><span>成都</span><b>枢纽</b></div>
+        <div class="ci2 rv"><span>武汉</span><b>枢纽</b></div>
+        <div class="ci2 rv"><span>西安</span><b>枢纽</b></div>
+        <div class="ci2 rv"><span>沈阳</span><b>枢纽</b></div>
+        <div class="ci2 rv"><span>杭州</span><b>分拨</b></div>
+        <div class="ci2 rv"><span>南京</span><b>分拨</b></div>
+        <div class="ci2 rv"><span>苏州</span><b>分拨</b></div>
+        <div class="ci2 rv"><span>深圳</span><b>分拨</b></div>
+        <div class="ci2 rv"><span>东莞</span><b>分拨</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ind" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="stag">INDUSTRIES / 行业方案</span>
+      <h2>不同行业，不同的“准时”</h2>
+    </div>
+    <div class="ind">
+      <div class="id rv"><div class="e">🏭</div><h4>制造业</h4><p>JIT 上线配送、VMI 库存管理、厂内循环取货。</p></div>
+      <div class="id rv"><div class="e">🛒</div><h4>零售连锁</h4><p>门店补货、生鲜冷链、退货集中处理。</p></div>
+      <div class="id rv"><div class="e">📦</div><h4>电商</h4><p>大促爆量应对、多平台订单对接、逆向物流。</p></div>
+      <div class="id rv"><div class="e">💊</div><h4>医药健康</h4><p>GSP 合规运输、温控记录、批号追溯。</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="cta" id="cta">
+  <div class="wrap ctag">
+    <div class="rv">
+      <span class="stag" style="color:var(--orange)">CONTACT / 合作</span>
+      <h2>先算一笔运费账，<br>再谈合作。</h2>
+      <p class="sdesc">提供近三个月的发货数据，我们可以给出线路优化建议与预估降本幅度。</p>
+      <div class="clist">
+        <div>免费线路诊断与报价</div>
+        <div>可先试运行一条线路</div>
+        <div>支持月结与对公结算</div>
+        <div>专属客户经理 1 对 1</div>
+      </div>
+    </div>
+    <div class="cf rv">
+      <h3>获取运费报价</h3>
+      <p>1 个工作日内由客户经理联系</p>
+      <form onsubmit="event.preventDefault();this.querySelector('.ok').style.display='block'">
+        <div class="row2">
+          <div class="f"><label>公司名称</label><input required placeholder="公司全称"></div>
+          <div class="f"><label>联系人</label><input required placeholder="姓名"></div>
+        </div>
+        <div class="row2">
+          <div class="f"><label>手机号</label><input required placeholder="便于回电"></div>
+          <div class="f"><label>月发货量</label><select><option>500 件以内</option><option>500–2000 件</option><option>2000–1 万件</option><option>1 万件以上</option></select></div>
+        </div>
+        <div class="row2">
+          <div class="f"><label>主要线路</label><input placeholder="如：杭州 → 上海"></div>
+          <div class="f"><label>货品类型</label><select><option>普货</option><option>冷链</option><option>大件</option><option>医药</option><option>其他</option></select></div>
+        </div>
+        <div class="f"><label>补充说明</label><textarea placeholder="时效要求、结算方式等"></textarea></div>
+        <button class="btn bo" type="submit">提交需求 →</button>
+        <div class="ok">✓ 已提交，客户经理会尽快联系你。（演示表单）</div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div>
+        <a class="logo" href="#" style="color:#fff"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 3h13v13H1z"/><path d="M14 8h4l3 3v5h-7"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="17.5" cy="18.5" r="2"/></svg></i>迅链物流</a>
+        <p style="margin-top:14px;font-size:12.5px;color:#7d979e;max-width:260px;line-height:1.8">合同物流与供应链配送服务商，覆盖全国 168 城，自有车队与分拨网络。</p>
+      </div>
+      <div><h5>服务</h5><ul><li><a href="#prod">时效产品</a></li><li><a href="#cover">仓配一体</a></li><li><a href="#ind">行业方案</a></li><li><a href="#">运单查询</a></li></ul></div>
+      <div><h5>关于</h5><ul><li><a href="#cover">网络覆盖</a></li><li><a href="#">资质与认证</a></li><li><a href="#">新闻动态</a></li><li><a href="#">加入我们</a></li></ul></div>
+      <div><h5>联系</h5><ul><li>400-000-0000</li><li>service@example.com</li><li>杭州市余杭区仓前路 000 号</li></ul></div>
+    </div>
+    <div class="fc"><span>© 2026 迅链物流科技有限公司　浙 ICP 备 00000000 号</span><span>本页为演示模板 · 运单轨迹为模拟数据</span></div>
+  </div>
+</footer>
+
+<script>
+  const hd=document.getElementById('hd');
+  addEventListener('scroll',()=>hd.classList.toggle('sc',scrollY>16));
+  function track(){
+    const v=document.getElementById('q').value.trim();
+    const res=document.getElementById('res');
+    document.getElementById('qno').textContent=v||'XL20261207001';
+    res.classList.add('on');
+    res.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+  document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter')track()});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+  document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4*60)+'ms';io.observe(el)});
+</script>
+</body>
+</html>

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>青岚环保 · 水气声治理工程总承包</title>
+<style>
+  :root{
+    --green:#1f3d2b; --green-2:#2c5a40; --sage:#a3c98a; --sage-2:#c8e0b8;
+    --bg:#f4f3ec; --ink:#1a241d; --ink-2:#5c6b60; --line:#dfe4d8;
+    --font:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:#fff;color:var(--ink);font-family:var(--font);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+
+  header{position:fixed;top:0;left:0;right:0;z-index:50;transition:.3s;background:rgba(255,255,255,.94);backdrop-filter:blur(12px)}
+  header.sc{border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--green)}
+  .logo i{width:34px;height:34px;border-radius:50%;background:var(--green);color:#d8eccb;display:grid;place-items:center;font-style:normal;font-size:15px}
+  .nl{display:flex;gap:30px;font-size:13.5px;color:var(--ink-2)}
+  .nl a:hover{color:var(--green)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:8px;font-size:13.5px;font-weight:600;cursor:pointer;border:none;transition:.25s;font-family:var(--font)}
+  .bp{background:var(--green);color:#e6f1de}
+  .bp:hover{background:var(--green-2)}
+  .bo{border:1px solid #c2d4c0;color:var(--green);background:#fff}
+  .bo:hover{background:#eef5ea}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+  .burger span{width:22px;height:2px;background:var(--ink)}
+
+  /* HERO */
+  .hero{padding:126px 0 70px;background:linear-gradient(180deg,var(--bg),#fff)}
+  .hg{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .kick{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;font-weight:700;color:var(--green);background:var(--sage-2);padding:7px 15px;border-radius:99px}
+  h1{font-size:clamp(31px,4.4vw,54px);line-height:1.2;letter-spacing:-.03em;font-weight:800;margin-top:22px;color:var(--green)}
+  h1 em{font-style:normal;color:#3f8a5c}
+  .hsub{margin-top:20px;font-size:15px;color:var(--ink-2);max-width:440px;line-height:1.9}
+  .hact{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+  .hkv{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:38px;max-width:430px}
+  .hk{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff}
+  .hk b{font-size:22px;color:var(--green);font-weight:800;display:block;line-height:1.1}
+  .hk b i{font-size:11px;font-style:normal;color:#3f8a5c}
+  .hk span{font-size:11px;color:var(--ink-2)}
+
+  .hfig{background:var(--green);border-radius:22px;padding:34px 32px;color:#e6f1de;position:relative;overflow:hidden}
+  .hfig:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(163,201,138,.16) 1px,transparent 1px);background-size:24px 24px}
+  .hfig .cap{display:flex;justify-content:space-between;font-size:11px;color:#a8c5b0;letter-spacing:.1em;margin-bottom:24px;position:relative;z-index:2}
+  .hfig .cap b{color:#fff}
+  .bars2{display:flex;align-items:flex-end;gap:12px;height:200px;position:relative;z-index:2}
+  .b2{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px}
+  .b2 .bar2{width:100%;background:linear-gradient(180deg,var(--sage),rgba(163,201,138,.15));border-radius:4px 4px 0 0}
+  .b2 span{font-size:10px;color:#a8c5b0}
+  .hfig .foot{margin-top:22px;padding-top:18px;border-top:1px solid rgba(163,201,138,.25);font-size:11px;color:#a8c5b0;display:flex;justify-content:space-between;position:relative;z-index:2}
+
+  section{padding:96px 0}
+  .sh{max-width:640px;margin-bottom:50px}
+  .stag{font-size:11px;font-weight:700;letter-spacing:.16em;color:#3f8a5c;display:block;margin-bottom:13px}
+  h2{font-size:clamp(25px,3.4vw,40px);line-height:1.25;letter-spacing:-.025em;font-weight:800;color:var(--green)}
+  .sdesc{margin-top:14px;color:var(--ink-2);font-size:14.5px}
+
+  /* DOMAINS */
+  .domains{background:var(--bg);border-block:1px solid var(--line)}
+  .dgs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .dg{background:#fff;border:1px solid var(--line);border-radius:18px;padding:34px 30px;transition:.3s;position:relative;overflow:hidden}
+  .dg:hover{border-color:#a3c98a;box-shadow:0 26px 50px -40px rgba(31,61,43,.5);transform:translateY(-5px)}
+  .dg .no{font-size:11px;font-weight:800;color:#3f8a5c;letter-spacing:.12em}
+  .dg h3{font-size:20px;font-weight:800;margin:14px 0 12px;color:var(--green)}
+  .dg p{font-size:13px;color:var(--ink-2);line-height:1.85}
+  .dg ul{list-style:none;margin-top:18px;display:grid;gap:9px;font-size:12.5px;color:var(--ink-2)}
+  .dg ul li{display:flex;gap:9px;align-items:flex-start}
+  .dg ul li:before{content:"—";color:var(--sage);font-weight:700}
+  .dg .wave{position:absolute;right:-30px;bottom:-30px;width:120px;height:120px;border-radius:50%;background:var(--sage-2);opacity:.4}
+
+  /* QUALS */
+  .quals{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .ql{border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:flex;gap:12px;align-items:center;background:#fff;transition:.25s}
+  .ql:hover{border-color:#a3c98a;background:#f6faf3}
+  .ql .seal{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--sage);display:grid;place-items:center;color:var(--green);font-size:15px;flex:0 0 auto}
+  .ql b{font-size:13.5px;display:block;color:var(--green)}
+  .ql span{font-size:10.5px;color:var(--ink-2)}
+
+  /* CASES TABLE */
+  .tbl{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
+  .thead,.trow{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr .9fr;gap:0;padding:0 26px;align-items:center}
+  .thead{background:var(--green);color:#dfeee2;font-size:11.5px;letter-spacing:.08em;height:48px}
+  .trow{border-top:1px solid var(--line);font-size:13px;transition:.2s;min-height:56px}
+  .trow:hover{background:#f6faf3}
+  .trow b{font-size:13.5px;color:var(--ink);font-weight:600}
+  .trow .tag{font-size:10.5px;background:var(--sage-2);color:#2c5a40;padding:3px 10px;border-radius:99px;font-weight:700}
+  .trow .num2{color:#3f8a5c;font-weight:700}
+
+  /* FLOW */
+  .flow{background:var(--bg);border-block:1px solid var(--line)}
+  .flg{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .fs2{display:flex;gap:14px}
+  .fs2 .n{width:34px;height:34px;border-radius:50%;background:#fff;border:1.5px solid var(--sage);display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--green);flex:0 0 auto}
+  .fs2 h4{font-size:15px;font-weight:700;color:var(--green)}
+  .fs2 p{font-size:12.5px;color:var(--ink-2);margin-top:6px;line-height:1.75}
+
+  /* CTA */
+  .cta{background:var(--green);color:#e6f1de;padding:88px 0}
+  .cg{display:grid;grid-template-columns:1fr 1.05fr;gap:64px;align-items:start}
+  .cta h2{color:#fff}
+  .cta .sdesc{color:#a8c5b0}
+  .cpts{margin-top:32px;display:grid;gap:15px;font-size:13.5px;color:#cfe0c8}
+  .cpts div{display:flex;gap:11px;align-items:flex-start}
+  .cpts div:before{content:"✓";color:var(--sage);font-weight:800}
+  form{background:#fff;border-radius:18px;padding:32px;color:var(--ink)}
+  form h3{font-size:17px;color:var(--green)}
+  form .hint{font-size:12px;color:var(--ink-2);margin:4px 0 18px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .f{margin-bottom:12px}
+  .f label{display:block;font-size:11.5px;color:var(--ink-2);margin-bottom:6px}
+  .f input,.f select,.f textarea{width:100%;border:1px solid #d9e2d4;background:#fbfdfa;border-radius:9px;padding:11px 13px;font-size:13.5px;font-family:var(--font);color:var(--ink);outline:none;transition:.2s}
+  .f input:focus,.f select:focus,.f textarea:focus{border-color:#3f8a5c;box-shadow:0 0 0 3px rgba(63,138,92,.1)}
+  .f textarea{min-height:72px;resize:vertical}
+  form .bp{width:100%;justify-content:center;padding:14px;margin-top:6px}
+  .ok{display:none;margin-top:12px;font-size:12.5px;color:#2c5a40;background:#e9f5e2;padding:10px 13px;border-radius:8px}
+  .note{font-size:10.5px;color:#8fa38f;margin-top:10px;line-height:1.6}
+
+  footer{background:#0e2116;color:#93ac97;padding:48px 0 24px;font-size:13px}
+  .fg{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:38px;padding-bottom:34px}
+  footer h5{color:#fff;font-size:12.5px;margin-bottom:13px}
+  footer ul{list-style:none;display:grid;gap:8px;font-size:12.5px}
+  footer a:hover{color:var(--sage)}
+  .fc{border-top:1px solid rgba(255,255,255,.1);padding-top:18px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:10.5px;color:#5f7a64}
+
+  .rv{opacity:0;transform:translateY(26px);transition:.8s cubic-bezier(.2,.7,.3,1)}
+  .rv.in{opacity:1;transform:none}
+
+  @media(max-width:1000px){
+    .hg,.cg{grid-template-columns:1fr;gap:44px}
+    .dgs,.quals,.flg{grid-template-columns:1fr 1fr}
+    .thead,.trow{grid-template-columns:1.6fr 1fr 1fr}
+    .thead :nth-child(4),.thead :nth-child(5),.trow :nth-child(4),.trow :nth-child(5){display:none}
+    .fg{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:720px){
+    .nl{display:none}
+    .burger{display:flex}
+    .nl.open{display:flex;position:absolute;top:76px;left:0;right:0;background:#fff;flex-direction:column;gap:0;padding:6px 28px 18px;border-bottom:1px solid var(--line)}
+    .nl.open a{padding:13px 0;border-bottom:1px solid var(--line)}
+    nav>.btn{display:none}
+    .hero{padding-top:112px}
+    section{padding:66px 0}
+    .hkv,.dgs,.quals,.flg,.row2,.fg{grid-template-columns:1fr}
+    .trow{grid-template-columns:1fr 1fr;min-height:auto;padding-block:14px}
+    .thead{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header id="hd">
+  <nav class="wrap">
+    <a class="logo" href="#"><i>青</i>青岚环保</a>
+    <div class="nl" id="nl">
+      <a href="#domain">治理领域</a>
+      <a href="#qual">资质证书</a>
+      <a href="#cases">工程案例</a>
+      <a href="#cta3">委托洽询</a>
+    </div>
+    <button class="btn bp" onclick="document.getElementById('cta3').scrollIntoView({behavior:'smooth'})">获取治理方案</button>
+    <div class="burger" onclick="document.getElementById('nl').classList.toggle('open')"><span></span><span></span><span></span></div>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="wrap hg">
+    <div>
+      <span class="kick">EPC 总承包 · 环保设施运营 · 17 年</span>
+      <h1>达标这件事，<br>我们当<em>交付标准</em></h1>
+      <p class="hsub">青岚做废水、废气与噪声治理的设计、施工与运营总承包。验收不通过不结清工程款，运营期出水超标按合同赔付。</p>
+      <div class="hact">
+        <button class="btn bp" onclick="document.getElementById('cta3').scrollIntoView({behavior:'smooth'})">委托治理评估 →</button>
+        <a class="btn bo" href="#cases">查看工程案例</a>
+      </div>
+      <div class="hkv">
+        <div class="hk"><b>460<i>+</i></b><span>治理工程项目</span></div>
+        <div class="hk"><b>100<i>%</i></b><span>环保验收通过率</span></div>
+        <div class="hk"><b>30<i>座</i></b><span>委托运营设施</span></div>
+        <div class="hk"><b>17<i>年</i></b><span>行业深耕</span></div>
+      </div>
+    </div>
+    <div class="hfig rv">
+      <div class="cap"><b>委托运营项目 · 出水达标率</b><span>2024 全年</span></div>
+      <div class="bars2">
+        <div class="b2"><div class="bar2" style="height:86%"></div><span>1月</span></div>
+        <div class="b2"><div class="bar2" style="height:92%"></div><span>2月</span></div>
+        <div class="b2"><div class="bar2" style="height:88%"></div><span>3月</span></div>
+        <div class="b2"><div class="bar2" style="height:95%"></div><span>4月</span></div>
+        <div class="b2"><div class="bar2" style="height:97%"></div><span>5月</span></div>
+        <div class="b2"><div class="bar2" style="height:94%"></div><span>6月</span></div>
+        <div class="b2"><div class="bar2" style="height:99%"></div><span>7月</span></div>
+        <div class="b2"><div class="bar2" style="height:98%"></div><span>8月</span></div>
+        <div class="b2"><div class="bar2" style="height:100%"></div><span>9月</span></div>
+        <div class="b2"><div class="bar2" style="height:100%"></div><span>10月</span></div>
+        <div class="b2"><div class="bar2" style="height:100%"></div><span>11月</span></div>
+        <div class="b2"><div class="bar2" style="height:100%"></div><span>12月</span></div>
+      </div>
+      <div class="foot"><span>在线监测数据 · 与生态环境部门联网</span><b>均值 96.1%</b></div>
+    </div>
+  </div>
+</div>
+
+<section id="domain" class="domains">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="stag">DOMAINS / 治理领域</span>
+      <h2>水、气、声，三个方向做深</h2>
+      <p class="sdesc">不铺全产业链，只做我们能对结果负责的三件事。</p>
+    </div>
+    <div class="dgs">
+      <div class="dg rv">
+        <span class="no">01 / WATER</span>
+        <h3>废水治理</h3>
+        <p>从水质检测、工艺选型到 EPC 施工与委托运营，覆盖高难度工业废水。</p>
+        <ul><li>电镀 / 化工 / 印染废水</li><li>食品加工与养殖废水</li><li>中水回用与零排放（ZLD）</li><li>污水站提标改造</li></ul>
+        <div class="wave"></div>
+      </div>
+      <div class="dg rv">
+        <span class="no">02 / AIR</span>
+        <h3>废气治理</h3>
+        <p>针对有机废气与粉尘的不同特征组合工艺，达标同时控制运行能耗。</p>
+        <ul><li>VOCs 沸石转轮 + RTO/CO</li><li>活性炭吸附脱附</li><li>焊接烟尘与打磨粉尘</li><li>锅炉烟气脱硫脱硝</li></ul>
+        <div class="wave"></div>
+      </div>
+      <div class="dg rv">
+        <span class="no">03 / NOISE</span>
+        <h3>噪声与振动</h3>
+        <p>厂界噪声、设备振动与机房声学的勘测、设计与治理，出具环评支持材料。</p>
+        <ul><li>厂界噪声达标治理</li><li>空压机 / 风机机房降噪</li><li>冷却塔与管道振动</li><li>隔声罩与消声器定制</li></ul>
+        <div class="wave"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="qual">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="stag">QUALIFICATIONS / 资质</span>
+      <h2>证照齐全，合同可查</h2>
+    </div>
+    <div class="quals">
+      <div class="ql rv"><div class="seal">✓</div><div><b>环境工程专项设计</b><span>乙级</span></div></div>
+      <div class="ql rv"><div class="seal">✓</div><div><b>环保工程总承包</b><span>二级资质</span></div></div>
+      <div class="ql rv"><div class="seal">✓</div><div><b>环境污染治理设施运营</b><span>废水 / 废气</span></div></div>
+      <div class="ql rv"><div class="seal">✓</div><div><b>安全生产许可</b><span>建筑施工类</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="cases">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="stag">PROJECTS / 工程案例</span>
+      <h2>每一行都验收过</h2>
+      <p class="sdesc">以下为部分已通过环保验收并稳定运行的项目，业主信息按保密要求脱敏。</p>
+    </div>
+    <div class="tbl rv">
+      <div class="thead"><span>项目</span><span>类型</span><span>规模</span><span>投产年份</span><span>状态</span></div>
+      <div class="trow"><span><b>华东某电子厂废水站</b></span><span><span class="tag">废水</span></span><span class="num2">2,400 t/d</span><span>2025</span><span class="num2">运营中</span></div>
+      <div class="trow"><span><b>华南某汽车涂装 VOCs</b></span><span><span class="tag">废气</span></span><span class="num2">180,000 m³/h</span><span>2025</span><span class="num2">运营中</span></div>
+      <div class="trow"><span><b>中部某食品厂污水改造</b></span><span><span class="tag">废水</span></span><span class="num2">1,200 t/d</span><span>2024</span><span class="num2">运营中</span></div>
+      <div class="trow"><span><b>华北某包装印刷 RTO</b></span><span><span class="tag">废气</span></span><span class="num2">90,000 m³/h</span><span>2024</span><span class="num2">运营中</span></div>
+      <div class="trow"><span><b>江苏某精密铸造噪声</b></span><span><span class="tag">噪声</span></span><span class="num2">厂界达标</span><span>2023</span><span class="num2">运营中</span></div>
+      <div class="trow"><span><b>浙江某印染零排放</b></span><span><span class="tag">废水</span></span><span class="num2">3,000 t/d</span><span>2023</span><span class="num2">运营中</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="flow" class="flow">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="stag">PROCESS / 委托流程</span>
+      <h2>从检测到验收，四步走完</h2>
+    </div>
+    <div class="flg">
+      <div class="fs2 rv"><div class="n">01</div><div><h4>现场检测</h4><p>水质 / 气体采样检测与产污环节排查，免费出具勘测报告。</p></div></div>
+      <div class="fs2 rv"><div class="n">02</div><div><h4>方案与预算</h4><p>工艺路线、投资与运行成本对比，含达标承诺条款。</p></div></div>
+      <div class="fs2 rv"><div class="n">03</div><div><h4>EPC 施工</h4><p>60–120 天工期，节点在线可查，安全文明施工。</p></div></div>
+      <div class="fs2 rv"><div class="n">04</div><div><h4>验收与运营</h4><p>配合第三方监测与环保验收，可签 5 年委托运营。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="cta" id="cta3">
+  <div class="wrap cg">
+    <div class="rv">
+      <span class="stag" style="color:var(--sage)">CONSULT / 委托洽询</span>
+      <h2>先测数据，<br>再谈方案与价格</h2>
+      <p class="sdesc">我们不做"先签合同再发现问题"的事。免费上门勘测，出报告之前不产生任何费用。</p>
+      <div class="cpts">
+        <div>免费现场勘测与检测方案</div>
+        <div>投资与运行成本两版测算</div>
+        <div>达标承诺写入合同</div>
+        <div>可分期支付工程款</div>
+      </div>
+    </div>
+    <form class="rv" onsubmit="event.preventDefault();this.querySelector('.ok').style.display='block'">
+      <h3>免费勘测登记</h3>
+      <p class="hint">填写后工程师 1 个工作日内联系。</p>
+      <div class="row2">
+        <div class="f"><label>企业名称</label><input required placeholder="公司全称"></div>
+        <div class="f"><label>联系人</label><input required placeholder="姓名"></div>
+      </div>
+      <div class="row2">
+        <div class="f"><label>手机号</label><input required placeholder="用于回电"></div>
+        <div class="f"><label>所在城市</label><input placeholder="如：苏州"></div>
+      </div>
+      <div class="f"><label>治理需求</label>
+        <select><option>废水治理 / 提标</option><option>废气 VOCs 治理</option><option>粉尘收集</option><option>噪声治理</option><option>已有设施改造</option><option>委托运营</option></select>
+      </div>
+      <div class="f"><label>情况简述</label><textarea placeholder="例如：喷漆车间废气，风量约 5 万，目前活性炭未达标"></textarea></div>
+      <button class="btn bp" type="submit">提交登记 →</button>
+      <div class="ok">✓ 已提交，工程师将尽快联系你。（演示表单）</div>
+      <p class="note">本页面为环保工程公司网站演示模板，资质与案例均为示例。</p>
+    </form>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div>
+        <a class="logo" href="#" style="color:#fff"><i>青</i>青岚环保</a>
+        <p style="margin-top:14px;font-size:12.5px;color:#7d967f;max-width:270px;line-height:1.8">水气声治理 EPC 总承包与设施运营服务商，17 年、460+ 工程、验收通过率 100%。</p>
+      </div>
+      <div><h5>业务</h5><ul><li><a href="#domain">废水治理</a></li><li><a href="#domain">废气治理</a></li><li><a href="#domain">噪声治理</a></li><li><a href="#flow">委托运营</a></li></ul></div>
+      <div><h5>公司</h5><ul><li><a href="#qual">资质证书</a></li><li><a href="#cases">工程案例</a></li><li><a href="#">技术论文</a></li><li><a href="#">加入我们</a></li></ul></div>
+      <div><h5>联系</h5><ul><li>400-000-0000</li><li>service@example.com</li><li>杭州市拱墅区祥园路 000 号</li></ul></div>
+    </div>
+    <div class="fc"><span>© 2026 青岚环保工程有限公司　浙 ICP 备 00000000 号</span><span>本页为演示模板 · 治理方案以现场勘测为准</span></div>
+  </div>
+</footer>
+
+<script>
+  const hd=document.getElementById('hd');
+  addEventListener('scroll',()=>hd.classList.toggle('sc',scrollY>16));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+  document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4*70)+'ms';io.observe(el)});
+</script>
+</body>
+</html>

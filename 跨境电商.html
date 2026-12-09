@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>启洋跨境 · 全球电商履约与合规服务</title>
+<style>
+  :root{
+    --navy:#0a3d62; --navy-2:#072c48; --teal:#2ec4b6; --teal-2:#1aa79b;
+    --bg:#ffffff; --bg-2:#f3f8fb; --ink:#0c2537; --ink-2:#5d7686; --line:#e1ebf1;
+    --font:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+
+  header{position:fixed;top:0;left:0;right:0;z-index:50;transition:.3s}
+  header.sc{background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--navy)}
+  .logo i{width:32px;height:32px;border-radius:9px;background:var(--navy);display:grid;place-items:center;color:var(--teal);font-style:normal;font-size:14px;font-weight:800}
+  .nl{display:flex;gap:30px;font-size:13.5px;color:var(--ink-2)}
+  .nl a:hover{color:var(--navy)}
+  .nr{display:flex;align-items:center;gap:14px}
+  .lang{font-size:12px;color:var(--ink-2);border:1px solid var(--line);padding:6px 11px;border-radius:6px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:7px;font-size:13.5px;font-weight:600;cursor:pointer;border:none;transition:.25s;font-family:var(--font)}
+  .bp{background:var(--navy);color:#fff}
+  .bp:hover{background:#0d5285;transform:translateY(-1px)}
+  .bt{background:var(--teal);color:#03282a}
+  .bt:hover{background:#4dd8cb;transform:translateY(-1px)}
+  .bo{border:1px solid #c8dbe6;color:var(--navy);background:#fff}
+  .bo:hover{background:var(--bg-2)}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+  .burger span{width:22px;height:2px;background:var(--ink)}
+
+  /* HERO */
+  .hero{padding:126px 0 76px;background:linear-gradient(180deg,#f0f7fa,#fff);position:relative;overflow:hidden}
+  .hero:before{content:"";position:absolute;right:-10%;top:-10%;width:700px;height:700px;background:radial-gradient(circle,rgba(46,196,182,.13),transparent 65%)}
+  .hg{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center}
+  .kick{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;letter-spacing:.14em;color:var(--teal-2);font-weight:700;background:rgba(46,196,182,.1);padding:6px 13px;border-radius:99px}
+  h1{font-size:clamp(32px,4.6vw,56px);line-height:1.18;letter-spacing:-.03em;font-weight:800;margin-top:22px;color:var(--navy)}
+  h1 em{font-style:normal;color:var(--teal-2)}
+  .hsub{margin-top:20px;font-size:15.5px;color:var(--ink-2);max-width:470px;line-height:1.8}
+  .hact{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+  .hpts{display:flex;gap:24px;margin-top:34px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-2)}
+  .hpts div{display:flex;gap:7px;align-items:center}
+  .hpts svg{width:15px;height:15px;stroke:var(--teal-2);fill:none;stroke-width:2.2}
+
+  .globe{position:relative;display:grid;place-items:center}
+  .globe svg{width:100%;max-width:520px}
+  .gcard{position:absolute;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;box-shadow:0 24px 50px -30px rgba(10,61,98,.45)}
+  .gc1{left:-6%;top:18%}
+  .gc2{right:-2%;bottom:16%}
+  .gcard small{font-size:10px;color:var(--ink-2);display:block;letter-spacing:.06em}
+  .gcard b{font-size:19px;color:var(--navy);font-weight:800}
+  .gcard b i{font-size:11px;font-style:normal;color:var(--teal-2);margin-left:3px}
+  .route{fill:none;stroke:var(--teal);stroke-width:1.4;stroke-dasharray:4 8;animation:rt 24s linear infinite}
+  @keyframes rt{to{stroke-dashoffset:-200}}
+
+  /* TRUST */
+  .trust{background:var(--navy);color:#fff;padding:22px 0}
+  .trust .wrap{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;align-items:center}
+  .ti{display:flex;align-items:center;gap:10px;font-size:12.5px;color:rgba(255,255,255,.85)}
+  .ti svg{width:17px;height:17px;stroke:var(--teal);fill:none;stroke-width:2}
+
+  section{padding:96px 0}
+  .sh{max-width:640px;margin-bottom:50px}
+  .stag{font-size:11.5px;font-weight:700;letter-spacing:.18em;color:var(--teal-2);display:block;margin-bottom:14px}
+  h2{font-size:clamp(25px,3.4vw,40px);line-height:1.25;letter-spacing:-.025em;font-weight:800;color:var(--navy)}
+  .sdesc{margin-top:14px;color:var(--ink-2);font-size:14.5px}
+
+  /* PROCESS */
+  .proc{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .pc2{border:1px solid var(--line);border-radius:14px;padding:28px 24px;background:#fff;position:relative;transition:.3s}
+  .pc2:hover{border-color:#b7dfd9;box-shadow:0 24px 44px -34px rgba(10,61,98,.5);transform:translateY(-4px)}
+  .pc2 .n{font-size:11px;font-weight:800;color:var(--teal-2);letter-spacing:.1em}
+  .pc2 .ic{width:44px;height:44px;border-radius:12px;background:var(--bg-2);display:grid;place-items:center;margin:16px 0 18px}
+  .pc2 .ic svg{width:21px;height:21px;stroke:var(--navy);fill:none;stroke-width:1.7}
+  .pc2 h3{font-size:16.5px;font-weight:700;margin-bottom:8px}
+  .pc2 p{font-size:12.6px;color:var(--ink-2);line-height:1.75}
+  .pc2:after{content:"";position:absolute;right:-19px;top:44px;width:20px;height:1px;background:#cfe2ea}
+  .pc2:last-child:after{display:none}
+
+  /* MARKETS */
+  .mkts{background:var(--bg-2);border-block:1px solid var(--line)}
+  .mg{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}
+  .mlist{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .mt{background:#fff;border:1px solid var(--line);border-radius:11px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-size:13px;transition:.25s;cursor:default}
+  .mt:hover{border-color:var(--teal);background:#f9fdfd}
+  .mt span{color:var(--ink);font-weight:500}
+  .mt b{font-size:11px;color:var(--teal-2);font-weight:700}
+  .stats2{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:26px}
+  .st3{background:#fff;padding:26px 22px}
+  .st3 b{font-size:30px;color:var(--navy);font-weight:800;letter-spacing:-.02em;display:block;line-height:1}
+  .st3 b i{font-size:13px;font-style:normal;color:var(--teal-2)}
+  .st3 span{font-size:11.5px;color:var(--ink-2);display:block;margin-top:8px}
+
+  /* COMPLIANCE */
+  .cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .cm{border-left:2px solid var(--teal);padding:8px 0 8px 22px}
+  .cm h3{font-size:15.5px;font-weight:700;margin-bottom:8px}
+  .cm p{font-size:12.8px;color:var(--ink-2);line-height:1.8}
+
+  /* FORM */
+  .cta{background:var(--navy);color:#fff;padding:88px 0}
+  .cg{display:grid;grid-template-columns:1fr 1.05fr;gap:64px;align-items:start}
+  .cta h2{color:#fff}
+  .cta .sdesc{color:rgba(255,255,255,.65)}
+  .cinfo{margin-top:36px;display:grid;gap:18px;font-size:13px;color:rgba(255,255,255,.8)}
+  .cinfo div{display:flex;gap:12px;align-items:flex-start}
+  .cinfo svg{width:16px;height:16px;stroke:var(--teal);fill:none;stroke-width:1.9;margin-top:3px;flex:0 0 auto}
+  form{background:#fff;border-radius:18px;padding:32px;color:var(--ink)}
+  form h3{font-size:17px;margin-bottom:4px;color:var(--navy)}
+  form .hint{font-size:12px;color:var(--ink-2);margin-bottom:20px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+  .f{margin-bottom:13px}
+  .f label{display:block;font-size:11.5px;color:var(--ink-2);margin-bottom:6px;font-weight:500}
+  .f input,.f select,.f textarea{width:100%;border:1px solid #d7e5ee;background:#fbfdfe;border-radius:9px;padding:11px 13px;font-size:13.5px;font-family:var(--font);color:var(--ink);outline:none;transition:.2s}
+  .f input:focus,.f select:focus,.f textarea:focus{border-color:var(--teal);background:#fff;box-shadow:0 0 0 3px rgba(46,196,182,.12)}
+  .f textarea{min-height:70px;resize:vertical}
+  form .bt{width:100%;justify-content:center;padding:14px;margin-top:6px}
+  .ok{display:none;margin-top:12px;font-size:12.5px;color:var(--teal-2);background:#e8f9f7;padding:10px 13px;border-radius:8px}
+  .note{font-size:10.5px;color:#96aab7;margin-top:10px;line-height:1.6}
+
+  footer{background:#062035;color:#94aabd;padding:50px 0 24px;font-size:13px}
+  .fg{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:38px;padding-bottom:36px}
+  footer h5{color:#fff;font-size:12.5px;margin-bottom:13px}
+  footer ul{list-style:none;display:grid;gap:8px;font-size:12.5px}
+  footer a:hover{color:var(--teal)}
+  .fc{border-top:1px solid rgba(255,255,255,.1);padding-top:18px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:10.5px;color:#6c8296}
+
+  .rv{opacity:0;transform:translateY(24px);transition:.8s cubic-bezier(.2,.7,.3,1)}
+  .rv.in{opacity:1;transform:none}
+
+  @media(max-width:1000px){
+    .hg,.mg,.cg{grid-template-columns:1fr;gap:44px}
+    .globe{max-width:460px;margin:0 auto;order:-1}
+    .proc{grid-template-columns:1fr 1fr;gap:16px}
+    .pc2:after{display:none}
+    .cmp{grid-template-columns:1fr}
+    .fg{grid-template-columns:1fr 1fr}
+    .gcard{position:static;margin-top:12px;display:inline-block}
+    .globe{display:flex;flex-direction:column}
+  }
+  @media(max-width:720px){
+    .nl,.nr .lang{display:none}
+    .burger{display:flex}
+    .nl.open{display:flex;position:absolute;top:76px;left:0;right:0;background:#fff;flex-direction:column;gap:0;padding:6px 28px 18px;border-bottom:1px solid var(--line);box-shadow:0 20px 30px -24px rgba(0,0,0,.2)}
+    .nl.open a{padding:13px 0;border-bottom:1px solid var(--line)}
+    nav>.nr .bo{display:none}
+    .hero{padding-top:112px}
+    section{padding:68px 0}
+    .proc,.mlist,.row2,.fg{grid-template-columns:1fr}
+    .stats2{grid-template-columns:1fr}
+    .trust .wrap{gap:14px}
+  }
+</style>
+</head>
+<body>
+
+<header id="hd">
+  <nav class="wrap">
+    <a class="logo" href="#"><i>启</i>启洋跨境</a>
+    <div class="nl" id="nl">
+      <a href="#proc">服务流程</a>
+      <a href="#markets">覆盖市场</a>
+      <a href="#cmp">合规能力</a>
+      <a href="#cta">获取报价</a>
+    </div>
+    <div class="nr">
+      <span class="lang">中 / EN</span>
+      <button class="btn bo">登录卖家中心</button>
+      <button class="btn bt" onclick="location.href='#cta'">免费评估</button>
+      <div class="burger" onclick="document.getElementById('nl').classList.toggle('open')"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="wrap hg">
+    <div>
+      <span class="kick">CROSS-BORDER FULFILLMENT · 2015</span>
+      <h1>货从中国出，<br>单在<em>全球履约</em></h1>
+      <p class="hsub">启洋为品牌与工厂提供跨境仓储、清关、尾程配送与税务合规的一站式服务。10 年，43 个国家和地区，平均妥投时效 6.2 天。</p>
+      <div class="hact">
+        <button class="btn bt" onclick="location.href='#cta'">获取履约方案 →</button>
+        <a class="btn bo" href="#markets">查看覆盖市场</a>
+      </div>
+      <div class="hpts">
+        <div><svg viewBox="0 0 24 24" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>自营海外仓 12 个</div>
+        <div><svg viewBox="0 0 24 24" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>支持 DDP / DDU</div>
+        <div><svg viewBox="0 0 24 24" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>对接主流平台 API</div>
+      </div>
+    </div>
+    <div class="globe">
+      <svg viewBox="0 0 480 420">
+        <defs><radialGradient id="gg"><stop offset="0" stop-color="#2ec4b6" stop-opacity=".14"/><stop offset="1" stop-color="#2ec4b6" stop-opacity="0"/></radialGradient></defs>
+        <circle cx="240" cy="210" r="180" fill="url(#gg)"/>
+        <circle cx="240" cy="210" r="150" fill="none" stroke="#c9e3ee" stroke-width="1.2"/>
+        <circle cx="240" cy="210" r="110" fill="none" stroke="#c9e3ee" stroke-width="1.2"/>
+        <circle cx="240" cy="210" r="70" fill="none" stroke="#c9e3ee" stroke-width="1.2"/>
+        <ellipse cx="240" cy="210" rx="150" ry="60" fill="none" stroke="#c9e3ee" stroke-width="1.2"/>
+        <ellipse cx="240" cy="210" rx="150" ry="110" fill="none" stroke="#c9e3ee" stroke-width="1.2"/>
+        <ellipse cx="240" cy="210" rx="60" ry="150" fill="none" stroke="#c9e3ee" stroke-width="1.2"/>
+        <ellipse cx="240" cy="210" rx="110" ry="150" fill="none" stroke="#c9e3ee" stroke-width="1.2"/>
+        <path class="route" d="M120 260 C170 180 250 140 340 150"/>
+        <path class="route" style="animation-delay:-8s" d="M150 300 C210 280 300 240 370 210"/>
+        <path class="route" style="animation-delay:-16s" d="M130 170 C190 120 300 110 360 140"/>
+        <g fill="#0a3d62">
+          <circle cx="120" cy="260" r="5"/><circle cx="340" cy="150" r="5"/><circle cx="150" cy="300" r="4"/><circle cx="370" cy="210" r="4"/><circle cx="130" cy="170" r="4"/><circle cx="360" cy="140" r="4"/>
+        </g>
+        <g fill="#2ec4b6"><circle cx="120" cy="260" r="2.4"/><circle cx="340" cy="150" r="2.4"/><circle cx="370" cy="210" r="2.4"/></g>
+        <text x="96" y="248" font-size="9" fill="#5d7686" font-family="Arial">CN</text>
+        <text x="348" y="142" font-size="9" fill="#5d7686" font-family="Arial">US</text>
+        <text x="378" y="204" font-size="9" fill="#5d7686" font-family="Arial">EU</text>
+      </svg>
+      <div class="gcard gc1"><small>平均妥投</small><b>6.2<i>天</i></b></div>
+      <div class="gcard gc2"><small>准时送达率</small><b>97.4<i>%</i></b></div>
+    </div>
+  </div>
+</div>
+
+<div class="trust">
+  <div class="wrap">
+    <div class="ti"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>海关 AEO 高级认证</div>
+    <div class="ti"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/></svg>支持 43 个国家和地区</div>
+    <div class="ti"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>7×24 客服与异常处理</div>
+    <div class="ti"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>自有 WMS / TMS 系统</div>
+  </div>
+</div>
+
+<section id="proc">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="stag">HOW IT WORKS / 服务流程</span>
+      <h2>四步，把货交到买家手里</h2>
+      <p class="sdesc">从工厂到海外买家，每个节点都有系统记录，异常在 2 小时内主动通知。</p>
+    </div>
+    <div class="proc">
+      <div class="pc2 rv"><div class="n">STEP 01</div><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 9l9-6 9 6v11a1 1 0 01-1 1H4a1 1 0 01-1-1z"/><path d="M9 21v-8h6v8"/></svg></div><h3>入仓与质检</h3><p>深圳、义乌、宁波三大集货仓，支持贴标、换箱与抽检，48 小时内上架。</p></div>
+      <div class="pc2 rv"><div class="n">STEP 02</div><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="9"/></svg></div><h3>干线运输</h3><p>空运、海运、铁路多式联运，按品类与时效推荐最优组合。</p></div>
+      <div class="pc2 rv"><div class="n">STEP 03</div><div class="ic"><svg viewBox="0 0 24 24"><path d="M8 3h8v4H8zM5 7h14v14H5z"/><path d="M9 12h6M9 16h4"/></svg></div><h3>清关与税务</h3><p>DDP/DDU 一站申报，处理 VAT、EPR 与产品合规文件。</p></div>
+      <div class="pc2 rv"><div class="n">STEP 04</div><div class="ic"><svg viewBox="0 0 24 24"><path d="M1 3h13v13H1z"/><path d="M14 8h4l3 3v5h-7"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="17.5" cy="18.5" r="2"/></svg></div><h3>尾程与退换</h3><p>本地快递派送、签收凭证回传，支持逆向物流与二次销售。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="markets" class="mkts">
+  <div class="wrap mg">
+    <div class="rv">
+      <span class="stag">MARKETS / 覆盖市场</span>
+      <h2>已跑通的市场，<br>才写在这里</h2>
+      <p class="sdesc">每个市场都有本地清关代理与尾程合作网络。下列为已稳定运营的国家和地区，其余可通过合作渠道承接。</p>
+      <div class="stats2">
+        <div class="st3"><b>12<i>个</i></b><span>自营海外仓</span></div>
+        <div class="st3"><b>43<i>个</i></b><span>国家和地区</span></div>
+        <div class="st3"><b>6.2<i>天</i></b><span>平均妥投时效</span></div>
+        <div class="st3"><b>97.4<i>%</i></b><span>准时送达率</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="mlist">
+        <div class="mt rv"><span>美国</span><b>自营仓</b></div>
+        <div class="mt rv"><span>加拿大</span><b>自营仓</b></div>
+        <div class="mt rv"><span>英国</span><b>自营仓</b></div>
+        <div class="mt rv"><span>德国</span><b>自营仓</b></div>
+        <div class="mt rv"><span>法国</span><b>合作网络</b></div>
+        <div class="mt rv"><span>意大利</span><b>合作网络</b></div>
+        <div class="mt rv"><span>西班牙</span><b>合作网络</b></div>
+        <div class="mt rv"><span>荷兰</span><b>自营仓</b></div>
+        <div class="mt rv"><span>波兰</span><b>合作网络</b></div>
+        <div class="mt rv"><span>日本</span><b>自营仓</b></div>
+        <div class="mt rv"><span>韩国</span><b>合作网络</b></div>
+        <div class="mt rv"><span>新加坡</span><b>自营仓</b></div>
+        <div class="mt rv"><span>马来西亚</span><b>合作网络</b></div>
+        <div class="mt rv"><span>澳大利亚</span><b>自营仓</b></div>
+        <div class="mt rv"><span>阿联酋</span><b>合作网络</b></div>
+        <div class="mt rv"><span>墨西哥</span><b>合作网络</b></div>
+        <div class="mt rv"><span>中国香港</span><b>转运枢纽</b></div>
+        <div class="mt rv"><span>中国台湾</span><b>合作网络</b></div>
+      </div>
+      <p style="font-size:11.5px;color:var(--ink-2);margin-top:16px;line-height:1.7">注：以上为业务覆盖的国家和地区。中国香港、中国澳门、中国台湾为中国的一部分，相关业务属跨境（出境）运输，适用单独的报关与税务安排。</p>
+    </div>
+  </div>
+</section>
+
+<section id="cmp">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="stag">COMPLIANCE / 合规</span>
+      <h2>跨境最难的不是运输，是合规</h2>
+      <p class="sdesc">我们把税务、产品认证与数据合规前置到发货前，避免货到了却被扣在海关。</p>
+    </div>
+    <div class="cmp">
+      <div class="cm rv"><h3>税务登记与申报</h3><p>英国 VAT、欧盟 IOSS、美国各州销售税代缴，月度申报与票据归档，卖家中心可查。</p></div>
+      <div class="cm rv"><h3>产品合规文件</h3><p>CE、UKCA、FCC、EPR 注册与电池指令文件审核，缺失项在入仓前提示补齐。</p></div>
+      <div class="cm rv"><h3>数据与隐私</h3><p>买家信息按 GDPR 最小化处理，系统通过 ISO 27001 认证，数据不出境可私有化部署。</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="cta" id="cta">
+  <div class="wrap cg">
+    <div class="rv">
+      <span class="stag" style="color:var(--teal)">GET A QUOTE / 报价</span>
+      <h2>告诉我们货和目的地，<br>24 小时给你方案。</h2>
+      <p class="sdesc">包含头程报价、清关方式、尾程时效与到岸总成本测算。不成交也不收费。</p>
+      <div class="cinfo">
+        <div><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 2 .7 2.9a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.2-1.2a2 2 0 012.1-.5c.9.3 1.9.6 2.9.7A2 2 0 0122 16.9z"/></svg>400-000-0000　工作日 9:00–18:00</div>
+        <div><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>sales@example.com</div>
+        <div><svg viewBox="0 0 24 24"><path d="M21 10c0 6-9 12-9 12S3 16 3 10a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg>深圳市南山区前海路 000 号 启洋大厦 12 层</div>
+      </div>
+    </div>
+    <form class="rv" onsubmit="event.preventDefault();this.querySelector('.ok').style.display='block'">
+      <h3>获取履约方案与报价</h3>
+      <p class="hint">填写后由行业顾问对接，1 个工作日内回复。</p>
+      <div class="row2">
+        <div class="f"><label>公司名称</label><input required placeholder="请输入公司全称"></div>
+        <div class="f"><label>联系人</label><input required placeholder="姓名"></div>
+      </div>
+      <div class="row2">
+        <div class="f"><label>手机号 / 微信</label><input required placeholder="便于联系"></div>
+        <div class="f"><label>月出货量</label><select><option>100 单以内</option><option>100–500 单</option><option>500–2000 单</option><option>2000 单以上</option></select></div>
+      </div>
+      <div class="row2">
+        <div class="f"><label>目标市场</label><select><option>美国</option><option>欧盟</option><option>英国</option><option>日本</option><option>东南亚</option><option>其他</option></select></div>
+        <div class="f"><label>货品类别</label><select><option>家居百货</option><option>服饰鞋包</option><option>3C 数码</option><option>美妆个护</option><option>户外运动</option><option>其他</option></select></div>
+      </div>
+      <div class="f"><label>补充说明</label><textarea placeholder="例如：主要发美国，需要 DDP，含电池产品"></textarea></div>
+      <button class="btn bt" type="submit">提交需求 →</button>
+      <div class="ok">✓ 已提交，顾问将在 1 个工作日内联系你。（演示表单）</div>
+      <p class="note">本页面为跨境电商服务商网站演示模板，数据与资质均为示例。</p>
+    </form>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div>
+        <a class="logo" href="#" style="color:#fff"><i>启</i>启洋跨境</a>
+        <p style="margin-top:14px;font-size:12.5px;color:#7d94a8;max-width:270px;line-height:1.8">跨境仓储、清关、尾程配送与税务合规一站式服务商，2015 年成立于深圳。</p>
+      </div>
+      <div><h5>服务</h5><ul><li><a href="#proc">头程运输</a></li><li><a href="#proc">海外仓</a></li><li><a href="#cmp">税务合规</a></li><li><a href="#proc">退换货</a></li></ul></div>
+      <div><h5>资源</h5><ul><li><a href="#markets">市场覆盖</a></li><li><a href="#">运费查询</a></li><li><a href="#">卖家中心</a></li><li><a href="#">API 文档</a></li></ul></div>
+      <div><h5>联系</h5><ul><li>400-000-0000</li><li>sales@example.com</li><li>深圳 · 前海</li></ul></div>
+    </div>
+    <div class="fc"><span>© 2026 启洋跨境供应链有限公司　粤 ICP 备 00000000 号</span><span>本页为演示模板 · 时效与价格以实际报价为准</span></div>
+  </div>
+</footer>
+
+<script>
+  const hd=document.getElementById('hd');
+  addEventListener('scroll',()=>hd.classList.toggle('sc',scrollY>16));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+  document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4*60)+'ms';io.observe(el)});
+</script>
+</body>
+</html>

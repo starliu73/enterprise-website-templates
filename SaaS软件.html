@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>拓界 Flowdesk · 一站式项目协作平台</title>
+<style>
+  :root{
+    --bg:#0b0918; --bg-2:#120e26; --card:#171233; --purple:#8b7cff; --purple-2:#6d5cf0;
+    --violet:#c4b5fd; --cyan:#5eead4; --txt:#f2f0ff; --dim:#a5a0c4;
+    --line:rgba(160,150,220,.16);
+    --font:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--txt);font-family:var(--font);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+  header{position:fixed;top:0;left:0;right:0;z-index:60;transition:.35s}
+  header.sc{background:rgba(11,9,24,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:-.01em}
+  .logo i{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--purple),#4f46e5);display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:800}
+  .nl{display:flex;gap:30px;font-size:13.5px;color:var(--dim)}
+  .nl a:hover{color:#fff}
+  .nr{display:flex;align-items:center;gap:10px}
+  .gh{font-size:13.5px;color:var(--dim);padding:9px 14px}
+  .gh:hover{color:#fff}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:9px;font-size:13.5px;font-weight:600;cursor:pointer;border:none;transition:.25s;font-family:var(--font)}
+  .bp{background:linear-gradient(135deg,var(--purple),var(--purple-2));color:#fff;box-shadow:0 6px 20px -8px rgba(139,124,255,.8)}
+  .bp:hover{transform:translateY(-1px);box-shadow:0 12px 28px -10px rgba(139,124,255,.9)}
+  .bo{border:1px solid var(--line);color:var(--txt);background:rgba(255,255,255,.03)}
+  .bo:hover{background:rgba(255,255,255,.07);border-color:rgba(180,170,240,.35)}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+  .burger span{width:20px;height:2px;background:#fff}
+
+  /* HERO */
+  .hero{padding:140px 0 0;position:relative;text-align:center;overflow:hidden}
+  .glow{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none}
+  .g1{width:520px;height:420px;background:rgba(109,92,240,.35);top:-80px;left:50%;transform:translateX(-50%)}
+  .g2{width:360px;height:360px;background:rgba(94,234,212,.12);top:120px;right:-60px}
+  .g3{width:320px;height:320px;background:rgba(196,181,253,.12);top:60px;left:-80px}
+  .hero .wrap{position:relative;z-index:3}
+  .ann{display:inline-flex;align-items:center;gap:9px;background:rgba(139,124,255,.1);border:1px solid rgba(139,124,255,.3);padding:6px 6px 6px 14px;border-radius:99px;font-size:12px;color:var(--violet)}
+  .ann b{background:var(--purple);color:#fff;font-size:10px;padding:2px 8px;border-radius:99px;font-weight:700}
+  h1{font-size:clamp(34px,5.6vw,68px);line-height:1.1;letter-spacing:-.035em;font-weight:800;margin-top:26px}
+  h1 em{font-style:normal;background:linear-gradient(120deg,var(--violet),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hsub{max-width:600px;margin:24px auto 0;color:var(--dim);font-size:16px}
+  .hact{display:flex;gap:13px;justify-content:center;margin-top:34px;flex-wrap:wrap}
+  .hact .btn{padding:14px 26px;font-size:14px}
+  .hnote{margin-top:18px;font-size:12px;color:#7c779a}
+
+  /* APP MOCK */
+  .mockwrap{position:relative;margin-top:64px;padding:0 0 40px}
+  .mockwrap:before{content:"";position:absolute;inset:-40px 10% 20px;background:radial-gradient(ellipse at center,rgba(109,92,240,.35),transparent 70%);filter:blur(50px)}
+  .mock{position:relative;background:linear-gradient(180deg,#1b1638,#120e26);border:1px solid rgba(160,150,220,.24);border-radius:16px;overflow:hidden;box-shadow:0 50px 100px -40px rgba(0,0,0,.8);text-align:left}
+  .mbar{height:38px;display:flex;align-items:center;gap:7px;padding:0 16px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+  .mbar i{width:9px;height:9px;border-radius:50%;background:#3b3560}
+  .mbar span{margin-left:8px;font-size:10.5px;color:#6b658c;letter-spacing:.04em}
+  .mbody{display:grid;grid-template-columns:190px 1fr;min-height:400px}
+  .mside{border-right:1px solid var(--line);padding:14px 12px;background:rgba(255,255,255,.015)}
+  .mside .mt{font-size:9.5px;color:#5f5980;letter-spacing:.14em;padding:6px 8px}
+  .mi2{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:6px;font-size:11.5px;color:#9d97bd;margin-bottom:2px}
+  .mi2.on{background:rgba(139,124,255,.14);color:#d6cfff}
+  .mi2 i{width:6px;height:6px;border-radius:2px;background:#544d80}
+  .mi2.on i{background:var(--purple)}
+  .mmain{padding:16px 18px}
+  .mhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .mhead b{font-size:13px}
+  .mhead span{font-size:10px;color:#6b658c;border:1px solid var(--line);padding:4px 9px;border-radius:5px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:14px}
+  .kpi{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:8px;padding:10px 11px}
+  .kpi small{font-size:9px;color:#6b658c;display:block}
+  .kpi b{font-size:16px;display:block;margin-top:2px}
+  .kpi b i{font-size:9px;font-style:normal;color:var(--cyan);margin-left:3px}
+  .chart{background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:8px;padding:12px;height:150px;position:relative;overflow:hidden}
+  .chart path{stroke:url(#lg);stroke-width:2;fill:none}
+  .ch{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+  .cht{background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:8px;padding:10px}
+  .cht .h{display:flex;justify-content:space-between;font-size:9.5px;color:#6b658c;margin-bottom:8px}
+  .bar2{height:5px;background:#272044;border-radius:9px;margin-bottom:7px;overflow:hidden}
+  .bar2 i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--purple),var(--cyan))}
+
+  /* LOGOS */
+  .logos{border-block:1px solid var(--line);padding:34px 0;margin-top:20px}
+  .logos p{text-align:center;font-size:11px;color:#6b658c;letter-spacing:.2em;margin-bottom:22px}
+  .lrow{display:flex;justify-content:center;align-items:center;gap:52px;flex-wrap:wrap;opacity:.5}
+  .lrow b{font-size:15px;letter-spacing:.06em;font-weight:600;color:#c9c3e6}
+
+  section{padding:100px 0}
+  .sh{max-width:680px;margin:0 auto 56px;text-align:center}
+  .stag{display:inline-block;font-size:11px;letter-spacing:.2em;color:var(--purple);border:1px solid rgba(139,124,255,.3);padding:5px 12px;border-radius:99px;margin-bottom:18px}
+  h2{font-size:clamp(26px,3.4vw,42px);line-height:1.2;letter-spacing:-.03em;font-weight:800}
+  .sdesc{margin-top:16px;color:var(--dim);font-size:15px}
+
+  /* FEATURES */
+  .fg1{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .ft{background:linear-gradient(160deg,rgba(23,18,51,.9),rgba(18,14,38,.6));border:1px solid var(--line);border-radius:18px;padding:32px;transition:.3s}
+  .ft:hover{border-color:rgba(139,124,255,.36);transform:translateY(-4px)}
+  .ft.big{grid-column:1/-1;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:44px}
+  .ft .ic{width:42px;height:42px;border-radius:11px;background:rgba(139,124,255,.12);border:1px solid rgba(139,124,255,.24);display:grid;place-items:center;margin-bottom:20px}
+  .ft .ic svg{width:20px;height:20px;stroke:var(--violet);fill:none;stroke-width:1.7}
+  .ft h3{font-size:19px;margin-bottom:10px;font-weight:700;letter-spacing:-.01em}
+  .ft p{font-size:13.5px;color:var(--dim);line-height:1.8}
+  .flowviz{display:grid;gap:8px}
+  .fv{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:11.5px;color:#c5c0e0}
+  .fv .dot{width:7px;height:7px;border-radius:50%;background:var(--purple);flex:0 0 auto}
+  .fv .dot.c{background:var(--cyan)}.fv .dot.v{background:#f0abfc}
+  .fv span{margin-left:auto;font-size:10px;color:#6b658c}
+
+  /* PRICING */
+  .price{background:linear-gradient(180deg,transparent,rgba(109,92,240,.06),transparent)}
+  .pg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
+  .pc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:32px 28px;position:relative;transition:.3s}
+  .pc:hover{border-color:rgba(139,124,255,.4)}
+  .pc.hot{background:linear-gradient(170deg,#241c52,#1a1440);border-color:rgba(139,124,255,.55);box-shadow:0 30px 70px -40px rgba(109,92,240,.7);transform:translateY(-6px)}
+  .pc .tag{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--purple),var(--purple-2));font-size:10.5px;padding:4px 13px;border-radius:99px;white-space:nowrap;font-weight:700}
+  .pc h3{font-size:15px;color:var(--dim);font-weight:600}
+  .pc .pr{font-size:42px;font-weight:800;letter-spacing:-.03em;margin:14px 0 4px;line-height:1}
+  .pc .pr i{font-size:14px;font-weight:500;font-style:normal;color:var(--dim)}
+  .pc .pd{font-size:12px;color:#7c779a}
+  .pc ul{list-style:none;margin:26px 0;display:grid;gap:12px;font-size:13px;color:#c8c3e2}
+  .pc ul li{display:flex;gap:9px;line-height:1.6}
+  .pc ul li:before{content:"✓";color:var(--cyan);font-weight:800;font-size:12px}
+  .pc .btn{width:100%;justify-content:center;padding:12px}
+  .pc.hot .btn{background:linear-gradient(135deg,var(--purple),var(--purple-2))}
+
+  /* QUOTE */
+  .qg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .q{background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:16px;padding:28px}
+  .q .stars{color:var(--cyan);font-size:12px;letter-spacing:2px;margin-bottom:14px}
+  .q p{font-size:13.5px;color:#d3cfe8;line-height:1.85}
+  .q .who{display:flex;align-items:center;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+  .q .av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--purple),#4f46e5);display:grid;place-items:center;font-size:12px;font-weight:700}
+  .q .who b{font-size:12.5px;display:block}
+  .q .who span{font-size:10.5px;color:#7c779a}
+
+  /* CTA */
+  .cta{padding:0 0 100px}
+  .ctabox{background:linear-gradient(135deg,#241c52,#151038 60%,#0f2a3a);border:1px solid rgba(139,124,255,.32);border-radius:24px;padding:64px;text-align:center;position:relative;overflow:hidden}
+  .ctabox:before{content:"";position:absolute;width:400px;height:400px;background:radial-gradient(circle,rgba(139,124,255,.4),transparent 70%);top:-200px;left:50%;transform:translateX(-50%);filter:blur(40px)}
+  .ctabox h2{position:relative;z-index:2;font-size:clamp(26px,3.4vw,42px)}
+  .ctabox p{position:relative;z-index:2;color:var(--dim);margin-top:14px;font-size:14.5px}
+  .ctabox .hact{margin-top:30px}
+
+  footer{border-top:1px solid var(--line);padding:56px 0 26px;background:#080614}
+  .fg{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;gap:36px;padding-bottom:40px}
+  footer h5{font-size:12px;color:#fff;margin-bottom:14px;letter-spacing:.06em}
+  footer ul{list-style:none;display:grid;gap:8px;font-size:12.5px;color:#8b86a8}
+  footer a:hover{color:var(--violet)}
+  .fc{border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11.5px;color:#5c577a}
+
+  .rv{opacity:0;transform:translateY(26px);transition:.8s cubic-bezier(.2,.7,.3,1)}
+  .rv.in{opacity:1;transform:none}
+
+  @media(max-width:1020px){
+    .mbody{grid-template-columns:1fr}
+    .mside{display:none}
+    .ft.big{grid-template-columns:1fr;gap:26px}
+    .pg{grid-template-columns:1fr;max-width:460px;margin:0 auto}
+    .pc.hot{transform:none}
+    .qg{grid-template-columns:1fr}
+    .fg{grid-template-columns:1fr 1fr}
+    .ctabox{padding:44px 26px}
+  }
+  @media(max-width:720px){
+    .nl,.gh{display:none}
+    .burger{display:flex}
+    .nl.open{display:flex;position:absolute;top:72px;left:0;right:0;background:#0c0a1a;flex-direction:column;gap:0;padding:6px 28px 18px;border-bottom:1px solid var(--line)}
+    .nl.open a{padding:13px 0;border-bottom:1px solid var(--line)}
+    nav>.nr .bo{display:none}
+    .hero{padding-top:112px}
+    section{padding:68px 0}
+    .fg1{grid-template-columns:1fr}
+    .kpis{grid-template-columns:1fr 1fr}
+    .fg{grid-template-columns:1fr}
+    .ch{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header id="hd">
+  <nav class="wrap">
+    <a class="logo" href="#"><i>F</i>Flowdesk</a>
+    <div class="nl" id="nl">
+      <a href="#feat">产品能力</a>
+      <a href="#price">定价</a>
+      <a href="#quote">客户评价</a>
+      <a href="#">文档</a>
+    </div>
+    <div class="nr">
+      <a class="gh" href="#">登录</a>
+      <button class="btn bo">预约演示</button>
+      <button class="btn bp" onclick="location.href='#cta'">免费开始</button>
+      <div class="burger" onclick="document.getElementById('nl').classList.toggle('open')"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+  <div class="wrap">
+    <span class="ann"><b>NEW</b> AI 自动拆解任务已上线 →</span>
+    <h1>把项目拆成<br><em>今天就能做完的事</em></h1>
+    <p class="hsub">Flowdesk 把需求、任务、进度与复盘放进同一个视图。团队不再花时间对表，而是花时间把事情做完。</p>
+    <div class="hact">
+      <button class="btn bp">免费试用 14 天 →</button>
+      <button class="btn bo">看 3 分钟演示</button>
+    </div>
+    <p class="hnote">无需信用卡 · 5 分钟完成团队导入 · 支持私有化部署</p>
+
+    <div class="mockwrap">
+      <div class="mock">
+        <div class="mbar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>flowdesk / 项目总览</span></div>
+        <div class="mbody">
+          <div class="mside">
+            <div class="mt">工作区</div>
+            <div class="mi2 on"><i></i>项目总览</div>
+            <div class="mi2"><i></i>我的任务</div>
+            <div class="mi2"><i></i>需求池</div>
+            <div class="mi2"><i></i>迭代看板</div>
+            <div class="mt" style="margin-top:14px">团队</div>
+            <div class="mi2"><i></i>产品组</div>
+            <div class="mi2"><i></i>研发组</div>
+            <div class="mi2"><i></i>设计组</div>
+          </div>
+          <div class="mmain">
+            <div class="mhead"><b>Q4 版本迭代 · Sprint 12</b><span>剩余 6 天</span></div>
+            <div class="kpis">
+              <div class="kpi"><small>完成率</small><b>78%<i>↑12</i></b></div>
+              <div class="kpi"><small>进行中</small><b>24</b></div>
+              <div class="kpi"><small>阻塞</small><b>3</b></div>
+              <div class="kpi"><small>本周交付</small><b>41<i>项</i></b></div>
+            </div>
+            <div class="chart">
+              <svg viewBox="0 0 500 120" preserveAspectRatio="none" style="width:100%;height:100%">
+                <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8b7cff"/><stop offset="1" stop-color="#5eead4"/></linearGradient>
+                <linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b7cff" stop-opacity=".28"/><stop offset="1" stop-color="#8b7cff" stop-opacity="0"/></linearGradient></defs>
+                <path d="M0 96 C40 90 60 72 100 74 C140 76 160 46 200 52 C240 58 260 34 300 38 C340 42 360 22 400 26 C440 30 460 12 500 16 L500 120 L0 120Z" fill="url(#ar)"/>
+                <path d="M0 96 C40 90 60 72 100 74 C140 76 160 46 200 52 C240 58 260 34 300 38 C340 42 360 22 400 26 C440 30 460 12 500 16" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="ch">
+              <div class="cht"><div class="h"><span>需求评审</span><span>92%</span></div><div class="bar2"><i style="width:92%"></i></div>
+                <div class="h"><span>开发完成</span><span>68%</span></div><div class="bar2"><i style="width:68%"></i></div></div>
+              <div class="cht"><div class="h"><span>测试覆盖</span><span>81%</span></div><div class="bar2"><i style="width:81%"></i></div>
+                <div class="h"><span>上线准备</span><span>45%</span></div><div class="bar2"><i style="width:45%"></i></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="logos">
+  <div class="wrap">
+    <p>已在 2,400+ 团队中运行</p>
+    <div class="lrow"><b>云启科技</b><b>Northwind</b><b>数联云</b><b>MONO</b><b>恒图资本</b><b>Stackline</b></div>
+  </div>
+</div>
+
+<section id="feat">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="stag">CAPABILITIES</span>
+      <h2>少开三个会，多做完一件事</h2>
+      <p class="sdesc">不是再加一个工具，而是把散在群聊、表格和邮件里的工作收拢到一起。</p>
+    </div>
+    <div class="fg1">
+      <div class="ft big rv">
+        <div>
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg></div>
+          <h3>AI 帮你把一句话拆成任务清单</h3>
+          <p>输入“下周三上线新版结算页”，自动生成需求、子任务、负责人建议与验收标准。你可以直接改，也可以全部推翻。</p>
+        </div>
+        <div class="flowviz">
+          <div class="fv"><span class="dot"></span>需求：新版结算页上线<span>待评审</span></div>
+          <div class="fv"><span class="dot c"></span>子任务：接口联调<span>张伟 · 2d</span></div>
+          <div class="fv"><span class="dot c"></span>子任务：异常态设计<span>李楠 · 1d</span></div>
+          <div class="fv"><span class="dot v"></span>验收：支付成功率 ≥ 99.2%<span>自动校验</span></div>
+        </div>
+      </div>
+      <div class="ft rv">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+        <h3>一个视图看清全局</h3>
+        <p>看板、列表、甘特、日历随时切换，所有人的进度在同一张图上，不用再逐个问。</p>
+      </div>
+      <div class="ft rv">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>权限细到字段</h3>
+        <p>外包只看自己模块，财务只看预算列。支持 SSO、审计日志与私有化部署。</p>
+      </div>
+      <div class="ft rv">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+        <h3>复盘自动生成</h3>
+        <p>迭代结束自动汇总延期原因、阻塞时长与人力分布，复盘会前五分钟就能看完。</p>
+      </div>
+      <div class="ft rv">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+        <h3>评论即任务</h3>
+        <p>在文档或设计稿上圈选一句话，直接转为任务并关联上下文，不用复制粘贴。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="price" class="price">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="stag">PRICING</span>
+      <h2>按人付费，不按功能收费</h2>
+      <p class="sdesc">所有版本都包含完整协作功能。年付立减 20%，随时可导出全部数据。</p>
+    </div>
+    <div class="pg">
+      <div class="pc rv">
+        <h3>团队版</h3>
+        <div class="pr">¥39<i> /人/月</i></div>
+        <div class="pd">适合 5–30 人的小团队</div>
+        <ul><li>无限项目与任务</li><li>看板 / 甘特 / 日历</li><li>AI 任务拆解 200 次/月</li><li>基础权限与成员管理</li></ul>
+        <button class="btn bo">开始免费试用</button>
+      </div>
+      <div class="pc hot rv">
+        <div class="tag">最受欢迎</div>
+        <h3>成长版</h3>
+        <div class="pr">¥79<i> /人/月</i></div>
+        <div class="pd">适合 30–200 人的成长型团队</div>
+        <ul><li>包含团队版全部功能</li><li>AI 任务拆解不限次</li><li>字段级权限与审计日志</li><li>SSO 与部门空间</li><li>专属客户成功经理</li></ul>
+        <button class="btn bp">开始免费试用 →</button>
+      </div>
+      <div class="pc rv">
+        <h3>企业版</h3>
+        <div class="pr">定制</div>
+        <div class="pd">适合 200 人以上或强合规要求</div>
+        <ul><li>私有化 / 专属云部署</li><li>定制字段与审批流</li><li>API 与数据仓库对接</li><li>等保三级合规支持</li><li>7×24 技术支持</li></ul>
+        <button class="btn bo">联系销售</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="quote">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="stag">CUSTOMERS</span>
+      <h2>他们用 Flowdesk 之后</h2>
+    </div>
+    <div class="qg">
+      <div class="q rv"><div class="stars">★★★★★</div><p>“以前每周一上午都在对齐进度，现在直接看看板。会议从 3 小时压到 40 分钟，还没人跑题。”</p><div class="who"><div class="av">陈</div><div><b>陈默</b><span>云启科技 · 研发总监</span></div></div></div>
+      <div class="q rv"><div class="stars">★★★★★</div><p>“AI 拆任务一开始我们不信，试了两周后，需求评审的会前准备时间少了一半。”</p><div class="who"><div class="av">林</div><div><b>林书言</b><span>数联云 · 产品负责人</span></div></div></div>
+      <div class="q rv"><div class="stars">★★★★★</div><p>“能私有化部署这一点打动了我们。数据不出内网，审计日志也满足合规要求。”</p><div class="who"><div class="av">赵</div><div><b>赵启明</b><span>恒图资本 · CIO</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="cta" id="cta">
+  <div class="wrap">
+    <div class="ctabox rv">
+      <h2>今天建一个项目，<br>明天就知道值不值</h2>
+      <p>14 天全功能试用，不需要信用卡。试用结束前可一键导出全部数据。</p>
+      <div class="hact">
+        <button class="btn bp">免费开始 →</button>
+        <button class="btn bo">预约 30 分钟演示</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div>
+        <a class="logo" href="#"><i>F</i>Flowdesk</a>
+        <p style="margin-top:14px;font-size:12.5px;color:#7c779a;max-width:250px;line-height:1.8">一站式项目协作平台，让团队把时间花在做事上，而不是对表。</p>
+      </div>
+      <div><h5>产品</h5><ul><li><a href="#feat">功能总览</a></li><li><a href="#price">定价</a></li><li><a href="#">更新日志</a></li><li><a href="#">API 文档</a></li></ul></div>
+      <div><h5>方案</h5><ul><li><a href="#">研发团队</a></li><li><a href="#">设计团队</a></li><li><a href="#">市场团队</a></li><li><a href="#">私有化部署</a></li></ul></div>
+      <div><h5>公司</h5><ul><li><a href="#">关于我们</a></li><li><a href="#">客户案例</a></li><li><a href="#">招聘</a></li><li><a href="#">联系</a></li></ul></div>
+      <div><h5>支持</h5><ul><li><a href="#">帮助中心</a></li><li><a href="#">状态页</a></li><li><a href="#">隐私政策</a></li><li><a href="#">服务条款</a></li></ul></div>
+    </div>
+    <div class="fc"><span>© 2026 Flowdesk Inc.　沪 ICP 备 00000000 号</span><span>本页为演示模板 · 数据均为示例</span></div>
+  </div>
+</footer>
+
+<script>
+  const hd=document.getElementById('hd');
+  addEventListener('scroll',()=>hd.classList.toggle('sc',scrollY>16));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+  document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3*80)+'ms';io.observe(el)});
+</script>
+</body>
+</html>

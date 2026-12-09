@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>远航国际教育 · 留学申请与学业规划</title>
+<style>
+  :root{
+    --navy:#12224a; --navy-2:#1a3060; --gold:#c9a227; --gold-2:#e3c665;
+    --bg:#f6f8fc; --ink:#131c34; --ink-2:#5a6278; --line:#dde2ee;
+    --serif:Georgia,"Songti SC","Noto Serif SC","Source Han Serif SC","SimSun",serif;
+    --font:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:#fff;color:var(--ink);font-family:var(--font);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+
+  header{position:fixed;top:0;left:0;right:0;z-index:50;transition:.3s;background:rgba(255,255,255,.95);backdrop-filter:blur(12px)}
+  header.sc{border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:18px;color:var(--navy)}
+  .logo i{width:36px;height:36px;border-radius:9px;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-style:normal;font-family:var(--serif);font-size:16px}
+  .nl{display:flex;gap:30px;font-size:13.5px;color:var(--ink-2)}
+  .nl a:hover{color:var(--navy)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:8px;font-size:13.5px;font-weight:600;cursor:pointer;border:none;transition:.25s;font-family:var(--font)}
+  .bg4{background:var(--navy);color:#fff}
+  .bg4:hover{background:var(--navy-2);transform:translateY(-1px)}
+  .bd{background:var(--gold);color:#221c05}
+  .bd:hover{background:var(--gold-2);transform:translateY(-1px)}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+  .burger span{width:22px;height:2px;background:var(--ink)}
+
+  /* HERO */
+  .hero{padding:126px 0 70px;background:linear-gradient(180deg,var(--bg),#fff)}
+  .hg{display:grid;grid-template-columns:1.04fr .96fr;gap:54px;align-items:center}
+  .kick{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;font-weight:700;color:var(--navy);background:#fff;border:1px solid var(--line);padding:7px 15px;border-radius:99px}
+  h1{font-size:clamp(31px,4.5vw,54px);line-height:1.2;letter-spacing:-.025em;font-weight:800;margin-top:22px;color:var(--navy)}
+  h1 em{font-style:normal;color:var(--gold);position:relative}
+  h1 em:after{content:"";position:absolute;left:0;right:0;bottom:4px;height:8px;background:rgba(201,162,39,.25);z-index:-1}
+  .hsub{margin-top:20px;font-size:15px;color:var(--ink-2);max-width:440px;line-height:1.9}
+  .hact{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+  .hps{display:flex;gap:34px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line);flex-wrap:wrap}
+  .hp b{font-size:26px;font-weight:800;color:var(--navy);display:block;line-height:1.1}
+  .hp b i{font-size:12px;font-style:normal;color:var(--gold)}
+  .hp span{font-size:11.5px;color:var(--ink-2)}
+
+  /* TIMELINE CARD */
+  .tcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px 30px 26px;box-shadow:0 34px 70px -52px rgba(18,34,74,.4)}
+  .tcard .tt{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:22px}
+  .tcard .tt b{font-size:16px;color:var(--navy)}
+  .tcard .tt span{font-size:11px;color:var(--gold);font-weight:700;letter-spacing:.1em}
+  .tl3{display:grid;gap:0}
+  .tl4{display:grid;grid-template-columns:60px 1fr auto;gap:14px;padding:14px 0;border-bottom:1px dashed var(--line);position:relative}
+  .tl4:last-child{border-bottom:none}
+  .tl4 .dm{font-family:var(--serif);font-size:12px;color:var(--gold);font-weight:700;padding-top:3px}
+  .tl4 h4{font-size:14px;color:var(--ink);font-weight:600}
+  .tl4 p{font-size:11.8px;color:var(--ink-2);margin-top:2px;line-height:1.6}
+  .tl4 .st2{font-size:10px;padding:3px 10px;border-radius:99px;background:#eef4fb;color:#3f5a9e;font-weight:700;align-self:center}
+  .tl4.done .st2{background:#eaf5e4;color:#2c6e2c}
+  .tcard .note2{margin-top:18px;font-size:11px;color:var(--ink-2);background:var(--bg);border-radius:10px;padding:11px 14px;line-height:1.7}
+
+  section{padding:96px 0}
+  .sh{max-width:630px;margin-bottom:48px}
+  .stag{font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--gold);display:block;margin-bottom:13px}
+  h2{font-size:clamp(25px,3.4vw,40px);line-height:1.25;letter-spacing:-.02em;font-weight:800;color:var(--navy)}
+  .sdesc{margin-top:14px;color:var(--ink-2);font-size:14.5px}
+
+  /* DESTINATIONS */
+  .dest{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .dt{border:1px solid var(--line);border-radius:16px;padding:30px 26px;transition:.3s;position:relative;overflow:hidden;background:#fff}
+  .dt:hover{border-color:var(--gold);box-shadow:0 26px 50px -42px rgba(18,34,74,.5);transform:translateY(-4px)}
+  .dt .flag{width:44px;height:30px;border-radius:5px;margin-bottom:18px}
+  .dt h3{font-size:16.5px;margin-bottom:8px}
+  .dt p{font-size:12.3px;color:var(--ink-2);line-height:1.75}
+  .dt .st3{display:flex;gap:16px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:11px;color:var(--ink-2)}
+  .dt .st3 b{color:var(--navy);font-size:13px;display:block}
+
+  /* SERVICE */
+  .serv2{background:var(--navy);color:#fff;padding:96px 0}
+  .serv2 h2{color:#fff}
+  .serv2 .stag{color:var(--gold)}
+  .serv2 .sdesc{color:#aab4cf}
+  .sg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:0}
+  .sv{border:1px solid rgba(201,162,39,.25);border-radius:16px;padding:32px 28px;background:rgba(255,255,255,.03);transition:.3s}
+  .sv:hover{background:rgba(201,162,39,.08);border-color:rgba(201,162,39,.45)}
+  .sv .n{font-family:var(--serif);font-size:12px;color:var(--gold);letter-spacing:.1em}
+  .sv h3{font-size:18px;margin:14px 0 10px}
+  .sv p{font-size:12.8px;color:#aab4cf;line-height:1.85}
+  .sv ul{list-style:none;margin-top:18px;display:grid;gap:10px;font-size:12.5px;color:#d3daea}
+  .sv ul li{display:flex;gap:9px}
+  .sv ul li:before{content:"◆";color:var(--gold);font-size:8px;padding-top:4px}
+
+  /* CONSULTANTS */
+  .cons{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .co{text-align:center;border:1px solid var(--line);border-radius:16px;padding:34px 24px;transition:.3s;background:#fff}
+  .co:hover{border-color:var(--gold);transform:translateY(-4px)}
+  .co .av{width:74px;height:74px;border-radius:50%;margin:0 auto 18px;background:linear-gradient(160deg,var(--navy),var(--navy-2));display:grid;place-items:center;color:var(--gold);font-family:var(--serif);font-size:26px;border:3px solid #f0e8d0}
+  .co h4{font-size:16px;font-weight:700}
+  .co .al{font-size:11px;color:var(--gold);font-weight:700;margin-top:3px;letter-spacing:.06em}
+  .co p{font-size:11.8px;color:var(--ink-2);margin-top:12px;line-height:1.75}
+  .co .tag2{margin-top:14px;font-size:10.5px;color:var(--ink-2);background:var(--bg);border-radius:99px;padding:4px 12px;display:inline-block}
+
+  /* NUMBERS */
+  .nums{background:var(--bg);border-block:1px solid var(--line)}
+  .ng{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .n3{background:#fff;padding:34px 26px;text-align:center}
+  .n3 b{font-size:32px;color:var(--navy);font-weight:800;letter-spacing:-.02em;display:block;line-height:1}
+  .n3 b i{font-size:13px;font-style:normal;color:var(--gold)}
+  .n3 span{font-size:11.5px;color:var(--ink-2);display:block;margin-top:9px}
+
+  /* CTA */
+  .cta{padding:0 0 96px}
+  .ctag{display:grid;grid-template-columns:1fr 1fr;gap:60px;background:linear-gradient(140deg,var(--bg),#eef1f8);border:1px solid var(--line);border-radius:26px;padding:56px;align-items:start}
+  .cta h2{font-size:clamp(24px,3vw,36px)}
+  .clist{margin-top:26px;display:grid;gap:13px;font-size:13.5px;color:var(--ink-2)}
+  .clist div{display:flex;gap:10px}
+  .clist div:before{content:"✓";color:var(--gold);font-weight:800}
+  .cinfo{margin-top:26px;font-size:13px;color:var(--ink-2);display:grid;gap:6px}
+  .form{background:#fff;border:1px solid var(--line);border-radius:18px;padding:32px;box-shadow:0 30px 60px -50px rgba(18,34,74,.5)}
+  .form h3{font-size:17px;color:var(--navy)}
+  .form .hint{font-size:12px;color:var(--ink-2);margin:4px 0 18px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .f{margin-bottom:12px}
+  .f label{display:block;font-size:11.5px;color:var(--ink-2);margin-bottom:6px}
+  .f input,.f select,.f textarea{width:100%;border:1px solid #d9dfee;background:#fbfcfe;border-radius:9px;padding:11px 13px;font-size:13.5px;font-family:var(--font);color:var(--ink);outline:none;transition:.2s}
+  .f input:focus,.f select:focus,.f textarea:focus{border-color:var(--navy-2);box-shadow:0 0 0 3px rgba(26,48,96,.08)}
+  .f textarea{min-height:70px;resize:vertical}
+  .form .bd{width:100%;justify-content:center;padding:13px;margin-top:6px}
+  .ok{display:none;margin-top:12px;font-size:12.5px;color:var(--navy);background:#e8edf8;padding:10px 13px;border-radius:8px}
+  .note{font-size:10.5px;color:#9aa2b6;margin-top:10px;line-height:1.6}
+
+  footer{background:#0d1730;color:#8a94b2;padding:50px 0 24px;font-size:13px}
+  .fg{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:38px;padding-bottom:34px}
+  footer h5{color:#fff;font-size:12.5px;margin-bottom:13px}
+  footer ul{list-style:none;display:grid;gap:8px;font-size:12.5px}
+  footer a:hover{color:var(--gold)}
+  .fc{border-top:1px solid rgba(255,255,255,.1);padding-top:18px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:10.5px;color:#5c6785}
+
+  .rv{opacity:0;transform:translateY(26px);transition:.85s cubic-bezier(.2,.7,.3,1)}
+  .rv.in{opacity:1;transform:none}
+
+  @media(max-width:1000px){
+    .hg,.ctag{grid-template-columns:1fr;gap:44px}
+    .dest,.cons{grid-template-columns:1fr 1fr}
+    .sg{grid-template-columns:1fr}
+    .ng{grid-template-columns:1fr 1fr}
+    .fg{grid-template-columns:1fr 1fr}
+    .ctag{padding:36px 26px}
+  }
+  @media(max-width:720px){
+    .nl{display:none}
+    .burger{display:flex}
+    .nl.open{display:flex;position:absolute;top:78px;left:0;right:0;background:#fff;flex-direction:column;gap:0;padding:6px 28px 18px;border-bottom:1px solid var(--line)}
+    .nl.open a{padding:13px 0;border-bottom:1px solid var(--line)}
+    nav>.btn{display:none}
+    .hero{padding-top:112px}
+    section{padding:66px 0}
+    .dest,.cons,.row2,.ng,.fg{grid-template-columns:1fr}
+    .hps{gap:24px}
+  }
+</style>
+</head>
+<body>
+
+<header id="hd">
+  <nav class="wrap">
+    <a class="logo" href="#"><i>远</i>远航国际教育</a>
+    <div class="nl" id="nl">
+      <a href="#dest">留学目的地</a>
+      <a href="#serv">服务体系</a>
+      <a href="#cons">顾问团队</a>
+      <a href="#cta10">免费评估</a>
+    </div>
+    <button class="btn bd" onclick="document.getElementById('cta10').scrollIntoView({behavior:'smooth'})">免费申请评估</button>
+    <div class="burger" onclick="document.getElementById('nl').classList.toggle('open')"><span></span><span></span><span></span></div>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="wrap hg">
+    <div>
+      <span class="kick">★ 2026 FALL · 前一百名校 offer 412 枚</span>
+      <h1>把申请材料，<br>做成<em>招生官想读</em>的样子</h1>
+      <p class="hsub">远航只做留学申请与学业规划：不代写文书、不承诺"保录"。我们把你的经历挖出来、讲清楚——这件事比包装重要得多。</p>
+      <div class="hact">
+        <button class="btn bd" onclick="document.getElementById('cta10').scrollIntoView({behavior:'smooth'})">开始免费评估 →</button>
+        <a class="btn bg4" href="#dest">看看去哪儿读</a>
+      </div>
+      <div class="hps">
+        <div class="hp"><b>412</b><span>2026 秋季 offer</span></div>
+        <div class="hp"><b>98<i>%</i></b><span>学员进前 100</span></div>
+        <div class="hp"><b>11<i>年</i></b><span>深耕申请季</span></div>
+        <div class="hp"><b>1:3</b><span>顾问学员配比</span></div>
+      </div>
+    </div>
+    <div class="tcard rv">
+      <div class="tt"><b>你的申请季时间轴</b><span>FALL 2026</span></div>
+      <div class="tl3">
+        <div class="tl4 done"><div class="dm">3月</div><div><h4>定方向 · 选校单</h4><p> GPA、语言成绩与预算约束下建立冲刺/匹配/保底三档选校表</p></div><span class="st2">已完成</span></div>
+        <div class="tl4 done"><div class="dm">5月</div><div><h4>背景提升收尾</h4><p>科研 / 实习 / 竞赛任选其一做深，不做凑数活动</p></div><span class="st2">已完成</span></div>
+        <div class="tl4"><div class="dm">8月</div><div><h4>文书打磨</h4><p>三轮修改 + 外籍编辑润色，只讲属于你的故事</p></div><span class="st2">进行中</span></div>
+        <div class="tl4"><div class="dm">10月</div><div><h4>网申与面试</h4><p>网申填写复核、模拟面试与 waitlist 应对策略</p></div><span class="st2">待开始</span></div>
+        <div class="tl4"><div class="dm">次年3月</div><div><h4>行前准备</h4><p>签证、住宿、选课与境外生活指南</p></div><span class="st2">待开始</span></div>
+      </div>
+      <div class="note2">🕐 大一大二开始规划的同学，背景提升时间通常更从容，录取结果也更理想。</div>
+    </div>
+  </div>
+</div>
+
+<section id="dest">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="stag">DESTINATIONS / 目的地</span>
+      <h2>主流目的地，我们都有专职团队</h2>
+      <p class="sdesc">每个目的地由在该国（或地区）读过书的主顾问负责，不跨行带案。</p>
+    </div>
+    <div class="dest">
+      <div class="dt rv"><div class="flag" style="background:linear-gradient(90deg,#1a3a8f 40%,#c8102e 40%)"></div><h3>美国</h3><p>综合性大学与文理学院，标化可选时代的软性背景策略。</p><div class="st3"><div><b>196</b>枚 offer</div><div><b>9</b>位主顾问</div></div></div>
+      <div class="dt rv"><div class="flag" style="background:linear-gradient(180deg,#1a3a8f 50%,#c8102e 50%)"></div><h3>英国</h3><p>G5 与罗素集团，PS 一稿多校的差异化改写策略。</p><div class="st3"><div><b>118</b>枚 offer</div><div><b>6</b>位主顾问</div></div></div>
+      <div class="dt rv"><div class="flag" style="background:linear-gradient(90deg,#c8102e 40%,#fff 40%,#fff 60%,#00247d 60%)"></div><h3>澳大利亚 / 新西兰</h3><p>入学灵活、可跨专业，适合预算与时间敏感的方案。</p><div class="st3"><div><b>54</b>枚 offer</div><div><b>3</b>位主顾问</div></div></div>
+      <div class="dt rv"><div class="flag" style="background:linear-gradient(135deg,#f5f5f5 50%,#bc002d 50%)"></div><h3>中国香港 / 新加坡</h3><p>离家近、学制短，港三新二的提前批与滚动录取节奏。</p><div class="st3"><div><b>44</b>枚 offer</div><div><b>3</b>位主顾问</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="serv" class="serv2">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="stag">SERVICES / 服务体系</span>
+      <h2>三个阶段，各司其职</h2>
+      <p class="sdesc">从「选什么方向」到「落地安顿」，一个团队跟到底，中途不换人。</p>
+    </div>
+    <div class="sg">
+      <div class="sv rv">
+        <span class="n">PHASE 01</span>
+        <h3>学业规划</h3>
+        <p>大一大二就该开始的部分：方向比努力更早决定结果。</p>
+        <ul><li>专业方向与职业路径访谈</li><li>学期 GPA 与选课规划</li><li>语言考试时间表</li><li>寒暑假背景提升安排</li></ul>
+      </div>
+      <div class="sv rv">
+        <span class="n">PHASE 02</span>
+        <h3>申请季执行</h3>
+        <p>选校到网申的全流程，材料由你提供事实、我们负责结构。</p>
+        <ul><li>三档选校表与申请策略</li><li>文书大纲 + 三轮修改 + 外籍润色</li><li>推荐人沟通指导</li><li>网申填写与材料复核</li></ul>
+      </div>
+      <div class="sv rv">
+        <span class="n">PHASE 03</span>
+        <h3>录取后与行前</h3>
+        <p>offer 不是终点，签证与落地安排同样容易出错。</p>
+        <ul><li>offer 比较与押金决策</li><li>签证材料与面签模拟</li><li>住宿申请与接机</li><li>选课建议与校友对接</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cons">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="stag">CONSULTANTS / 顾问</span>
+      <h2>带你的顾问，都留过学</h2>
+      <p class="sdesc">每位主顾问最多同时带 3 名学员，全程不换人。以下为核心顾问，其余团队可在评估时了解。</p>
+    </div>
+    <div class="cons">
+      <div class="co rv"><div class="av">Q</div><h4>秦朗</h4><div class="al">美国方向 · 创始人</div><p>约翰霍普金斯大学硕士，从业 11 年，带出 9 位 Ivy 学员。</p><span class="tag2">累计学员 300+</span></div>
+      <div class="co rv"><div class="av">S</div><h4>苏云</h4><div class="al">英国 / 中国香港</div><p>伦敦政治经济学院硕士，G5 offer 收割机，文书风格克制。</p><span class="tag2">累计学员 200+</span></div>
+      <div class="co rv"><div class="av">H</div><h4>韩墨</h4><div class="al">理工科方向</div><p>新加坡国立大学博士，专攻 CS / EE / DS 硕博申请。</p><span class="tag2">科研背景规划</span></div>
+      <div class="co rv"><div class="av">D</div><h4>董晴</h4><div class="al">艺术与交叉学科</div><p>皇家艺术学院硕士，作品集叙事与排版指导。</p><span class="tag2">累计学员 120+</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="nums">
+  <div class="wrap">
+    <div class="sh rv" style="margin-bottom:36px">
+      <span class="stag">RESULTS / 成绩</span>
+      <h2>用结果说话，也敢亮过程</h2>
+      <p class="sdesc">完整录取档案（含未录取案例的复盘）可在评估后到办公室查阅。</p>
+    </div>
+    <div class="ng">
+      <div class="n3"><b>412</b><span>2026 秋季 offer 总数</span></div>
+      <div class="n3"><b>98<i>%</i></b><span>学员进入前一百院校</span></div>
+      <div class="n3"><b>36<i>位</i></b><span>美国前三十</span></div>
+      <div class="n3"><b>21<i>位</i></b><span>博士全奖</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="cta" id="cta10">
+  <div class="wrap">
+    <div class="ctag rv">
+      <div>
+        <span class="stag">ASSESSMENT / 免费评估</span>
+        <h2>一次 30 分钟的评估，<br>先听真话再谈合作</h2>
+        <div class="clist">
+          <div>现有条件定位：能冲到哪一档院校</div>
+          <div>差距分析：GPA / 语言 / 背景缺什么</div>
+          <div>时间表：从现在到申请季的节奏</div>
+          <div>不签合同也给出书面评估摘要</div>
+        </div>
+        <div class="cinfo">
+          <div>电话　400-000-0000（工作日 10:00–19:00）</div>
+          <div>邮箱　apply@example.com</div>
+          <div>地址　北京市海淀区中关村大街 000 号 8 层</div>
+        </div>
+      </div>
+      <form class="form" onsubmit="event.preventDefault();this.querySelector('.ok').style.display='block'">
+        <h3>免费申请评估</h3>
+        <p class="hint">填写后 1 个工作日内顾问联系，评估免费且无后续推销电话。</p>
+        <div class="row2">
+          <div class="f"><label>姓名</label><input required placeholder="称呼"></div>
+          <div class="f"><label>在读年级</label><select><option>大一 / 大二</option><option>大三</option><option>大四 / 已毕业</option><option>高中生</option></select></div>
+        </div>
+        <div class="row2">
+          <div class="f"><label>手机号</label><input required placeholder="用于预约评估"></div>
+          <div class="f"><label>意向方向</label><select><option>美国</option><option>英国</option><option>澳大利亚 / 新西兰</option><option>中国香港 / 新加坡</option><option>还没想好</option></select></div>
+        </div>
+        <div class="row2">
+          <div class="f"><label>GPA（约）</label><input placeholder="如 3.4 / 4.0"></div>
+          <div class="f"><label>语言成绩（如有）</label><input placeholder="如托福 100"></div>
+        </div>
+        <div class="f"><label>想学的专业</label><input placeholder="如计算机 / 传媒 / 经济"></div>
+        <button class="btn bd" type="submit">提交评估 →</button>
+        <div class="ok">✓ 已提交，顾问会在 1 个工作日内联系你。（演示表单）</div>
+        <p class="note">本页面为留学咨询机构网站演示模板，案例与录取数据均为示例。留学申请不存在任何形式的"保录取"。</p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div>
+        <a class="logo" href="#" style="color:#fff"><i>远</i>远航国际教育</a>
+        <p style="margin-top:14px;font-size:12.5px;color:#6c7997;max-width:270px;line-height:1.8">留学申请与学业规划。不代写、不保录，只做专业的事。</p>
+      </div>
+      <div><h5>服务</h5><ul><li><a href="#serv">学业规划</a></li><li><a href="#serv">申请季执行</a></li><li><a href="#serv">行前与落地</a></li><li><a href="#cons">顾问团队</a></li></ul></div>
+      <div><h5>了解</h5><ul><li><a href="#dest">目的地指南</a></li><li><a href="#">申请档案</a></li><li><a href="#">家长手册</a></li><li><a href="#">加入我们</a></li></ul></div>
+      <div><h5>联系</h5><ul><li>400-000-0000</li><li>apply@example.com</li><li>北京 · 海淀区</li></ul></div>
+    </div>
+    <div class="fc"><span>© 2026 远航国际教育科技有限公司　京 ICP 备 00000000 号</span><span>本页为演示模板 · 录取数据为示例，不构成结果承诺</span></div>
+  </div>
+</footer>
+
+<script>
+  const hd=document.getElementById('hd');
+  addEventListener('scroll',()=>hd.classList.toggle('sc',scrollY>16));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+  document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4*70)+'ms';io.observe(el)});
+</script>
+</body>
+</html>

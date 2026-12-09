@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>安至保险经纪 · 家庭与企业保障方案</title>
+<style>
+  :root{
+    --blue:#0b4a8f; --blue-2:#0d5cb0; --sky:#4fc3f7; --sky-2:#e3f4fd;
+    --bg:#f5f9fd; --ink:#0d1f33; --ink-2:#5b6b80; --line:#dfe9f2;
+    --font:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:#fff;color:var(--ink);font-family:var(--font);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+
+  header{position:fixed;top:0;left:0;right:0;z-index:50;transition:.3s;background:rgba(255,255,255,.95);backdrop-filter:blur(12px)}
+  header.sc{border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--blue)}
+  .logo i{width:34px;height:34px;border-radius:9px;background:var(--blue);color:#fff;display:grid;place-items:center;font-style:normal}
+  .nl{display:flex;gap:30px;font-size:13.5px;color:var(--ink-2)}
+  .nl a:hover{color:var(--blue)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:8px;font-size:13.5px;font-weight:600;cursor:pointer;border:none;transition:.25s;font-family:var(--font)}
+  .bp{background:var(--blue);color:#fff}
+  .bp:hover{background:var(--blue-2);transform:translateY(-1px)}
+  .bs{background:var(--sky);color:#062739}
+  .bs:hover{background:#6fcbf8;transform:translateY(-1px)}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+  .burger span{width:22px;height:2px;background:var(--ink)}
+
+  /* HERO */
+  .hero{padding:124px 0 76px;background:linear-gradient(180deg,#eaf4fc,#fff)}
+  .hg{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+  .kick{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;font-weight:700;color:var(--blue);background:var(--sky-2);padding:7px 15px;border-radius:99px}
+  h1{font-size:clamp(31px,4.4vw,54px);line-height:1.2;letter-spacing:-.025em;font-weight:800;margin-top:22px;color:var(--ink)}
+  h1 em{font-style:normal;color:var(--blue)}
+  .hsub{margin-top:18px;font-size:15px;color:var(--ink-2);max-width:430px;line-height:1.85}
+  .hact{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+  .trust{display:flex;gap:26px;margin-top:36px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-2)}
+  .trust div{display:flex;gap:7px;align-items:center}
+  .trust svg{width:15px;height:15px;stroke:var(--blue);fill:none;stroke-width:2.2}
+
+  .quote{background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px;box-shadow:0 40px 80px -56px rgba(11,74,143,.5)}
+  .quote h3{font-size:17px}
+  .quote .hint{font-size:12px;color:var(--ink-2);margin:4px 0 18px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .f{margin-bottom:12px}
+  .f label{display:block;font-size:11.5px;color:var(--ink-2);margin-bottom:6px}
+  .f input,.f select{width:100%;border:1px solid #d8e4f0;background:#fbfdff;border-radius:9px;padding:11px 13px;font-size:13.5px;font-family:var(--font);color:var(--ink);outline:none;transition:.2s}
+  .f input:focus,.f select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(11,74,143,.08)}
+  .quote .bs{width:100%;justify-content:center;padding:13px;margin-top:4px}
+  .res{display:none;margin-top:16px;background:var(--sky-2);border:1px solid #bfe3f5;border-radius:12px;padding:16px 18px;font-size:13px}
+  .res.on{display:block}
+  .res b{display:block;font-size:16px;color:var(--blue);margin-bottom:4px}
+  .res .qbtn{margin-top:12px;font-size:12px;color:var(--blue);font-weight:700;cursor:pointer}
+  .note{font-size:10.5px;color:#93a3b5;margin-top:12px;line-height:1.6}
+
+  section{padding:96px 0}
+  .sh{max-width:640px;margin-bottom:48px}
+  .stag{font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--blue);display:block;margin-bottom:13px}
+  h2{font-size:clamp(25px,3.4vw,40px);line-height:1.25;letter-spacing:-.025em;font-weight:800}
+  .sdesc{margin-top:14px;color:var(--ink-2);font-size:14.5px}
+
+  /* PLANS */
+  .plans{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .pl{border:1px solid var(--line);border-radius:16px;padding:28px 24px;transition:.3s;background:#fff;cursor:pointer}
+  .pl:hover{border-color:#a8c9e8;box-shadow:0 26px 46px -40px rgba(11,74,143,.5);transform:translateY(-4px)}
+  .pl .ic{width:46px;height:46px;border-radius:13px;background:var(--sky-2);display:grid;place-items:center;margin-bottom:18px}
+  .pl .ic svg{width:22px;height:22px;stroke:var(--blue);fill:none;stroke-width:1.7}
+  .pl h3{font-size:16.5px;margin-bottom:8px}
+  .pl p{font-size:12.4px;color:var(--ink-2);line-height:1.75}
+  .pl .from{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:11px;color:var(--ink-2)}
+  .pl .from b{font-size:17px;color:var(--blue);font-weight:800;margin-right:2px}
+
+  /* CLAIM */
+  .claim{background:var(--bg);border-block:1px solid var(--line)}
+  .clg{display:grid;grid-template-columns:.95fr 1.05fr;gap:60px;align-items:center}
+  .steps{display:grid;gap:0}
+  .stp{display:grid;grid-template-columns:46px 1fr;gap:18px;padding:22px 0;border-bottom:1px solid var(--line)}
+  .stp .n{width:46px;height:46px;border-radius:50%;background:#fff;border:1.5px solid #b9d3ec;display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--blue)}
+  .stp h4{font-size:15.5px;font-weight:700}
+  .stp p{font-size:12.6px;color:var(--ink-2);margin-top:5px;line-height:1.75}
+  .knums{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:26px}
+  .kn{background:#fff;padding:26px 22px}
+  .kn b{font-size:28px;color:var(--blue);font-weight:800;display:block;line-height:1;letter-spacing:-.02em}
+  .kn b i{font-size:12px;font-style:normal}
+  .kn span{font-size:11.5px;color:var(--ink-2);display:block;margin-top:8px}
+
+  /* FAQ */
+  .faq{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .qa{border-bottom:1px solid var(--line)}
+  .qa:last-child{border-bottom:none}
+  .qa .q{display:flex;justify-content:space-between;align-items:center;padding:22px 26px;cursor:pointer;font-size:15px;font-weight:600;transition:.2s;background:#fff}
+  .qa .q:hover{background:#f6fafd}
+  .qa .q i{font-style:normal;font-size:18px;color:var(--blue);transition:.3s}
+  .qa.open .q i{transform:rotate(45deg)}
+  .qa .a{max-height:0;overflow:hidden;transition:.35s ease;font-size:13.5px;color:var(--ink-2);background:#fbfdff}
+  .qa.open .a{max-height:220px}
+  .qa .a div{padding:4px 26px 24px;line-height:1.85}
+
+  /* CTA */
+  .cta{background:var(--blue);color:#fff;padding:88px 0}
+  .ctag{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center}
+  .cta h2{color:#fff}
+  .cta .sdesc{color:#b9d3ec}
+  .cpts{margin-top:30px;display:grid;gap:14px;font-size:13.5px;color:#dcebfa}
+  .cpts div{display:flex;gap:10px;align-items:flex-start}
+  .cpts div:before{content:"✓";color:var(--sky);font-weight:800}
+  .cf{background:#fff;border-radius:16px;padding:32px;color:var(--ink)}
+  .cf h3{font-size:17px}
+  .cf .hint{font-size:12px;color:var(--ink-2);margin:4px 0 18px}
+  form .bp{width:100%;justify-content:center;padding:13px;margin-top:6px}
+  .ok{display:none;margin-top:12px;font-size:12.5px;color:#0b6e2f;background:#e8f5ea;padding:10px 13px;border-radius:8px}
+
+  footer{background:#081b31;color:#8fa9c4;padding:48px 0 24px;font-size:13px}
+  .fg{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:38px;padding-bottom:34px}
+  footer h5{color:#fff;font-size:12.5px;margin-bottom:13px}
+  footer ul{list-style:none;display:grid;gap:8px;font-size:12.5px}
+  footer a:hover{color:var(--sky)}
+  .fc{border-top:1px solid rgba(255,255,255,.1);padding-top:18px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:10.5px;color:#5f7a99}
+
+  .rv{opacity:0;transform:translateY(26px);transition:.8s cubic-bezier(.2,.7,.3,1)}
+  .rv.in{opacity:1;transform:none}
+
+  @media(max-width:1000px){
+    .hg,.clg,.ctag{grid-template-columns:1fr;gap:44px}
+    .plans{grid-template-columns:1fr 1fr}
+    .fg{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:720px){
+    .nl{display:none}
+    .burger{display:flex}
+    .nl.open{display:flex;position:absolute;top:76px;left:0;right:0;background:#fff;flex-direction:column;gap:0;padding:6px 28px 18px;border-bottom:1px solid var(--line)}
+    .nl.open a{padding:13px 0;border-bottom:1px solid var(--line)}
+    nav>.btn{display:none}
+    .hero{padding-top:112px}
+    section{padding:66px 0}
+    .plans,.row2,.knums,.fg{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header id="hd">
+  <nav class="wrap">
+    <a class="logo" href="#"><i>安</i>安至保险经纪</a>
+    <div class="nl" id="nl">
+      <a href="#plans">保障方案</a>
+      <a href="#claim">理赔服务</a>
+      <a href="#faq">常见问题</a>
+      <a href="#cta5">定制方案</a>
+    </div>
+    <button class="btn bs" onclick="document.querySelector('.quote').scrollIntoView({behavior:'smooth'})">30 秒算保费</button>
+    <div class="burger" onclick="document.getElementById('nl').classList.toggle('open')"><span></span><span></span><span></span></div>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="wrap hg">
+    <div>
+      <span class="kick">持牌保险经纪 · 服务家庭与企业 12 年</span>
+      <h1>买保险这件事，<br><em>先算清楚再签字</em></h1>
+      <p class="hsub">安至是独立保险经纪：从 60 家保险公司里替你挑，条款逐条讲清，理赔全程陪同。我们不推"佣金高"的产品，只推"赔得到"的方案。</p>
+      <div class="hact">
+        <button class="btn bs" onclick="document.querySelector('.quote').scrollIntoView({behavior:'smooth'})">开始测算 →</button>
+        <a class="btn bp" href="#plans">浏览保障方案</a>
+      </div>
+      <div class="trust">
+        <div><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>监管持牌经营</div>
+        <div><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>理赔全程陪同</div>
+        <div><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>60 家保险公司产品池</div>
+      </div>
+    </div>
+    <div class="quote">
+      <h3>30 秒保费测算</h3>
+      <p class="hint">按年龄与保障需求给出区间参考，正式方案需核保确认。</p>
+      <div class="row2">
+        <div class="f"><label>测算对象</label><select><option>本人</option><option>配偶</option><option>子女</option><option>父母</option><option>全家</option></select></div>
+        <div class="f"><label>出生年份</label><input id="byear" placeholder="如 1988" value="1988"></div>
+      </div>
+      <div class="row2">
+        <div class="f"><label>保障类型</label><select id="ptype"><option>重大疾病</option><option>百万医疗</option><option>意外保障</option><option>定期寿险</option></select></div>
+        <div class="f"><label>保额期望</label><select id="pamt"><option>30 万</option><option selected>50 万</option><option>80 万</option><option>100 万以上</option></select></div>
+      </div>
+      <button class="btn bs" onclick="calcQuote()">立即测算</button>
+      <div class="res" id="qres">
+        <b id="qprice">约 ¥3,200 / 年</b>
+        <span id="qdesc">50 万重疾保额 · 30 年缴 · 保费会因健康状况与性别浮动</span>
+        <div class="qbtn" onclick="document.getElementById('cta5').scrollIntoView({behavior:'smooth'})">获取正式方案 →</div>
+      </div>
+      <p class="note">本页面为保险经纪网站演示模板，测算结果为示例数据，不构成投保建议。实际保费以保险公司核保结论为准。</p>
+    </div>
+  </div>
+</div>
+
+<section id="plans">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="stag">PLANS / 保障方案</span>
+      <h2>四类核心保障，一个一个讲清楚</h2>
+      <p class="sdesc">每个方案我们都会对照至少 3 家保司的产品条款，给你看对比表再选。</p>
+    </div>
+    <div class="plans">
+      <div class="pl rv">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 00-8.8 1.4A5.5 5.5 0 003.2 4.6C1 6.8 1 10.2 3.2 12.4l8.8 8.4 8.8-8.4c2.2-2.2 2.2-5.6 0-7.8z"/></svg></div>
+        <h3>重大疾病</h3><p>确诊即赔，覆盖 120+ 种重疾与轻症。选保司看三点：病种定义、轻症赔付比例、豁免条款。</p>
+        <div class="from"><b>¥3,000</b>/年起 · 50万保额</div>
+      </div>
+      <div class="pl rv">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/><circle cx="12" cy="12" r="9"/></svg></div>
+        <h3>百万医疗</h3><p>住院费用实报实销，最高数百万。重点看续保条件与免赔额，不保证续保的产品要谨慎。</p>
+        <div class="from"><b>¥380</b>/年起 · 30岁参考</div>
+      </div>
+      <div class="pl rv">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4-3 8-7 9-4-1-7-5-7-9V7l7-4z"/></svg></div>
+        <h3>意外保障</h3><p>意外身故伤残 + 意外医疗 + 猝死责任。职业类别要看清，4 类以上职业需单独核保。</p>
+        <div class="from"><b>¥160</b>/年起 · 50万意外</div>
+      </div>
+      <div class="pl rv">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+        <h3>定期寿险</h3><p>家庭责任期的身故保障，覆盖房贷与子女教育期。健康告知如实填，两年不可抗辩条款要理解。</p>
+        <div class="from"><b>¥1,200</b>/年起 · 100万保额</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="claim" class="claim">
+  <div class="wrap clg">
+    <div class="rv">
+      <span class="stag">CLAIM / 理赔服务</span>
+      <h2>买的时候讲清楚，<br>赔的时候跟到底</h2>
+      <p class="sdesc">理赔协助是经纪服务最重要的部分。报案后 2 小时内，专属顾问会联系你，告诉你每一份材料怎么准备。</p>
+      <div class="knums">
+        <div class="kn"><b>2<i>小时</i></b><span>报案响应</span></div>
+        <div class="kn"><b>3.1<i>天</i></b><span>小额案件平均到账</span></div>
+        <div class="kn"><b>96.8<i>%</i></b><span>协助理赔通过率</span></div>
+        <div class="kn"><b>1,900<i>+</i></b><span>累计协助结案</span></div>
+      </div>
+    </div>
+    <div class="steps rv">
+      <div class="stp"><div class="n">01</div><div><h4>报案与初诊</h4><p>联系顾问确认就诊医院与保司要求，避免去错医院导致赔付打折。</p></div></div>
+      <div class="stp"><div class="n">02</div><div><h4>材料清单</h4><p>给你一份逐项勾选的材料清单：病历、发票、检查报告、银行卡信息。</p></div></div>
+      <div class="stp"><div class="n">03</div><div><h4>提交与追踪</h4><p>我们代为提交并追踪进度，补充材料一次性说清，不让你来回跑。</p></div></div>
+      <div class="stp"><div class="n">04</div><div><h4>到账与复核</h4><p>到账后帮你复核金额是否与条款一致，有争议时代你与保司沟通。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="stag">FAQ / 常见问题</span>
+      <h2>问得最多的六个问题</h2>
+    </div>
+    <div class="faq rv">
+      <div class="qa">
+        <div class="q">经纪和保险公司业务员有什么区别？<i>+</i></div>
+        <div class="a"><div>业务员代表一家保险公司，只能卖自家产品；经纪代表你的利益，从 60 家保司里横向对比挑选，理赔时也站在你这边与保司沟通。</div></div>
+      </div>
+      <div class="qa">
+        <div class="q">体检有点小问题还能买吗？<i>+</i></div>
+        <div class="a"><div>要看具体项目。常见的高血压、甲状腺结节、乙肝携带等多数可"智能核保"，结论可能是标体、加费或除外责任。建议先做预核保再正式投保，避免留下拒保记录。</div></div>
+      </div>
+      <div class="qa">
+        <div class="q">保费会比直接找保险公司贵吗？<i>+</i></div>
+        <div class="a"><div>不会。同一产品同一被保险人，通过任何渠道投保价格一致，这是监管规定。佣金由保司支付，不增加你的成本。</div></div>
+      </div>
+      <div class="qa">
+        <div class="q">买了多份保险能重复赔吗？<i>+</i></div>
+        <div class="a"><div>报销型（医疗险）不能重复报销，总额不超过实际花费；给付型（重疾、寿险、意外伤残）可以叠加，买几份赔几份。方案里我们会把两类配比讲清楚。</div></div>
+      </div>
+      <div class="qa">
+        <div class="q">你们的经纪牌照能查吗？<i>+</i></div>
+        <div class="a"><div>可以。保险中介牌照信息在国家金融监督管理总局官网可查（本页为演示模板，牌照号为示例）。签约前欢迎查验。</div></div>
+      </div>
+      <div class="qa">
+        <div class="q">理赔被拒了怎么办？<i>+</i></div>
+        <div class="a"><div>先看拒赔理由属于条款争议还是证据不足。我们提供拒赔案件复核与申诉协助，必要时协助申请保险纠纷调解或诉讼支持。</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta" id="cta5">
+  <div class="wrap ctag">
+    <div class="rv">
+      <span class="stag" style="color:var(--sky)">CUSTOM PLAN / 定制方案</span>
+      <h2>先看体检报告与家庭支出，<br>再谈买什么</h2>
+      <div class="cpts">
+        <div>免费家庭保障缺口分析</div>
+        <div>至少 3 家保司产品对比表</div>
+        <div>健康告知逐条协助填写</div>
+        <div>后续保全与理赔终身服务</div>
+      </div>
+    </div>
+    <form class="cf rv" onsubmit="event.preventDefault();this.querySelector('.ok').style.display='block'">
+      <h3>预约顾问定制方案</h3>
+      <p class="hint">1 个工作日内联系，首次沟通约 30 分钟。</p>
+      <div class="row2">
+        <div class="f"><label>姓名</label><input required placeholder="称呼即可"></div>
+        <div class="f"><label>手机号</label><input required placeholder="用于回电"></div>
+      </div>
+      <div class="row2">
+        <div class="f"><label>为谁配置</label><select><option>本人</option><option>全家</option><option>子女</option><option>父母</option><option>企业员工</option></select></div>
+        <div class="f"><label>年保费预算</label><select><option>5,000 元以内</option><option>5,000–1 万</option><option>1–3 万</option><option>3 万以上</option></select></div>
+      </div>
+      <div class="f"><label>健康状况说明（选填）</label><input placeholder="如：体检查出甲状腺结节 2 年"></div>
+      <button class="btn bp" type="submit">提交预约 →</button>
+      <div class="ok">✓ 已提交，顾问会尽快联系你。（演示表单）</div>
+      <p class="note" style="font-size:10.5px;color:#93a3b5;margin-top:10px;line-height:1.6">本页为演示模板，投保前请以正式合同条款为准，健康告知请如实填写。</p>
+    </form>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div>
+        <a class="logo" href="#" style="color:#fff"><i>安</i>安至保险经纪</a>
+        <p style="margin-top:14px;font-size:12.5px;color:#7d99b4;max-width:280px;line-height:1.8">独立保险经纪，从 60 家保险公司中为你挑选与组合保障方案。</p>
+      </div>
+      <div><h5>保障</h5><ul><li><a href="#plans">重大疾病</a></li><li><a href="#plans">百万医疗</a></li><li><a href="#plans">意外保障</a></li><li><a href="#plans">定期寿险</a></li></ul></div>
+      <div><h5>服务</h5><ul><li><a href="#claim">理赔协助</a></li><li><a href="#faq">保单托管</a></li><li><a href="#cta5">方案定制</a></li><li><a href="#">企业团险</a></li></ul></div>
+      <div><h5>联系</h5><ul><li>400-000-0000</li><li>service@example.com</li><li>上海市浦东新区浦电路 000 号</li></ul></div>
+    </div>
+    <div class="fc"><span>© 2026 安至保险经纪有限公司　保险中介许可证 0000000（示例）</span><span>本页为演示模板 · 不构成投保建议</span></div>
+  </div>
+</footer>
+
+<script>
+  const hd=document.getElementById('hd');
+  addEventListener('scroll',()=>hd.classList.toggle('sc',scrollY>16));
+  function calcQuote(){
+    const y=parseInt(document.getElementById('byear').value)||1988;
+    const age=Math.max(0,new Date().getFullYear()-y);
+    const t=document.getElementById('ptype').value;
+    const a=document.getElementById('pamt').value;
+    let price;
+    if(t==='百万医疗') price=Math.round(200+age*14);
+    else if(t==='意外保障') price=160;
+    else if(t==='定期寿险') price=Math.round(500+age*40);
+    else price=Math.round(900+age*110);
+    if(a==='80 万') price=Math.round(price*1.5);
+    if(a==='100 万以上') price=Math.round(price*1.9);
+    if(a==='30 万') price=Math.round(price*0.65);
+    document.getElementById('qprice').textContent='约 ¥'+price.toLocaleString()+' / 年';
+    document.getElementById('qdesc').textContent=a+' '+t+' · '+age+'岁参考 · 保费会因健康状况与性别浮动';
+    document.getElementById('qres').classList.add('on');
+  }
+  document.querySelectorAll('.qa .q').forEach(q=>q.addEventListener('click',()=>q.parentElement.classList.toggle('open')));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+  document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4*70)+'ms';io.observe(el)});
+</script>
+</body>
+</html>

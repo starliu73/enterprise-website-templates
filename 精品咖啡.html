@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>野豆咖啡 · 单一产地精品烘焙</title>
+<style>
+  :root{
+    --bg:#f7f1e8; --brown:#3b2417; --brown-2:#5a3a26;
+    --tan:#e8d5b7; --tan-2:#dcc5a4; --ink:#2b1c12; --ink-2:#7d6a58;
+    --line:#e0d2bf;
+    --serif:Georgia,"Songti SC","Noto Serif SC","Source Han Serif SC","SimSun",serif;
+    --sans:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 34px}
+  .serif{font-family:var(--serif)}
+  .en{font-family:var(--serif);letter-spacing:.1em;font-size:11px;text-transform:uppercase}
+
+  header{position:fixed;top:0;left:0;right:0;z-index:50;transition:.35s;border-bottom:1px solid transparent}
+  header.sc{background:rgba(247,241,232,.92);backdrop-filter:blur(12px);border-bottom-color:var(--line)}
+  nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:82px}
+  .navl,.navr{display:flex;gap:28px;font-size:12.5px;color:var(--ink-2);letter-spacing:.04em}
+  .navr{justify-content:flex-end}
+  .navl a:hover,.navr a:hover{color:var(--brown)}
+  .brand{text-align:center;line-height:1.15}
+  .brand b{font-family:var(--serif);font-size:20px;letter-spacing:.34em;display:block;color:var(--brown)}
+  .brand small{font-family:var(--serif);font-size:8px;letter-spacing:.5em;color:var(--ink-2)}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;justify-self:end}
+  .burger span{width:22px;height:1.4px;background:var(--brown)}
+
+  /* HERO */
+  .hero{padding:120px 0 0}
+  .hg{display:grid;grid-template-columns:1.06fr .94fr;gap:0;align-items:stretch;min-height:min(74vh,660px)}
+  .himg{background:linear-gradient(155deg,#c69b71,#8a5f3d 55%,#4d3021);position:relative;overflow:hidden;display:grid;place-items:center}
+  .himg:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 32% 26%,rgba(255,240,220,.34),transparent 55%)}
+  .himg svg{width:74%;position:relative;z-index:2}
+  .himg .cn{position:absolute;left:26px;top:24px;z-index:3;writing-mode:vertical-rl;font-family:var(--serif);font-size:11px;letter-spacing:.42em;color:rgba(255,244,228,.7)}
+  .htxt{padding:60px 0 60px 62px;display:flex;flex-direction:column;justify-content:center}
+  .htxt .k{display:flex;align-items:center;gap:14px;font-size:10.5px;letter-spacing:.24em;color:var(--ink-2)}
+  .htxt .k:before{content:"";width:34px;height:1px;background:var(--tan-2)}
+  h1{font-family:var(--serif);font-size:clamp(34px,4.6vw,62px);line-height:1.18;letter-spacing:-.01em;font-weight:400;margin-top:26px;color:var(--brown)}
+  h1 em{font-style:italic;color:var(--brown-2)}
+  .hsub{font-size:14px;color:var(--ink-2);max-width:390px;margin-top:24px;line-height:1.9}
+  .hact{margin-top:38px;display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 30px;font-size:12px;letter-spacing:.14em;background:var(--brown);color:#f7f1e8;border:none;cursor:pointer;transition:.3s;font-family:var(--sans)}
+  .btn:hover{background:var(--brown-2);gap:16px}
+  .lnk{font-size:12px;letter-spacing:.1em;border-bottom:1px solid var(--tan-2);padding-bottom:5px;color:var(--brown)}
+  .lnk:hover{border-color:var(--brown)}
+
+  .hline{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);margin-top:56px;padding:18px 0 0;font-size:11px;color:var(--ink-2);letter-spacing:.1em;flex-wrap:wrap}
+
+  /* BEANS */
+  section{padding:100px 0}
+  .sh{display:grid;grid-template-columns:1fr 340px;gap:40px;align-items:end;margin-bottom:52px}
+  .sh .en2{font-size:10.5px;letter-spacing:.26em;color:var(--ink-2);display:block;margin-bottom:16px}
+  h2{font-family:var(--serif);font-size:clamp(27px,3.6vw,46px);line-height:1.22;font-weight:400;color:var(--brown);letter-spacing:-.01em}
+  .sh p{font-size:13px;color:var(--ink-2);line-height:1.85}
+
+  .blist{border-top:1px solid var(--brown)}
+  .bi{display:grid;grid-template-columns:74px 1.5fr 1fr 1fr 110px;gap:24px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line);transition:.3s;cursor:pointer}
+  .bi:hover{background:rgba(232,213,183,.35);padding-inline:14px}
+  .bic{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;position:relative}
+  .bic svg{width:60%;opacity:.85}
+  .bi h3{font-family:var(--serif);font-size:20px;font-weight:400;color:var(--brown)}
+  .bi h3 small{display:block;font-family:var(--sans);font-size:10.5px;color:var(--ink-2);letter-spacing:.16em;margin-top:4px}
+  .bfl{font-size:12.3px;color:var(--ink-2)}
+  .bfl b{display:block;font-size:9.5px;letter-spacing:.18em;color:#a8947f;margin-bottom:4px;font-weight:600}
+  .bpr{font-family:var(--serif);font-size:17px;color:var(--brown);text-align:right}
+  .bpr span{display:block;font-family:var(--sans);font-size:10px;color:#a8947f;letter-spacing:.1em}
+
+  /* CRAFT */
+  .craft{background:var(--brown);color:#efe4d4;padding:100px 0;position:relative;overflow:hidden}
+  .craft:before{content:"";position:absolute;right:-80px;top:-80px;width:420px;height:420px;border:1px solid rgba(232,213,183,.16);border-radius:50%}
+  .craft:after{content:"";position:absolute;right:-160px;top:-160px;width:680px;height:680px;border:1px solid rgba(232,213,183,.1);border-radius:50%}
+  .cg{position:relative;z-index:2;display:grid;grid-template-columns:.9fr 1.1fr;gap:76px;align-items:center}
+  .craft h2{color:#f6ede0}
+  .craft .en2{color:#b9a184}
+  .craft p{color:#bfae97;font-size:13.5px;line-height:2;margin-top:22px;max-width:430px}
+  .steps{display:grid;gap:0}
+  .stp{display:grid;grid-template-columns:52px 1fr;gap:22px;padding:24px 0;border-bottom:1px solid rgba(232,213,183,.18)}
+  .stp .n{font-family:var(--serif);font-size:12px;color:#c9a87c;letter-spacing:.1em;padding-top:4px}
+  .stp h4{font-family:var(--serif);font-size:19px;font-weight:400;color:#f4eadb}
+  .stp p{font-size:12.5px;color:#a58e76;margin-top:5px;line-height:1.8}
+
+  /* SUBSCRIBE */
+  .subs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .sb{border:1px solid var(--line);background:#fffdf9;padding:34px 30px;display:flex;flex-direction:column;transition:.3s;position:relative}
+  .sb:hover{border-color:var(--tan-2);box-shadow:0 26px 50px -40px rgba(59,36,23,.5);transform:translateY(-4px)}
+  .sb.feat{border-color:var(--brown);background:#fff}
+  .sb .flag{position:absolute;top:-1px;right:24px;background:var(--brown);color:#f7f1e8;font-size:9.5px;letter-spacing:.16em;padding:5px 12px}
+  .sb .sn{font-family:var(--serif);font-size:12px;letter-spacing:.2em;color:#a8947f}
+  .sb h3{font-family:var(--serif);font-size:24px;font-weight:400;margin-top:10px;color:var(--brown)}
+  .sb .pr{font-family:var(--serif);font-size:36px;color:var(--brown);margin:18px 0 4px;line-height:1}
+  .sb .pr i{font-size:12px;font-style:normal;font-family:var(--sans);color:var(--ink-2)}
+  .sb .per{font-size:11px;color:#a8947f;letter-spacing:.08em}
+  .sb ul{list-style:none;margin:24px 0 26px;display:grid;gap:11px;font-size:12.5px;color:var(--ink-2);flex:1}
+  .sb ul li{display:flex;gap:9px;line-height:1.6}
+  .sb ul li:before{content:"—";color:var(--tan-2)}
+  .sb .btn{justify-content:center;padding:13px;width:100%;font-size:11.5px}
+  .sb .btn.ghost{background:transparent;color:var(--brown);border:1px solid var(--tan-2)}
+  .sb .btn.ghost:hover{background:var(--tan);color:var(--brown)}
+
+  /* STORE */
+  .store{background:var(--tan);padding:100px 0}
+  .stg{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .stimg{aspect-ratio:4/3.2;background:linear-gradient(150deg,#8a5f3d,#4d3021);position:relative;overflow:hidden;display:grid;place-items:center}
+  .stimg svg{width:80%;opacity:.9}
+  .stinfo h2{color:var(--brown)}
+  .strows{margin-top:34px;display:grid;gap:20px}
+  .str{display:grid;grid-template-columns:100px 1fr;gap:18px;border-bottom:1px solid rgba(59,36,23,.18);padding-bottom:16px;font-size:13px;color:#4a3527}
+  .str b{font-size:9.5px;letter-spacing:.2em;color:#8a6a4e;padding-top:3px;font-family:var(--serif)}
+  .hours-t{display:flex;gap:26px;margin-top:26px;font-size:12px;color:#5c4534}
+  .hours-t div b{display:block;font-family:var(--serif);font-size:22px;color:var(--brown);font-weight:400}
+
+  footer{background:#2a1a11;color:#a8907a;padding:52px 0 26px;font-size:12.5px}
+  .fg{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;padding-bottom:36px}
+  footer h5{color:#f0e3d1;font-family:var(--serif);font-size:13px;margin-bottom:14px;letter-spacing:.08em}
+  footer ul{list-style:none;display:grid;gap:8px;font-size:12px}
+  footer a:hover{color:var(--tan)}
+  .fc{border-top:1px solid rgba(232,213,183,.12);padding-top:18px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:10.5px;color:#786250;letter-spacing:.06em}
+
+  .rv{opacity:0;transform:translateY(24px);transition:.9s cubic-bezier(.2,.7,.3,1)}
+  .rv.in{opacity:1;transform:none}
+
+  @media(max-width:1020px){
+    .hg{grid-template-columns:1fr}
+    .himg{min-height:380px}
+    .htxt{padding:44px 0 0}
+    .sh,.cg,.stg{grid-template-columns:1fr;gap:34px}
+    .subs{grid-template-columns:1fr}
+    .bi{grid-template-columns:58px 1fr 1fr;gap:16px}
+    .bi .bfl:nth-of-type(2){display:none}
+    .fg{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:760px){
+    .wrap{padding:0 22px}
+    .navl,.navr{display:none}
+    .burger{display:flex;position:absolute;right:22px}
+    nav{grid-template-columns:1fr}
+    .brand{text-align:left}
+    .hero{padding-top:100px}
+    section,.craft,.store{padding:68px 0}
+    .bi{grid-template-columns:50px 1fr 80px;gap:12px}
+    .bfl{display:none}
+    .bpr{font-size:15px}
+    .himg .cn{display:none}
+    .fg{grid-template-columns:1fr}
+    .stg{gap:36px}
+  }
+</style>
+</head>
+<body>
+
+<header id="hd">
+  <nav class="wrap">
+    <div class="navl"><a href="#beans">豆单</a><a href="#craft">烘焙</a><a href="#subs">订阅</a></div>
+    <a class="brand" href="#"><b>野豆</b><small>WILD BEAN ROASTERS</small></a>
+    <div class="navr"><a href="#store">门店</a><a href="#store"> wholesale</a></div>
+    <div class="burger" onclick="document.querySelector('.navl').classList.toggle('open')"><span></span><span></span></div>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="hg">
+      <div class="himg">
+        <div class="cn">单一产地 · 小批量烘焙</div>
+        <svg viewBox="0 0 400 420">
+          <defs>
+            <radialGradient id="cup" cx=".4" cy=".3"><stop offset="0" stop-color="#f7ecd9"/><stop offset="1" stop-color="#d8bf9c"/></radialGradient>
+            <linearGradient id="cof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b4226"/><stop offset="1" stop-color="#3a2010"/></linearGradient>
+          </defs>
+          <ellipse cx="200" cy="372" rx="120" ry="20" fill="rgba(30,12,4,.35)"/>
+          <path d="M96 190 h208 c0 76-46 118-104 118S96 266 96 190z" fill="url(#cup)"/>
+          <ellipse cx="200" cy="190" rx="104" ry="22" fill="#efe0c8"/>
+          <ellipse cx="200" cy="192" rx="92" ry="17" fill="url(#cof)"/>
+          <ellipse cx="182" cy="188" rx="22" ry="8" fill="#8a5a38" opacity=".6"/>
+          <path d="M304 210 c34-4 46 22 34 44-10 18-34 20-44 12" fill="none" stroke="#e2cbaa" stroke-width="14" stroke-linecap="round"/>
+          <g stroke="rgba(255,244,228,.42)" stroke-width="5" fill="none" stroke-linecap="round">
+            <path d="M160 150c-12-20 10-32-1-52"/><path d="M205 140c-12-22 10-34-1-56"/><path d="M248 152c-12-20 10-32-1-52"/>
+          </g>
+          <g fill="#7a4a28">
+            <ellipse cx="70" cy="352" rx="15" ry="10" transform="rotate(-18 70 352)"/>
+            <ellipse cx="100" cy="366" rx="15" ry="10" transform="rotate(12 100 366)"/>
+            <ellipse cx="300" cy="358" rx="15" ry="10" transform="rotate(-8 300 358)"/>
+          </g>
+        </svg>
+      </div>
+      <div class="htxt">
+        <div class="k">ROASTED WEEKLY · SHANGHAI</div>
+        <h1>一杯咖啡里，<br>该尝到<em>风和土</em>。</h1>
+        <p class="hsub">我们只做单一产地，每周小批量烘焙一次。不是所有的豆子都适合深烘，也不是所有的风味都该被焦苦盖住。</p>
+        <div class="hact">
+          <a class="btn" href="#beans">查看本周豆单 →</a>
+          <a class="lnk" href="#subs">咖啡订阅</a>
+        </div>
+        <div class="hline">
+          <span>SHANGHAI · 2018</span><span>小批量 · 每周烘焙</span><span>12 个产地直采</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="beans">
+  <div class="wrap">
+    <div class="sh rv">
+      <div>
+        <span class="en2">THIS WEEK'S OFFERING / 本周豆单</span>
+        <h2>四支豆子，四种性格</h2>
+      </div>
+      <p>每支豆子标注产区、处理法与烘焙度。风味描述只写我们真的喝到的，不写“莓果炸弹”这类的话。</p>
+    </div>
+    <div class="blist">
+      <div class="bi rv">
+        <div class="bic" style="background:#f3e2cd"><svg viewBox="0 0 60 60"><ellipse cx="30" cy="30" rx="19" ry="26" fill="#8a5a38"/><path d="M30 10c-8 12-8 28 0 40" stroke="#f3e2cd" stroke-width="2.4" fill="none"/></svg></div>
+        <h3>埃塞俄比亚 · 耶加雪菲<small>ETHIOPIA YIRGACHEFFE</small></h3>
+        <div class="bfl"><b>FLAVOR</b>柑橘 / 白茶 / 蜂蜜</div>
+        <div class="bfl"><b>PROCESS</b>水洗 · 浅烘</div>
+        <div class="bpr">¥98<span>/ 200g</span></div>
+      </div>
+      <div class="bi rv">
+        <div class="bic" style="background:#e8dcc6"><svg viewBox="0 0 60 60"><ellipse cx="30" cy="30" rx="19" ry="26" fill="#6b4226"/><path d="M30 10c-8 12-8 28 0 40" stroke="#e8dcc6" stroke-width="2.4" fill="none"/></svg></div>
+        <h3>哥伦比亚 · 慧兰<small>COLOMBIA HUILA</small></h3>
+        <div class="bfl"><b>FLAVOR</b>焦糖 / 坚果 / 可可</div>
+        <div class="bfl"><b>PROCESS</b>水洗 · 中烘</div>
+        <div class="bpr">¥88<span>/ 200g</span></div>
+      </div>
+      <div class="bi rv">
+        <div class="bic" style="background:#f0e6d8"><svg viewBox="0 0 60 60"><ellipse cx="30" cy="30" rx="19" ry="26" fill="#9a6a44"/><path d="M30 10c-8 12-8 28 0 40" stroke="#f0e6d8" stroke-width="2.4" fill="none"/></svg></div>
+        <h3>肯尼亚 · 涅里<small>KENYA NYERI</small></h3>
+        <div class="bfl"><b>FLAVOR</b>黑加仑 / 番茄 / 红糖</div>
+        <div class="bfl"><b>PROCESS</b>水洗 · 中浅烘</div>
+        <div class="bpr">¥118<span>/ 200g</span></div>
+      </div>
+      <div class="bi rv">
+        <div class="bic" style="background:#3f2a1b"><svg viewBox="0 0 60 60"><ellipse cx="30" cy="30" rx="19" ry="26" fill="#d8b892"/><path d="M30 10c-8 12-8 28 0 40" stroke="#3f2a1b" stroke-width="2.4" fill="none"/></svg></div>
+        <h3>印尼 · 曼特宁<small>INDONESIA MANDHELING</small></h3>
+        <div class="bfl"><b>FLAVOR</b>雪松 / 黑巧 / 草药</div>
+        <div class="bfl"><b>PROCESS</b>湿刨 · 深烘</div>
+        <div class="bpr">¥82<span>/ 200g</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="craft" class="craft">
+  <div class="wrap cg">
+    <div class="rv">
+      <span class="en2" style="color:#b9a184">OUR CRAFT / 烘焙</span>
+      <h2>烘焙不是玄学，<br>是曲线。</h2>
+      <p>每一批豆子进机器前，我们都会先测含水率与密度，再决定下豆温度与一爆时间。同一支豆子，换一季收成，曲线就要重画。这台机器每周只开两次，宁可少卖，也不卖不新鲜的。</p>
+    </div>
+    <div class="steps rv">
+      <div class="stp"><div class="n">01</div><div><h4>生豆筛选</h4><p>人工挑除瑕疵豆，含水率与密度记录在册。</p></div></div>
+      <div class="stp"><div class="n">02</div><div><h4>小批量烘焙</h4><p>每锅 12 公斤，记录下豆温、转黄点与一爆发展时间。</p></div></div>
+      <div class="stp"><div class="n">03</div><div><h4>杯测校准</h4><p>每批出杯盲测，风味不符预期就整批作废，不进包装。</p></div></div>
+      <div class="stp"><div class="n">04</div><div><h4>7 天内发出</h4><p>烘焙后 7 天内是最佳风味期，我们按订单现磨现发。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="subs">
+  <div class="wrap">
+    <div class="sh rv">
+      <div>
+        <span class="en2">SUBSCRIPTION / 订阅</span>
+        <h2>每周一包，刚烘好的</h2>
+      </div>
+      <p>订阅可随时暂停或更换风味偏好。收到豆子后 7 天内不满意，可全额退当次费用。</p>
+    </div>
+    <div class="subs">
+      <div class="sb rv">
+        <div class="sn">PLAN 01</div>
+        <h3>尝鲜装</h3>
+        <div class="pr">¥68<i> / 次</i></div>
+        <div class="per">每月 1 次 · 200g</div>
+        <ul><li>每月一款随机产地豆</li><li>手冲参数卡</li><li>可随时暂停</li></ul>
+        <a class="btn ghost" href="#">选择此方案</a>
+      </div>
+      <div class="sb feat rv">
+        <div class="flag">最多人选</div>
+        <div class="sn">PLAN 02</div>
+        <h3>每周新鲜</h3>
+        <div class="pr">¥128<i> / 次</i></div>
+        <div class="per">每周 1 次 · 250g</div>
+        <ul><li>每周一款当季豆</li><li>附烘焙曲线卡</li><li>订阅满 3 个月赠手冲壶</li><li>可指定风味偏好</li></ul>
+        <a class="btn" href="#">选择此方案 →</a>
+      </div>
+      <div class="sb rv">
+        <div class="sn">PLAN 03</div>
+        <h3>办公室装</h3>
+        <div class="pr">¥398<i> / 次</i></div>
+        <div class="per">每周 1 次 · 1kg</div>
+        <ul><li>适合 15 人以内团队</li><li>可开票，按月结算</li><li>赠商用磨豆机使用权</li><li>专属客服对接</li></ul>
+        <a class="btn ghost" href="#">咨询方案</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="store" class="store">
+  <div class="wrap stg">
+    <div class="stimg rv">
+      <svg viewBox="0 0 400 320">
+        <rect width="400" height="320" fill="none"/>
+        <rect x="46" y="70" width="308" height="180" fill="#e8d5b7" opacity=".18"/>
+        <g stroke="#e8d5b7" stroke-width="1.2" opacity=".5">
+          <line x1="46" y1="130" x2="354" y2="130"/><line x1="46" y1="190" x2="354" y2="190"/>
+          <line x1="120" y1="70" x2="120" y2="250"/><line x1="200" y1="70" x2="200" y2="250"/><line x1="280" y1="70" x2="280" y2="250"/>
+        </g>
+        <rect x="150" y="196" width="100" height="10" fill="#e8d5b7" opacity=".7"/>
+        <rect x="170" y="176" width="60" height="20" fill="#e8d5b7" opacity=".45"/>
+        <circle cx="200" cy="120" r="20" fill="#e8d5b7" opacity=".35"/>
+        <path d="M60 250h280" stroke="#e8d5b7" stroke-width="1.4" opacity=".4"/>
+      </svg>
+    </div>
+    <div class="stinfo rv">
+      <span class="en2">THE BAR / 门店</span>
+      <h2>来店里喝一杯，<br>比看网页靠谱。</h2>
+      <p style="font-size:13.5px;color:#5c4534;margin-top:18px;line-height:1.95;max-width:420px">吧台每天供应 6 支手冲与 2 支意式拼配。可以带上自己的豆子来，我们帮你冲，只收 15 元。</p>
+      <div class="strows">
+        <div class="str"><b>ADDRESS</b><span>上海市静安区武定路 000 号 1 层（近地铁 2 号线）</span></div>
+        <div class="str"><b>TEL</b><span>021-0000-0000</span></div>
+        <div class="str"><b>WHOLESALE</b><span>wholesale@example.com　咖啡馆 / 餐厅供货</span></div>
+      </div>
+      <div class="hours-t">
+        <div><b>08:00</b>工作日开门</div>
+        <div><b>22:00</b>周末闭店</div>
+        <div><b>90<span style="font-size:12px">㎡</span></b>座位 24 个</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div>
+        <a class="brand" href="#" style="text-align:left"><b style="font-family:var(--serif);font-size:19px;letter-spacing:.3em;color:#f0e3d1">野豆</b><small style="font-family:var(--serif);font-size:8px;letter-spacing:.45em;color:#a8907a">WILD BEAN ROASTERS</small></a>
+        <p style="margin-top:14px;font-size:12px;color:#8d7461;max-width:260px;line-height:1.8">单一产地精品咖啡烘焙商，2018 年成立于上海，每周小批量烘焙。</p>
+      </div>
+      <div><h5>咖啡</h5><ul><li><a href="#beans">本周豆单</a></li><li><a href="#subs">订阅方案</a></li><li><a href="#craft">烘焙方式</a></li><li><a href="#">冲煮指南</a></li></ul></div>
+      <div><h5>门店</h5><ul><li><a href="#store">到店喝一杯</a></li><li><a href="#">批发合作</a></li><li><a href="#">咖啡课程</a></li><li><a href="#">加入我们</a></li></ul></div>
+      <div><h5>联系</h5><ul><li>021-0000-0000</li><li>hi@example.com</li><li>上海市静安区武定路 000 号</li></ul></div>
+    </div>
+    <div class="fc"><span>© 2026 野豆咖啡烘焙有限公司　沪 ICP 备 00000000 号</span><span>本页为演示模板 · 风味与价格均为示例</span></div>
+  </div>
+</footer>
+
+<script>
+  const hd=document.getElementById('hd');
+  addEventListener('scroll',()=>hd.classList.toggle('sc',scrollY>20));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+  document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4*80)+'ms';io.observe(el)});
+</script>
+</body>
+</html>

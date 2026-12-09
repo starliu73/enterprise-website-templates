@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>屿上度假酒店 · 海滨度假与宴会</title>
+<style>
+  :root{
+    --navy:#0a4d68; --navy-2:#0c5d7d; --sand:#f0d9b5; --sand-2:#f8eedd;
+    --ink:#12303f; --ink-2:#5b7382; --line:#dde7ea; --bg:#f4f9fa;
+    --font:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:#fff;color:var(--ink);font-family:var(--font);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+
+  header{position:fixed;top:0;left:0;right:0;z-index:50;transition:.35s}
+  header.sc{background:rgba(10,77,104,.95);backdrop-filter:blur(10px)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:82px}
+  .logo{color:#fff;display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px}
+  .logo i{width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(240,217,181,.7);display:grid;place-items:center;font-style:normal;font-size:15px;color:var(--sand)}
+  .nl{display:flex;gap:32px;font-size:13.5px;color:rgba(255,255,255,.85)}
+  .nl a:hover{color:var(--sand)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:99px;font-size:13.5px;font-weight:600;cursor:pointer;border:none;transition:.25s;font-family:var(--font)}
+  .bs{background:var(--sand);color:#3a2d18}
+  .bs:hover{background:#f6e6c4;transform:translateY(-1px)}
+  .bb{background:var(--navy);color:#fff}
+  .bb:hover{background:var(--navy-2)}
+  .bo{border:1px solid #c8dbe2;color:var(--navy);background:#fff}
+  .bo:hover{background:var(--bg)}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+  .burger span{width:22px;height:2px;background:#fff}
+
+  /* HERO */
+  .hero{min-height:100vh;position:relative;display:flex;align-items:flex-end;background:linear-gradient(165deg,#0a4d68 0%,#11678c 45%,#87b3b3 100%);overflow:hidden}
+  .hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) 1.2px,transparent 1.2px);background-size:30px 30px;opacity:.5}
+  .hero .sea{position:absolute;bottom:0;left:0;right:0;height:42%;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.02))}
+  .hero svg{position:absolute;inset:0;width:100%;height:100%}
+  .hcontent{position:relative;z-index:3;width:100%;padding:0 0 44px}
+  .kick{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;letter-spacing:.2em;color:var(--sand);border:1px solid rgba(240,217,181,.4);padding:7px 16px;border-radius:99px}
+  h1{font-size:clamp(33px,5.2vw,64px);color:#fff;line-height:1.14;letter-spacing:-.02em;font-weight:800;margin-top:20px;text-shadow:0 2px 24px rgba(4,30,40,.4)}
+  .hsub{color:rgba(255,255,255,.85);margin-top:14px;font-size:15px;max-width:460px}
+  .hstars{display:flex;gap:14px;align-items:center;margin-top:18px;font-size:12.5px;color:rgba(255,255,255,.8)}
+  .hstars b{color:var(--sand);letter-spacing:2px}
+
+  /* BOOKING BAR */
+  .bookbar{position:relative;z-index:4;background:#fff;border-radius:18px;padding:12px;display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:10px;align-items:end;box-shadow:0 30px 60px -30px rgba(4,30,40,.5);margin-top:36px}
+  .bk-f{background:var(--bg);border-radius:12px;padding:10px 14px}
+  .bk-f label{display:block;font-size:10px;color:var(--ink-2);letter-spacing:.08em;margin-bottom:4px}
+  .bk-f input,.bk-f select{width:100%;border:none;background:transparent;font-size:13.5px;font-family:var(--font);color:var(--ink);outline:none;font-weight:600}
+  .bookbar .bs{padding:13px 28px;white-space:nowrap}
+
+  section{padding:96px 0}
+  .sh{max-width:620px;margin-bottom:48px}
+  .stag{font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--navy-2);display:block;margin-bottom:13px}
+  h2{font-size:clamp(25px,3.4vw,40px);line-height:1.25;letter-spacing:-.025em;font-weight:800}
+  .sdesc{margin-top:14px;color:var(--ink-2);font-size:14.5px}
+
+  /* ROOMS */
+  .rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .rm{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;transition:.3s}
+  .rm:hover{box-shadow:0 30px 56px -44px rgba(10,77,104,.5);transform:translateY(-5px)}
+  .rmimg{aspect-ratio:16/10;background:linear-gradient(150deg,#9fc4cf,#5d8fa0);position:relative;display:grid;place-items:center;overflow:hidden}
+  .rmimg svg{width:76%}
+  .rmimg .badge{position:absolute;top:14px;left:14px;background:rgba(255,255,255,.92);color:var(--navy);font-size:10.5px;font-weight:700;padding:5px 11px;border-radius:99px}
+  .rmb{padding:24px 22px 26px}
+  .rmb h3{font-size:17px}
+  .rmb .fac{font-size:12px;color:var(--ink-2);margin-top:5px}
+  .rmb .fac i{font-style:normal;margin:0 6px;color:#b9cbd2}
+  .rmb .row{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:16px;border-top:1px dashed var(--line)}
+  .rmb .row b{font-size:19px;color:var(--navy);font-weight:800}
+  .rmb .row b i{font-size:11px;font-style:normal;color:var(--ink-2);font-weight:500}
+  .rmb .row .btn{padding:9px 18px;font-size:12.5px}
+
+  /* FACILITIES */
+  .facil{background:var(--bg);border-block:1px solid var(--line)}
+  .fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .fc2{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 22px;display:flex;gap:15px;align-items:center;transition:.25s}
+  .fc2:hover{border-color:#b7d0d8;background:#fbfeff}
+  .fc2 .em{font-size:24px}
+  .fc2 b{font-size:14.5px;display:block}
+  .fc2 span{font-size:11.5px;color:var(--ink-2)}
+
+  /* REVIEW + LOCATION */
+  .rl{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  .revs2{display:grid;gap:16px}
+  .rv2{border:1px solid var(--line);border-radius:16px;padding:26px;background:#fff}
+  .rv2 .stars{color:#d9a13f;font-size:12px;letter-spacing:2px;margin-bottom:12px}
+  .rv2 p{font-size:13.5px;color:#3d5464;line-height:1.9}
+  .rv2 .who{margin-top:16px;font-size:12px;color:var(--ink-2)}
+  .rv2 .who b{color:var(--ink)}
+  .loc{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
+  .loc .map{aspect-ratio:16/10;background:linear-gradient(150deg,#cfe0e4,#a9c7cd);position:relative;overflow:hidden}
+  .loc .map svg{width:100%;height:100%}
+  .loc .pin{position:absolute;left:50%;top:48%;transform:translate(-50%,-100%)}
+  .loc .pin .dot{width:14px;height:14px;border-radius:50%;background:var(--navy);border:3px solid #fff;box-shadow:0 0 0 6px rgba(10,77,104,.25);margin:0 auto;animation:bn 2.2s ease-out infinite}
+  @keyframes bn{0%{box-shadow:0 0 0 6px rgba(10,77,104,.3)}70%{box-shadow:0 0 0 22px rgba(10,77,104,0)}100%{box-shadow:0 0 0 22px rgba(10,77,104,0)}}
+  .loc .body{padding:24px}
+  .loc .body b{font-size:15px}
+  .loc .body p{font-size:13px;color:var(--ink-2);margin-top:8px;line-height:1.9}
+  .loc .body .row{display:flex;gap:26px;margin-top:18px;padding-top:16px;border-top:1px dashed var(--line);font-size:12px;color:var(--ink-2);flex-wrap:wrap}
+  .loc .body .row b{color:var(--navy);font-size:13px;margin-right:5px}
+
+  /* CTA */
+  .cta{background:var(--navy);color:#fff;padding:88px 0}
+  .ctag{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:center}
+  .cta h2{color:#fff}
+  .cta .sdesc{color:#b6d0da}
+  .clist{margin-top:28px;display:grid;gap:13px;font-size:13.5px;color:#dbeaf0}
+  .clist div{display:flex;gap:10px}
+  .clist div:before{content:"✓";color:var(--sand);font-weight:800}
+  .form{background:#fff;color:var(--ink);border-radius:18px;padding:32px}
+  .form h3{font-size:17px}
+  .form .hint{font-size:12px;color:var(--ink-2);margin:4px 0 18px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .f{margin-bottom:12px}
+  .f label{display:block;font-size:11.5px;color:var(--ink-2);margin-bottom:6px}
+  .f input,.f select,.f textarea{width:100%;border:1px solid #d6e4e8;background:#fbfdfe;border-radius:10px;padding:11px 13px;font-size:13.5px;font-family:var(--font);color:var(--ink);outline:none;transition:.2s}
+  .f input:focus,.f select:focus,.f textarea:focus{border-color:var(--navy-2);box-shadow:0 0 0 3px rgba(12,93,125,.1)}
+  .form .bs{width:100%;justify-content:center;padding:13px;margin-top:6px}
+  .ok{display:none;margin-top:12px;font-size:12.5px;color:var(--navy);background:#e2f1f4;padding:10px 13px;border-radius:9px}
+  .note{font-size:10.5px;color:#9ab0b9;margin-top:10px;line-height:1.6}
+
+  footer{background:#062733;color:#8fa8b2;padding:50px 0 24px;font-size:13px}
+  .fg{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:38px;padding-bottom:34px}
+  footer h5{color:#fff;font-size:12.5px;margin-bottom:13px}
+  footer ul{list-style:none;display:grid;gap:8px;font-size:12.5px}
+  footer a:hover{color:var(--sand)}
+  .fc{border-top:1px solid rgba(255,255,255,.1);padding-top:18px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:10.5px;color:#5c7683}
+
+  .rv{opacity:0;transform:translateY(26px);transition:.85s cubic-bezier(.2,.7,.3,1)}
+  .rv.in{opacity:1;transform:none}
+
+  @media(max-width:1000px){
+    .bookbar{grid-template-columns:1fr 1fr}
+    .bookbar .bs{grid-column:1/-1}
+    .rooms{grid-template-columns:1fr}
+    .fgrid{grid-template-columns:1fr 1fr}
+    .rl,.ctag{grid-template-columns:1fr;gap:40px}
+    .fg{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:720px){
+    .nl{display:none}
+    .burger{display:flex}
+    .nl.open{display:flex;position:absolute;top:82px;left:0;right:0;background:#0a4d68;flex-direction:column;gap:0;padding:6px 28px 18px;border-bottom:1px solid rgba(255,255,255,.12)}
+    .nl.open a{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+    nav>.btn{display:none}
+    .hero{min-height:auto;padding-top:140px}
+    section{padding:66px 0}
+    .bookbar{grid-template-columns:1fr}
+    .fgrid,.row2,.fg{grid-template-columns:1fr}
+    .hcontent{padding-bottom:24px}
+  }
+</style>
+</head>
+<body>
+
+<header id="hd">
+  <nav class="wrap">
+    <a class="logo" href="#"><i>屿</i>屿上度假酒店</a>
+    <div class="nl" id="nl">
+      <a href="#rooms">客房</a>
+      <a href="#facil">设施</a>
+      <a href="#rl">宾客评价</a>
+      <a href="#cta9">咨询与预订</a>
+    </div>
+    <button class="btn bs" onclick="document.querySelector('.bookbar').scrollIntoView({behavior:'smooth',block:'center'})">查询房价</button>
+    <div class="burger" onclick="document.getElementById('nl').classList.toggle('open')"><span></span><span></span><span></span></div>
+  </nav>
+</header>
+
+<div class="hero">
+  <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="horizon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#ffffff" stop-opacity=".12"/></linearGradient>
+    </defs>
+    <circle cx="950" cy="180" r="46" fill="#f0d9b5" opacity=".85"/>
+    <path d="M0 470 Q200 450 420 480 T1200 470 V800 H0 Z" fill="#1a7ba0" opacity=".35"/>
+    <path d="M0 520 Q300 500 620 530 T1200 520 V800 H0 Z" fill="#2596be" opacity=".3"/>
+    <g opacity=".5" fill="#0a4d68">
+      <path d="M120 560 l26 -34 26 34z"/><path d="M230 586 l30 -40 30 40z"/><path d="M980 570 l30 -38 30 38z"/>
+    </g>
+    <g fill="#0c5d7d" opacity=".55">
+      <rect x="330" y="420" width="180" height="180" rx="8"/>
+      <rect x="520" y="380" width="220" height="220" rx="10"/>
+      <rect x="750" y="440" width="150" height="160" rx="8"/>
+    </g>
+    <g fill="#f0d9b5" opacity=".8">
+      <rect x="352" y="450" width="14" height="24"/><rect x="384" y="450" width="14" height="24"/>
+      <rect x="560" y="420" width="16" height="26"/><rect x="598" y="420" width="16" height="26"/>
+      <rect x="770" y="470" width="12" height="20"/><rect x="800" y="470" width="12" height="20"/>
+    </g>
+    <path d="M0 640 Q300 620 640 650 T1200 640 V800 H0 Z" fill="#35b3d6" opacity=".25"/>
+  </svg>
+  <div class="wrap hcontent">
+    <div>
+      <span class="kick">SEA VIEW RESORT · 建于海岸线旁</span>
+      <h1>海在你窗外，<br>时间在你手里</h1>
+      <p class="hsub">屿上度假酒店坐落于国家级海岸公园旁，328 间客房全部面向海面。步行 200 米是细沙滩，步行 2 分钟是自助早餐。</p>
+      <div class="hstars"><b>★★★★★</b><span>4.8 / 5　·　2,361 位住客点评</span></div>
+    </div>
+    <div class="bookbar">
+      <div class="bk-f"><label>入住日期</label><input type="date" id="in" value="2026-12-08"></div>
+      <div class="bk-f"><label>离店日期</label><input type="date" id="out" value="2026-12-10"></div>
+      <div class="bk-f"><label>住客</label><select><option>2 成人</option><option>1 成人</option><option>2 成人 1 儿童</option><option>家庭 4 人</option></select></div>
+      <div class="bk-f"><label>房型</label><select><option>海景房</option><option>亲子家庭房</option><option>临海套房</option><option>庭院别院</option></select></div>
+      <button class="btn bs" onclick="fakeBook()">查询房价</button>
+    </div>
+    <div class="ok" id="bkres" style="display:none;margin-top:16px;background:#fff;border-radius:14px;padding:18px 22px;color:var(--ink);font-size:14px"></div>
+  </div>
+</div>
+
+<section id="rooms">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="stag">ROOMS / 客房</span>
+      <h2>每一间都看得见海</h2>
+      <p class="sdesc">含双早与海岸公园门票，12 岁以下儿童免费加床早餐。</p>
+    </div>
+    <div class="rooms">
+      <div class="rm rv">
+        <div class="rmimg"><span class="badge">海景阳台</span>
+          <svg viewBox="0 0 320 200"><rect x="60" y="40" width="200" height="120" fill="#f0d9b5" opacity=".9"/><rect x="70" y="52" width="180" height="98" fill="#1a7ba0" opacity=".6"/><rect x="80" y="130" width="180" height="6" fill="#0a4d68"/><rect x="88" y="60" width="60" height="40" fill="#fff" opacity=".3"/></svg>
+        </div>
+        <div class="rmb">
+          <h3>海景房 42㎡</h3>
+          <div class="fac">1.8 米大床<i>·</i>海景阳台<i>·</i>双早</div>
+          <div class="row"><b>¥988<i>/晚起</i></b><button class="btn bo">查看详情</button></div>
+        </div>
+      </div>
+      <div class="rm rv">
+        <div class="rmimg"><span class="badge">家庭首选</span>
+          <svg viewBox="0 0 320 200"><rect x="50" y="36" width="220" height="130" fill="#f0d9b5" opacity=".9"/><rect x="62" y="48" width="196" height="106" fill="#1a7ba0" opacity=".6"/><rect x="70" y="70" width="80" height="50" fill="#fff" opacity=".3"/><rect x="160" y="70" width="80" height="50" fill="#fff" opacity=".25"/></svg>
+        </div>
+        <div class="rmb">
+          <h3>亲子家庭房 56㎡</h3>
+          <div class="fac">大床 + 儿童床<i>·</i>玩具角<i>·</i>四早</div>
+          <div class="row"><b>¥1,388<i>/晚起</i></b><button class="btn bo">查看详情</button></div>
+        </div>
+      </div>
+      <div class="rm rv">
+        <div class="rmimg"><span class="badge">含客厅</span>
+          <svg viewBox="0 0 320 200"><rect x="40" y="30" width="240" height="140" fill="#f0d9b5" opacity=".9"/><rect x="54" y="42" width="212" height="116" fill="#1a7ba0" opacity=".6"/><rect x="70" y="90" width="180" height="10" fill="#0a4d68"/><rect x="80" y="55" width="70" height="30" fill="#fff" opacity=".3"/></svg>
+        </div>
+        <div class="rmb">
+          <h3>临海套房 78㎡</h3>
+          <div class="fac">独立客厅<i>·</i>浴缸观海<i>·</i>行政酒廊</div>
+          <div class="row"><b>¥2,088<i>/晚起</i></b><button class="btn bo">查看详情</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="facil" class="facil">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="stag">FACILITIES / 设施</span>
+      <h2>不出酒店，也够玩两天</h2>
+    </div>
+    <div class="fgrid">
+      <div class="fc2 rv"><span class="em">🏊</span><div><b>无边海水泳池</b><span>与海平面齐平的镜面泳池</span></div></div>
+      <div class="fc2 rv"><span class="em">🍽</span><div><b>三个餐厅 + 大堂吧</b><span>本地渔获 · 粤菜 · 西餐</span></div></div>
+      <div class="fc2 rv"><span class="em">🧒</span><div><b>儿童俱乐部</b><span>4–12 岁，持证老师看护</span></div></div>
+      <div class="fc2 rv"><span class="em">💆</span><div><b>SPA 与理疗</b><span>海景理疗房 8 间</span></div></div>
+      <div class="fc2 rv"><span class="em">📶</span><div><b>全馆免费 Wi-Fi</b><span>千兆覆盖含沙滩区</span></div></div>
+      <div class="fc2 rv"><span class="em">🚗</span><div><b>免费停车</b><span>300 车位含充电桩</span></div></div>
+      <div class="fc2 rv"><span class="em">🏓</span><div><b>健身与运动</b><span>24 小时健身房 · 沙滩排球</span></div></div>
+      <div class="fc2 rv"><span class="em">🎉</span><div><b>宴会与会议</b><span>最大厅可容 600 人</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="rl">
+  <div class="wrap rl">
+    <div class="rv">
+      <span class="stag">REVIEWS / 宾客评价</span>
+      <h2>住过的人怎么说</h2>
+      <p class="sdesc" style="margin-bottom:30px">来自真实入住后的宾客点评，未做删改。</p>
+      <div class="revs2">
+        <div class="rv2"><div class="stars">★★★★★</div><p>“阳台正对海平线，日出不用出门拉开窗帘就行。早餐的本地渔获很新鲜，儿童俱乐部解放了家长。”</p><div class="who"><b>陈先生</b>　·　亲子家庭房 · 2026 年 10 月入住</div></div>
+        <div class="rv2"><div class="stars">★★★★☆</div><p>“服务响应很快，泳池晚上人少体验极佳。扣一星是因为去市区打车要 25 分钟，想安静的反而合适。”</p><div class="who"><b>Wang L.</b>　·　海景房 · 2026 年 9 月入住</div></div>
+        <div class="rv2"><div class="stars">★★★★★</div><p>“在酒店办了婚礼，宴会厅层高和灯光都很专业，统筹的经理全程在线，父母那关过了。”</p><div class="who"><b>林女士</b>　·　婚礼宴会 · 2026 年 8 月</div></div>
+      </div>
+    </div>
+    <div class="rv">
+      <span class="stag">LOCATION / 位置交通</span>
+      <h2 style="margin-bottom:30px">离海 200 米，<br>离城市刚刚好</h2>
+      <div class="loc">
+        <div class="map">
+          <svg viewBox="0 0 400 250">
+            <rect width="400" height="250" fill="#cfe0e4"/>
+            <path d="M0 190 Q120 170 260 195 T400 180 V250 H0 Z" fill="#7fc4d4"/>
+            <path d="M0 215 Q150 200 300 220 T400 210 V250 H0 Z" fill="#f0e3c8"/>
+            <g stroke="#a9c7cd" stroke-width="6"><path d="M60 0 V250"/><path d="M0 80 H400"/><path d="M0 160 H400"/></g>
+            <rect x="200" y="100" width="34" height="24" fill="#0a4d68" rx="3"/>
+            <rect x="150" y="30" width="26" height="20" fill="#9db8bf" rx="3"/>
+          </svg>
+          <div class="pin"><div class="dot"></div></div>
+        </div>
+        <div class="body">
+          <b>屿上度假酒店 · 国家海岸公园旁</b>
+          <p>滨海大道 000 号，海岸公园东门步行 200 米。距离高铁站 18 公里（约 25 分钟车程），机场 46 公里，酒店提供付费接机。</p>
+          <div class="row">
+            <span><b>200 米</b>海岸公园沙滩</span>
+            <span><b>25 分钟</b>高铁站</span>
+            <span><b>18 公里</b>市中心</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta" id="cta9">
+  <div class="wrap ctag">
+    <div class="rv">
+      <span class="stag" style="color:var(--sand)">RESERVATION / 咨询预订</span>
+      <h2>直接找我们，<br>拿官网价</h2>
+      <p class="sdesc">官网直订比平台价低 8%，并含平台没有的房型升级与延迟退房权益。</p>
+      <div class="clist">
+        <div>官网直订立减 8%</div>
+        <div>连住两晚免费房型升级（视当日房态）</div>
+        <div>婚宴与团建提供一对一统筹经理</div>
+        <div>10 间以上团队价另行协商</div>
+      </div>
+    </div>
+    <form class="form rv" onsubmit="event.preventDefault();this.querySelector('.ok').style.display='block'">
+      <h3>预订咨询登记</h3>
+      <p class="hint">提交后预订部 30 分钟内回电。</p>
+      <div class="row2">
+        <div class="f"><label>姓名</label><input required placeholder="称呼"></div>
+        <div class="f"><label>手机号</label><input required placeholder="用于回电"></div>
+      </div>
+      <div class="row2">
+        <div class="f"><label>入住日期</label><input type="date"></div>
+        <div class="f"><label>晚数</label><select><option>1 晚</option><option>2 晚</option><option>3 晚</option><option>4 晚以上</option></select></div>
+      </div>
+      <div class="row2">
+        <div class="f"><label>房型意向</label><select><option>海景房</option><option>亲子家庭房</option><option>临海套房</option><option>庭院别院</option></select></div>
+        <div class="f"><label>用途</label><select><option>度假</option><option>家庭亲子</option><option>婚宴</option><option>公司团建</option></select></div>
+      </div>
+      <div class="f"><label>补充说明</label><textarea placeholder="人数、儿童年龄、特殊需求等"></textarea></div>
+      <button class="btn bs" type="submit">提交咨询 →</button>
+      <div class="ok">✓ 已提交，预订部会尽快联系你。（演示表单）</div>
+      <p class="note" style="font-size:10.5px;color:#9ab0b9;margin-top:10px;line-height:1.6">本页面为度假酒店网站演示模板，房价与设施为示例；预订以酒店最终确认为准。</p>
+    </form>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div>
+        <a class="logo" href="#" style="color:#fff"><i>屿</i>屿上度假酒店</a>
+        <p style="margin-top:14px;font-size:12.5px;color:#7d98a3;max-width:270px;line-height:1.8">328 间全海景客房，海岸公园旁的度假酒店。</p>
+      </div>
+      <div><h5>住宿</h5><ul><li><a href="#rooms">海景房</a></li><li><a href="#rooms">亲子家庭房</a></li><li><a href="#rooms">临海套房</a></li><li><a href="#cta9">直订优惠</a></li></ul></div>
+      <div><h5>体验</h5><ul><li><a href="#facil">餐厅与泳池</a></li><li><a href="#facil">儿童俱乐部</a></li><li><a href="#">婚礼宴会</a></li><li><a href="#">企业会议</a></li></ul></div>
+      <div><h5>联系</h5><ul><li>400-000-0000</li><li>stay@example.com</li><li>滨海大道 000 号</li></ul></div>
+    </div>
+    <div class="fc"><span>© 2026 屿上度假酒店有限公司　× ICP 备 00000000 号</span><span>本页为演示模板 · 房价与存量为示例</span></div>
+  </div>
+</footer>
+
+<script>
+  const hd=document.getElementById('hd');
+  addEventListener('scroll',()=>hd.classList.add('sc'));
+  function fakeBook(){
+    const i=document.getElementById('in').value,o=document.getElementById('out').value;
+    const el=document.getElementById('bkres');
+    el.innerHTML='<b>2 晚 · 海景房</b>（'+i+' 至 '+o+'）　官网价 <b>¥1,868</b>　·　含双早与海岸公园门票　·　<a href="#cta9" style="color:#0c5d7d;font-weight:700">联系预订部锁定房价 →</a>';
+    el.style.display='block';
+  }
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+  document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4*70)+'ms';io.observe(el)});
+</script>
+</body>
+</html>

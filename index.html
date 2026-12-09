@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>企业网站模板库 · 20 套</title>
+<style>
+  :root{
+    --ink:#14171c; --ink-2:#5b6472; --line:#e4e7ec; --bg:#f6f7f9; --card:#fff;
+    --accent:#1f4fd8; --accent-soft:#eaf0ff;
+    --font:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--font);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+  header{padding:56px 0 40px;border-bottom:1px solid var(--line);background:#fff}
+  .eyebrow{font-size:12px;letter-spacing:.22em;color:var(--accent);font-weight:600;text-transform:uppercase}
+  h1{font-size:clamp(30px,4.2vw,50px);line-height:1.16;letter-spacing:-.02em;margin:14px 0 16px;font-weight:700}
+  .sub{max-width:640px;color:var(--ink-2);font-size:15.5px}
+  .meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:26px;font-size:13px;color:var(--ink-2)}
+  .meta b{color:var(--ink);font-weight:600}
+  .tip{margin-top:26px;background:var(--accent-soft);border:1px solid #d3dfff;border-radius:12px;padding:14px 18px;font-size:13.5px;color:#24408f}
+  main{padding:40px 0 70px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.25s;display:flex;flex-direction:column}
+  .card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(20,23,28,.22);border-color:#c9d0db}
+  .thumb{height:158px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+  .thumb .mark{position:relative;z-index:2;font-size:13px;letter-spacing:.28em;font-weight:700;text-transform:uppercase}
+  .thumb .big{position:absolute;right:-8px;bottom:-26px;font-size:96px;font-weight:800;opacity:.14;letter-spacing:-.05em;line-height:1;color:#fff}
+  .body{padding:18px 20px 20px;flex:1;display:flex;flex-direction:column;gap:10px}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .num{font-size:11px;font-weight:700;color:var(--ink-2);letter-spacing:.1em}
+  .tag{font-size:11px;padding:3px 9px;border-radius:99px;background:#eef1f6;color:#4d5769;font-weight:500}
+  .body h3{font-size:16.5px;letter-spacing:-.01em}
+  .body p{font-size:12.8px;color:var(--ink-2);line-height:1.55;flex:1}
+  .go{margin-top:4px;font-size:12.5px;font-weight:600;color:var(--accent);display:flex;align-items:center;gap:6px}
+  .go span{transition:.2s}
+  .card:hover .go span{transform:translateX(4px)}
+  footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:12.5px;color:var(--ink-2);background:#fff}
+  @media(max-width:640px){header{padding:38px 0 30px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Enterprise Website Templates</div>
+    <h1>20 套企业网站模板</h1>
+    <p class="sub">覆盖 20 个行业的单文件企业站模板。每套都是独立 HTML，双击即可在浏览器打开，不依赖外网、不含任何外链图片与字体，可直接改文案换成你自己的公司。</p>
+    <div class="meta">
+      <div>共 <b>20</b> 套</div>
+      <div>单文件 <b>HTML / CSS / JS</b></div>
+      <div>全部 <b>响应式</b></div>
+      <div>图片 <b>纯 CSS + SVG 绘制</b></div>
+      <div>零外部依赖</div>
+    </div>
+    <div class="tip">使用方法：打开任意模板 → 全选文字直接改成你的公司名、业务与联系方式 → 图片区域用 CSS 渐变与 SVG 图形占位，可替换成自己的图片（把背景样式换成 <code>url(图片路径)</code> 即可）。所有表单为前端演示，未接后端。</div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <div class="grid" id="grid"></div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">企业网站模板库 · 20 套单文件模板 · 本地离线可用</div>
+</footer>
+<script>
+const list = [
+  ["01","智能制造","工业自动化 · 深墨蓝","智能制造.html","#0b1d33","#22d3ee","制造","设备与产线数字化，面向工厂客户"],
+  ["02","律师事务所","专业服务 · 炭黑与香槟金","律师事务所.html","#131313","#c8a86a","律所","业务领域、团队与胜诉案例"],
+  ["03","建筑设计","创意设计 · 黑白极简","建筑设计.html","#f2f1ee","#1a1a1a","建筑","作品集瀑布流与事务所介绍"],
+  ["04","医疗健康","医疗 · 青绿专业","医疗健康.html","#0b6b6b","#8ee6d8","医疗","科室、专家与在线预约"],
+  ["05","教育培训","教育 · 暖橙活力","教育培训.html","#ff7a2f","#fff3e6","教育","课程体系、师资与学员成果"],
+  ["06","餐饮连锁","餐饮 · 辣椒红","餐饮连锁.html","#c0271c","#ffe8c9","餐饮","菜单、门店与加盟合作"],
+  ["07","精品咖啡","消费 · 深棕米杏","精品咖啡.html","#3b2417","#e8d5b7","咖啡","烘焙故事、豆单与订阅"],
+  ["08","SaaS 软件","科技 · 紫蓝渐变","SaaS软件.html","#2b1f6b","#8b7cff","SaaS","产品能力、定价与客户评价"],
+  ["09","跨境电商","外贸 · 国际蓝","跨境电商.html","#0a3d62","#2ec4b6","跨境","全球履约、市场与合规"],
+  ["10","物流供应链","物流 · 深青配橙","物流供应链.html","#0d3b45","#ff8a3d","物流","时效、网络覆盖与运单查询"],
+  ["11","新能源光伏","能源 · 亮绿","新能源光伏.html","#0f5132","#7ee787","能源","装机数据、方案与项目案例"],
+  ["12","环保工程","环保 · 森绿","环保工程.html","#1f3d2b","#a3c98a","环保","治理板块、资质与工程案例"],
+  ["13","金融投资","金融 · 黑金","金融投资.html","#0c0c0c","#d4af37","金融","业绩、策略与合规披露"],
+  ["14","保险服务","保险 · 蓝白","保险服务.html","#0b4a8f","#4fc3f7","保险","险种、理赔流程与报价表单"],
+  ["15","美妆护肤","美妆 · 藕粉玫瑰金","美妆护肤.html","#f7e9ec","#b76e79","美妆","产品、成分与达人评价"],
+  ["16","时尚服装","服饰 · 黑白大片","时尚服装.html","#101010","#e9e6e1","时尚","系列 Lookbook 与品牌故事"],
+  ["17","家具家居","家居 · 暖木","家具家居.html","#8a5a35","#f3e7d8","家居","分类 Bento、工艺与展厅预约"],
+  ["18","旅游酒店","文旅 · 蔚蓝沙色","旅游酒店.html","#0a4d68","#f0d9b5","酒店","房型、设施与在线预订"],
+  ["19","留学教育","留学 · 学术深蓝","留学教育.html","#12224a","#c9a227","留学","国家指南、流程与顾问团队"],
+  ["20","农业食品","农业 · 土黄草绿","农业食品.html","#5a6b2b","#d9b44a","农业","产品溯源、基地与 B2B 合作"]
+];
+document.getElementById('grid').innerHTML = list.map(([no,name,tag,file,c1,c2,mark,desc])=>`
+<a class="card" href="${file}">
+  <div class="thumb" style="background:linear-gradient(135deg,${c1},${c2})">
+    <div class="big">${mark}</div>
+    <div class="mark" style="color:${c1==='#f2f1ee'||c1==='#f7e9ec'?'#1a1a1a':'#fff'}">${name}</div>
+  </div>
+  <div class="body">
+    <div class="row"><span class="num">TEMPLATE ${no}</span><span class="tag">${tag.split(' · ')[0]}</span></div>
+    <h3>${name}企业站</h3>
+    <p>${desc}</p>
+    <div class="go">打开模板 <span>→</span></div>
+  </div>
+</a>`).join('');
+</script>
+</body>
+</html>

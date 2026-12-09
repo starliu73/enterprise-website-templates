@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>拾光教育 · 职业技能与升学培训</title>
+<style>
+  :root{
+    --cream:#fffaf4; --ink:#241a12; --ink-2:#7a6a5a;
+    --orange:#ff7a2f; --orange-2:#f2631a; --peach:#ffe8d6; --peach-2:#fff1e5;
+    --yellow:#ffd166; --line:#f0e3d5;
+    --font:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--cream);color:var(--ink);font-family:var(--font);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+
+  header{position:fixed;top:0;left:0;right:0;z-index:50;transition:.3s}
+  header.sc{background:rgba(255,250,244,.92);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em}
+  .logo i{width:34px;height:34px;border-radius:11px;background:var(--orange);display:grid;place-items:center;color:#fff;font-style:normal;font-size:16px;font-weight:800;transform:rotate(-6deg)}
+  .nl{display:flex;gap:32px;font-size:14px;color:var(--ink-2);font-weight:500}
+  .nl a:hover{color:var(--orange)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:99px;font-size:14px;font-weight:600;cursor:pointer;border:none;transition:.25s;font-family:var(--font)}
+  .bp{background:var(--orange);color:#fff;box-shadow:0 8px 20px -10px rgba(255,122,47,.8)}
+  .bp:hover{background:var(--orange-2);transform:translateY(-2px);box-shadow:0 14px 26px -12px rgba(255,122,47,.9)}
+  .bo{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+  .bo:hover{border-color:var(--orange);color:var(--orange)}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+  .burger span{width:22px;height:2px;background:var(--ink);border-radius:2px}
+
+  /* HERO */
+  .hero{padding:150px 0 60px;text-align:center;position:relative;overflow:hidden}
+  .hero .blob{position:absolute;border-radius:50%;filter:blur(0);z-index:0}
+  .b1{width:340px;height:340px;background:var(--peach);top:60px;left:-120px;opacity:.7}
+  .b2{width:260px;height:260px;background:#fff0c9;top:30px;right:-90px;opacity:.8}
+  .b3{width:180px;height:180px;border:2px dashed #ffd9bb;top:260px;right:120px;background:transparent}
+  .hero .wrap{position:relative;z-index:2}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);padding:7px 16px;border-radius:99px;font-size:12.5px;font-weight:500;color:var(--ink-2)}
+  .badge b{color:var(--orange);font-weight:700}
+  h1{font-size:clamp(34px,5.6vw,64px);line-height:1.15;letter-spacing:-.035em;font-weight:800;margin:24px auto 0;max-width:900px}
+  h1 em{font-style:normal;color:var(--orange);position:relative}
+  h1 em:after{content:"";position:absolute;left:-2px;right:-2px;bottom:6px;height:12px;background:var(--yellow);z-index:-1;opacity:.55;border-radius:3px;transform:rotate(-.6deg)}
+  .hsub{max-width:560px;margin:22px auto 0;color:var(--ink-2);font-size:15.5px}
+  .hacts{display:flex;gap:14px;justify-content:center;margin-top:34px;flex-wrap:wrap}
+
+  .hrate{display:flex;justify-content:center;gap:38px;margin-top:44px;flex-wrap:wrap;font-size:13px;color:var(--ink-2)}
+  .hrate div{display:flex;align-items:center;gap:8px}
+  .hrate svg{width:17px;height:17px;fill:var(--orange)}
+
+  /* COURSE CARDS */
+  .cwrap{position:relative;z-index:2;margin-top:56px}
+  .cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;text-align:left}
+  .cc{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:26px 24px 24px;transition:.3s;position:relative;overflow:hidden}
+  .cc:hover{transform:translateY(-6px);box-shadow:0 28px 50px -34px rgba(120,80,40,.5);border-color:#ffd6b8}
+  .cc .tt{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:20px;margin-bottom:18px}
+  .t1{background:#ffe8d6}.t2{background:#e6f3ff}.t3{background:#e9f7ec}.t4{background:#f3e9ff}
+  .cc h3{font-size:17px;font-weight:700;letter-spacing:-.01em}
+  .cc .sub{font-size:12px;color:var(--orange);font-weight:600;margin-top:4px}
+  .cc p{font-size:12.6px;color:var(--ink-2);margin-top:12px;line-height:1.7}
+  .cc .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+  .cc .tags span{font-size:10.5px;background:#fbf5ee;border:1px solid var(--line);padding:3px 8px;border-radius:99px;color:var(--ink-2)}
+  .cc .lnk{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:14px;border-top:1px dashed var(--line);font-size:12px;color:var(--orange);font-weight:600}
+  .cc .lnk b{font-size:16px}
+
+  /* RESULT BAND */
+  .band{background:var(--orange);color:#fff;padding:66px 0;margin-top:0;position:relative;overflow:hidden}
+  .band:before{content:"";position:absolute;right:-80px;top:-80px;width:320px;height:320px;border:40px solid rgba(255,255,255,.09);border-radius:50%}
+  .band .wrap{display:grid;grid-template-columns:1.1fr 2fr;gap:40px;align-items:center;position:relative;z-index:2}
+  .band h2{font-size:clamp(24px,3vw,36px);line-height:1.3;letter-spacing:-.02em;font-weight:800}
+  .band p{font-size:13px;margin-top:10px;color:rgba(255,255,255,.85)}
+  .bnums{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .bn b{font-size:clamp(30px,3.6vw,44px);font-weight:800;letter-spacing:-.03em;display:block;line-height:1}
+  .bn b i{font-size:16px;font-style:normal}
+  .bn span{font-size:12px;color:rgba(255,255,255,.85);display:block;margin-top:8px}
+
+  section{padding:96px 0}
+  .sh{max-width:640px;margin-bottom:50px}
+  .stag{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--orange);letter-spacing:.1em;margin-bottom:14px}
+  .stag:before{content:"";width:22px;height:2px;background:var(--orange);display:block}
+  h2{font-size:clamp(25px,3.4vw,40px);line-height:1.25;letter-spacing:-.025em;font-weight:800}
+  .sdesc{margin-top:14px;color:var(--ink-2);font-size:14.5px}
+
+  /* METHOD */
+  .method{background:#fff;border-block:1.5px solid var(--line)}
+  .mg{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .mc{padding:32px 28px;border-radius:22px;background:var(--cream);border:1.5px solid var(--line);position:relative;transition:.3s}
+  .mc:hover{background:#fff;box-shadow:0 24px 44px -34px rgba(120,80,40,.45)}
+  .mc .no{font-size:12px;font-weight:800;color:var(--orange);letter-spacing:.1em}
+  .mc h3{font-size:19px;font-weight:700;margin:14px 0 10px;letter-spacing:-.01em}
+  .mc p{font-size:13px;color:var(--ink-2);line-height:1.85}
+  .mc .em{font-size:44px;position:absolute;right:24px;top:22px;opacity:.16}
+
+  /* TEACHERS */
+  .tg{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .tc{text-align:center}
+  .tav{aspect-ratio:1/1;border-radius:50%;background:linear-gradient(160deg,#ffe0c7,#ffc9a0);position:relative;overflow:hidden;display:grid;place-items:center;border:4px solid #fff;box-shadow:0 14px 30px -22px rgba(120,80,40,.55)}
+  .tav svg{width:70%;opacity:.8}
+  .tc h4{font-size:16px;font-weight:700;margin-top:16px}
+  .tc .rr{font-size:11.5px;color:var(--orange);font-weight:600;margin-top:2px}
+  .tc p{font-size:11.8px;color:var(--ink-2);margin-top:8px;line-height:1.65;padding:0 6px}
+
+  /* REVIEWS */
+  .revs{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .rvw{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:30px 28px}
+  .stars{display:flex;gap:3px;margin-bottom:16px}
+  .stars svg{width:15px;height:15px;fill:var(--yellow)}
+  .rvw p{font-size:14px;line-height:1.9;color:#3a2c22}
+  .rvw .who{display:flex;align-items:center;gap:11px;margin-top:20px}
+  .rvw .av{width:36px;height:36px;border-radius:50%;background:var(--peach);display:grid;place-items:center;font-weight:700;color:var(--orange);font-size:13px}
+  .rvw .who b{font-size:13px;display:block}
+  .rvw .who span{font-size:11.5px;color:var(--ink-2)}
+
+  /* CTA */
+  .cta{padding:0 0 96px}
+  .cta-box{background:var(--ink);border-radius:30px;padding:60px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;position:relative;overflow:hidden}
+  .cta-box:before{content:"";position:absolute;left:-100px;bottom:-100px;width:320px;height:320px;background:radial-gradient(circle,rgba(255,122,47,.35),transparent 65%)}
+  .cta-box .l{position:relative;z-index:2;color:#fff}
+  .cta-box h2{color:#fff;font-size:clamp(26px,3.2vw,40px)}
+  .cta-box .l p{color:#b8a898;font-size:14px;margin-top:14px;max-width:400px}
+  .cta-box .l ul{list-style:none;margin-top:26px;display:grid;gap:12px;font-size:13.5px;color:#e9ddd1}
+  .cta-box .l li{display:flex;gap:10px;align-items:center}
+  .cta-box .l li:before{content:"✓";color:var(--orange);font-weight:800}
+  .form{background:#fff;border-radius:20px;padding:30px;position:relative;z-index:2}
+  .form h3{font-size:17px;margin-bottom:4px}
+  .form .hint{font-size:12px;color:var(--ink-2);margin-bottom:20px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .f{margin-bottom:12px}
+  .f label{display:block;font-size:11.5px;color:var(--ink-2);margin-bottom:6px;font-weight:500}
+  .f input,.f select{width:100%;border:1.5px solid var(--line);background:#fffdfa;border-radius:11px;padding:11px 13px;font-size:13.5px;font-family:var(--font);color:var(--ink);outline:none;transition:.2s}
+  .f input:focus,.f select:focus{border-color:var(--orange);background:#fff;box-shadow:0 0 0 3px rgba(255,122,47,.1)}
+  .form .bp{width:100%;margin-top:6px;padding:14px}
+  .ok{display:none;margin-top:12px;font-size:12.5px;color:#17864a;background:#e9f7ec;padding:10px 13px;border-radius:9px}
+  .note{font-size:10.5px;color:#a8968a;margin-top:10px;line-height:1.6}
+
+  footer{background:#fff;border-top:1.5px solid var(--line);padding:50px 0 26px;font-size:13px}
+  .fg{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;padding-bottom:36px}
+  footer h5{font-size:13px;margin-bottom:14px;font-weight:700}
+  footer ul{list-style:none;display:grid;gap:8px;font-size:12.5px;color:var(--ink-2)}
+  footer a:hover{color:var(--orange)}
+  .fc{border-top:1px solid var(--line);padding-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11.5px;color:#a8968a}
+
+  .rv{opacity:0;transform:translateY(26px);transition:.8s cubic-bezier(.2,.7,.3,1)}
+  .rv.in{opacity:1;transform:none}
+
+  @media(max-width:1000px){
+    .cgrid{grid-template-columns:1fr 1fr}
+    .band .wrap,.cta-box{grid-template-columns:1fr;gap:36px}
+    .mg{grid-template-columns:1fr}
+    .tg{grid-template-columns:1fr 1fr}
+    .fg{grid-template-columns:1fr 1fr}
+    .cta-box{padding:40px 28px}
+  }
+  @media(max-width:720px){
+    .nl{display:none}
+    .burger{display:flex}
+    .nl.open{display:flex;position:absolute;top:78px;left:0;right:0;background:var(--cream);flex-direction:column;gap:0;padding:6px 28px 18px;border-bottom:1.5px solid var(--line)}
+    .nl.open a{padding:13px 0;border-bottom:1px solid var(--line)}
+    nav>.btn{display:none}
+    .hero{padding-top:118px}
+    .cgrid{grid-template-columns:1fr}
+    .bnums{grid-template-columns:1fr;gap:18px}
+    .revs{grid-template-columns:1fr}
+    .row2{grid-template-columns:1fr}
+    .fg{grid-template-columns:1fr}
+    section{padding:68px 0}
+    .hrate{gap:18px}
+  }
+</style>
+</head>
+<body>
+
+<header id="hd">
+  <nav class="wrap">
+    <a class="logo" href="#"><i>拾</i>拾光教育</a>
+    <div class="nl" id="nl">
+      <a href="#course">课程体系</a>
+      <a href="#method">教学方式</a>
+      <a href="#teacher">师资</a>
+      <a href="#review">学员评价</a>
+    </div>
+    <button class="btn bp" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">免费试听</button>
+    <div class="burger" onclick="document.getElementById('nl').classList.toggle('open')"><span></span><span></span><span></span></div>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="wrap">
+    <span class="badge">已服务 <b>12,000+</b> 名学员 · 连续 5 年续课率超 80%</span>
+    <h1>让每一次学习，<br>都<em>看得见进步</em></h1>
+    <p class="hsub">我们不做“包过”的承诺，只把每节课的目标拆到可检验的程度。小班 12 人，主讲＋助教双师跟课，学不会就重听。</p>
+    <div class="hacts">
+      <button class="btn bp" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">领取 3 天免费试听 →</button>
+      <a class="btn bo" href="#course">浏览课程</a>
+    </div>
+    <div class="hrate">
+      <div><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5L7 14.5l-5-5 7-1L12 2z"/></svg>4.9 / 5 学员评分</div>
+      <div><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5L7 14.5l-5-5 7-1L12 2z"/></svg>小班 12 人封顶</div>
+      <div><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5L7 14.5l-5-5 7-1L12 2z"/></svg>不过科目免费重学</div>
+    </div>
+  </div>
+</div>
+
+<div class="cwrap wrap" id="course">
+  <div class="cgrid">
+    <div class="cc rv"><div class="tt t1">📊</div><h3>数据分析实战</h3><div class="sub">12 周 · 零基础可学</div><p>Excel 进阶、SQL 取数、Python 可视化，用真实业务数据做 4 个完整项目。</p><div class="tags"><span>周末班</span><span>可回放</span></div><div class="lnk"><span>查看大纲</span><b>→</b></div></div>
+    <div class="cc rv"><div class="tt t2">💻</div><h3>全栈开发就业班</h3><div class="sub">20 周 · 项目制</div><p>前端 + Node 后端 + 部署上线，结业前完成一个可公网访问的完整产品。</p><div class="tags"><span>就业推荐</span><span>1v1 简历</span></div><div class="lnk"><span>查看大纲</span><b>→</b></div></div>
+    <div class="cc rv"><div class="tt t3">🎓</div><h3>雅思 6.5 冲刺</h3><div class="sub">10 周 · 6 人小班</div><p>听说读写分项拆解，每周模考 + 逐题精讲，写作一对一批改。</p><div class="tags"><span>口语陪练</span><span>真题库</span></div><div class="lnk"><span>查看大纲</span><b>→</b></div></div>
+    <div class="cc rv"><div class="tt t4">📚</div><h3>考研全程班</h3><div class="sub">全年 · 分层教学</div><p>公共课 + 专业课规划，班主任周跟踪，阶段测评与择校建议。</p><div class="tags"><span>督学</span><span>择校</span></div><div class="lnk"><span>查看大纲</span><b>→</b></div></div>
+  </div>
+</div>
+
+<div class="band" style="margin-top:80px">
+  <div class="wrap">
+    <div>
+      <h2>成绩不是宣传出来的，<br>是一届届考出来的。</h2>
+      <p>2025 届结业学员数据（可提供抽样名单核验）</p>
+    </div>
+    <div class="bnums">
+      <div class="bn"><b>92<i>%</i></b><span>结课完成率</span></div>
+      <div class="bn"><b>76<i>%</i></b><span>目标达成率</span></div>
+      <div class="bn"><b>4.9</b><span>课程满意度</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="method">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="stag">TEACHING / 教学方式</span>
+      <h2>三步，把“听懂”变成“会用”</h2>
+      <p class="sdesc">大多数课的问题不是讲得不好，而是学员回去就忘了。我们把课堂拆成讲授、练习、复盘三段。</p>
+    </div>
+    <div class="mg">
+      <div class="mc rv"><div class="no">STEP 01</div><div class="em">◐</div><h3>讲透一个点</h3><p>每节课只围绕 1–2 个核心目标展开，老师先演示，再拆解为什么这样做，不堆知识点。</p></div>
+      <div class="mc rv"><div class="no">STEP 02</div><div class="em">◑</div><h3>当场做一遍</h3><p>课堂留出 40% 时间动手，助教巡场答疑，卡住的点当天解决，不带到下一节。</p></div>
+      <div class="mc rv"><div class="no">STEP 03</div><div class="em">◕</div><h3>复盘再输出</h3><p>每周提交一次作业并由老师批注，结课做公开答辩，把能力变成可展示的作品。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="teacher" class="method">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="stag">TEACHERS / 师资</span>
+      <h2>讲课的人，必须做过这件事</h2>
+      <p class="sdesc">主讲老师均有 5 年以上一线从业或教学经验，不做纯理论输出。</p>
+    </div>
+    <div class="tg">
+      <div class="tc rv"><div class="tav"><svg viewBox="0 0 200 200"><circle cx="100" cy="72" r="34" fill="#c9855b"/><path d="M40 200c0-40 27-64 60-64s60 24 60 64" fill="#b3714a"/></svg></div><h4>徐清</h4><div class="rr">数据分析主讲</div><p>前互联网公司数据负责人，8 年业务分析经验。</p></div>
+      <div class="tc rv"><div class="tav"><svg viewBox="0 0 200 200"><circle cx="100" cy="72" r="34" fill="#c9855b"/><path d="M40 200c0-40 27-64 60-64s60 24 60 64" fill="#b3714a"/></svg></div><h4>郑一舟</h4><div class="rr">全栈开发主讲</div><p>10 年开发经验，主导过 3 个百万级用户产品。</p></div>
+      <div class="tc rv"><div class="tav"><svg viewBox="0 0 200 200"><circle cx="100" cy="72" r="34" fill="#c9855b"/><path d="M40 200c0-40 27-64 60-64s60 24 60 64" fill="#b3714a"/></svg></div><h4>林嘉</h4><div class="rr">雅思写作教研</div><p>雅思 8.5，12 年写作批改与教研经验。</p></div>
+      <div class="tc rv"><div class="tav"><svg viewBox="0 0 200 200"><circle cx="100" cy="72" r="34" fill="#c9855b"/><path d="M40 200c0-40 27-64 60-64s60 24 60 64" fill="#b3714a"/></svg></div><h4>何书宁</h4><div class="rr">考研规划师</div><p>深耕考研规划 9 年，累计服务学员 3,000+。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="review">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="stag">REVIEWS / 学员说</span>
+      <h2>他们后来怎么样了</h2>
+    </div>
+    <div class="revs">
+      <div class="rvw rv">
+        <div class="stars"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5L7 14.5l-5-5 7-1L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5L7 14.5l-5-5 7-1L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5L7 14.5l-5-5 7-1L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5L7 14.5l-5-5 7-1L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5L7 14.5l-5-5 7-1L12 2z"/></svg></div>
+        <p>“我是行政转数据分析，最怕的就是听不懂代码。徐老师每节课都留时间让我们自己敲，做错了现场改。三个月后拿到了 offer，薪资比原来高 40%。”</p>
+        <div class="who"><div class="av">周</div><div><b>周敏</b><span>数据分析 2025 春季班</span></div></div>
+      </div>
+      <div class="rvw rv">
+        <div class="stars"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5L7 14.5l-5-5 7-1L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5L7 14.5l-5-5 7-1L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5L7 14.5l-5-5 7-1L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5L7 14.5l-5-5 7-1L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5L7 14.5l-5-5 7-1L12 2z"/></svg></div>
+        <p>“雅思写作一直卡在 5.5。林老师每篇都逐句批注，告诉我考官想看什么。考了 6.5 那天我第一个想告诉的人是她。”</p>
+        <div class="who"><div class="av">陈</div><div><b>陈嘉禾</b><span>雅思 6.5 冲刺班</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta" id="cta">
+  <div class="wrap">
+    <div class="cta-box">
+      <div class="l rv">
+        <h2>先来听一节课，<br>再决定要不要报。</h2>
+        <p>3 天免费试听包含 2 节正课 + 1 次学习规划。不推销、不催单，觉得不合适直接走。</p>
+        <ul>
+          <li>12 人小班，名额有限</li>
+          <li>试听期间可查看完整课程资料</li>
+          <li>报名后 7 天内不满意全额退</li>
+        </ul>
+      </div>
+      <form class="form rv" onsubmit="event.preventDefault();this.querySelector('.ok').style.display='block'">
+        <h3>预约免费试听</h3>
+        <p class="hint">提交后 1 个工作日内电话确认时间。</p>
+        <div class="row2">
+          <div class="f"><label>姓名</label><input required placeholder="怎么称呼你"></div>
+          <div class="f"><label>手机号</label><input required placeholder="用于确认试听"></div>
+        </div>
+        <div class="row2">
+          <div class="f"><label>想学的课程</label>
+            <select><option>数据分析实战</option><option>全栈开发就业班</option><option>雅思 6.5 冲刺</option><option>考研全程班</option><option>还不确定</option></select>
+          </div>
+          <div class="f"><label>方便上课时间</label>
+            <select><option>工作日晚间</option><option>周末白天</option><option>周末晚间</option><option>都可</option></select>
+          </div>
+        </div>
+        <button class="btn bp" type="submit">提交预约 →</button>
+        <div class="ok">✓ 已提交，课程顾问会尽快联系你。（演示表单）</div>
+        <p class="note">本页面为教育培训机构网站演示模板，课程、师资与数据均为示例。</p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div>
+        <a class="logo" href="#"><i>拾</i>拾光教育</a>
+        <p style="margin-top:14px;font-size:12.5px;color:var(--ink-2);max-width:280px;line-height:1.8">职业技能与升学培训。小班教学，主讲＋助教双师跟课，专注把课上到“会用”。</p>
+      </div>
+      <div><h5>课程</h5><ul><li><a href="#course">数据分析</a></li><li><a href="#course">全栈开发</a></li><li><a href="#course">雅思</a></li><li><a href="#course">考研</a></li></ul></div>
+      <div><h5>关于</h5><ul><li><a href="#method">教学理念</a></li><li><a href="#teacher">师资团队</a></li><li><a href="#">校区地址</a></li><li><a href="#">加入我们</a></li></ul></div>
+      <div><h5>联系</h5><ul><li>400-000-0000</li><li>hello@example.com</li><li>杭州市西湖区文三路 000 号</li></ul></div>
+    </div>
+    <div class="fc"><span>© 2026 拾光教育科技有限公司　浙 ICP 备 00000000 号</span><span>本页为演示模板 · 培训效果因人而异</span></div>
+  </div>
+</footer>
+
+<script>
+  const hd=document.getElementById('hd');
+  addEventListener('scroll',()=>hd.classList.toggle('sc',scrollY>16));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4*70)+'ms';io.observe(el)});
+</script>
+</body>
+</html>

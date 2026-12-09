@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>衡正律师事务所 · 商事争议与公司法律服务</title>
+<style>
+  :root{
+    --bg:#111110; --bg-2:#171614; --paper:#f5f2ea; --ink:#1a1917;
+    --gold:#c8a86a; --gold-2:#a8894c; --dim:#8d8a80; --line:rgba(200,168,106,.22);
+    --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",serif;
+    --sans:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:#dedbd2;font-family:var(--sans);line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 34px}
+  .serif{font-family:var(--serif)}
+
+  header{position:fixed;top:0;left:0;right:0;z-index:60;transition:.4s}
+  header.on{background:rgba(17,17,16,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:88px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .seal{width:40px;height:40px;border:1px solid var(--gold);display:grid;place-items:center;font-family:var(--serif);font-size:17px;color:var(--gold);letter-spacing:-2px}
+  .brand b{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:.14em;color:#efece3}
+  .brand small{display:block;font-size:8.5px;letter-spacing:.32em;color:var(--dim);margin-top:2px}
+  .nav-l{display:flex;gap:38px;font-size:12.5px;letter-spacing:.1em;color:#b5b1a6}
+  .nav-l a{position:relative;padding-bottom:4px}
+  .nav-l a:after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--gold);transition:.3s}
+  .nav-l a:hover{color:var(--gold)}
+  .nav-l a:hover:after{width:100%}
+  .tel{font-size:12px;letter-spacing:.08em;color:var(--gold);border:1px solid var(--line);padding:9px 18px;transition:.3s}
+  .tel:hover{background:var(--gold);color:#111}
+  .bg-menu{display:none}
+
+  /* HERO */
+  .hero{min-height:100vh;display:flex;align-items:center;padding:120px 0 70px;position:relative;overflow:hidden}
+  .hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 78% 38%,rgba(200,168,106,.09),transparent 70%)}
+  .hero:after{content:"";position:absolute;right:-6%;top:50%;width:620px;height:620px;border:1px solid rgba(200,168,106,.12);border-radius:50%;transform:translateY(-50%)}
+  .hero .wrap{position:relative;z-index:2;width:100%}
+  .est{display:flex;align-items:center;gap:18px;font-size:10.5px;letter-spacing:.3em;color:var(--gold);margin-bottom:34px}
+  .est:before{content:"";width:46px;height:1px;background:var(--gold)}
+  h1{font-family:var(--serif);font-size:clamp(38px,6.2vw,84px);line-height:1.14;letter-spacing:.01em;font-weight:500;color:#f4f1e8;max-width:900px}
+  h1 em{font-style:normal;color:var(--gold);display:inline-block}
+  .hero-sub{max-width:520px;margin-top:34px;font-size:14.5px;line-height:2;color:#a8a49a}
+  .hero-act{display:flex;gap:34px;margin-top:52px;align-items:center;flex-wrap:wrap}
+  .link-a{font-size:12.5px;letter-spacing:.14em;color:#f0ede4;border-bottom:1px solid var(--gold);padding-bottom:6px;display:inline-flex;gap:10px;align-items:center;transition:.3s}
+  .link-a:hover{color:var(--gold);gap:16px}
+  .hero-meta{display:flex;gap:60px;margin-top:80px;padding-top:30px;border-top:1px solid var(--line);flex-wrap:wrap}
+  .hm b{font-family:var(--serif);font-size:30px;color:#efece3;font-weight:500}
+  .hm b i{font-style:normal;font-size:13px;color:var(--gold);margin-left:3px}
+  .hm span{display:block;font-size:10.5px;letter-spacing:.16em;color:var(--dim);margin-top:6px}
+  .vert{position:absolute;right:34px;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;font-size:10px;letter-spacing:.42em;color:rgba(200,168,106,.5);z-index:3}
+
+  /* MARQUEE STRIP */
+  .strip{border-block:1px solid var(--line);padding:16px 0;overflow:hidden;background:var(--bg-2)}
+  .strip .t{display:flex;gap:64px;width:max-content;animation:mv 40s linear infinite}
+  @keyframes mv{to{transform:translateX(-50%)}}
+  .strip span{font-family:var(--serif);font-size:15px;letter-spacing:.2em;color:#6b685f;white-space:nowrap}
+  .strip span b{color:var(--gold);font-weight:500}
+
+  section{padding:110px 0}
+  .sh{display:grid;grid-template-columns:200px 1fr;gap:40px;margin-bottom:64px;align-items:end}
+  .sh .no{font-family:var(--serif);font-size:12px;letter-spacing:.24em;color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:14px}
+  .sh h2{font-family:var(--serif);font-size:clamp(28px,3.6vw,46px);font-weight:500;line-height:1.3;color:#f2efe6;letter-spacing:.02em}
+  .sh p{color:var(--dim);font-size:13.5px;margin-top:16px;max-width:560px}
+
+  /* PRACTICE */
+  .prac{border-top:1px solid var(--line)}
+  .p-item{display:grid;grid-template-columns:80px 1fr 300px 60px;gap:26px;align-items:center;padding:34px 0;border-bottom:1px solid var(--line);transition:.35s;position:relative;cursor:pointer}
+  .p-item:before{content:"";position:absolute;left:-34px;right:-34px;top:0;bottom:0;background:rgba(200,168,106,.05);opacity:0;transition:.35s}
+  .p-item:hover:before{opacity:1}
+  .p-item:hover .pn{color:var(--gold)}
+  .p-item:hover .pa{transform:translateX(6px);color:var(--gold)}
+  .pn{font-family:var(--serif);font-size:12px;color:#5f5c54;transition:.3s;letter-spacing:.1em}
+  .pt{font-family:var(--serif);font-size:clamp(20px,2.4vw,27px);color:#eeeae1;font-weight:500;letter-spacing:.04em}
+  .pt small{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.2em;color:#6e6b62;margin-top:7px}
+  .pd{font-size:12.5px;color:var(--dim);line-height:1.9}
+  .pa{font-size:18px;color:#5f5c54;transition:.3s;text-align:right}
+
+  /* TEAM */
+  .team{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+  .tm{border:1px solid var(--line);padding:0 0 24px;transition:.35s;background:linear-gradient(180deg,rgba(23,22,20,.6),transparent)}
+  .tm:hover{border-color:rgba(200,168,106,.5);transform:translateY(-4px)}
+  .por{aspect-ratio:4/4.6;position:relative;overflow:hidden;background:linear-gradient(160deg,#241f18,#141311);display:grid;place-items:center}
+  .por svg{width:82%;height:82%;opacity:.55}
+  .por .ini{position:absolute;bottom:14px;right:16px;font-family:var(--serif);font-size:11px;letter-spacing:.2em;color:var(--gold)}
+  .tm-info{padding:22px 22px 0}
+  .tm-info h4{font-family:var(--serif);font-size:17px;font-weight:500;color:#f0ece2;letter-spacing:.08em}
+  .tm-info .role{font-size:10.5px;letter-spacing:.14em;color:var(--gold);margin-top:6px}
+  .tm-info p{font-size:11.5px;color:var(--dim);margin-top:12px;line-height:1.8}
+
+  /* NUMBERS / AWARDS */
+  .awards{background:var(--bg-2);border-block:1px solid var(--line)}
+  .aw-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:70px}
+  .aw-nums{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+  .aw-n{background:var(--bg-2);padding:34px 28px}
+  .aw-n b{font-family:var(--serif);font-size:42px;color:#f0ece2;font-weight:500;line-height:1;display:block}
+  .aw-n b i{font-style:normal;font-size:15px;color:var(--gold)}
+  .aw-n span{font-size:11px;letter-spacing:.14em;color:var(--dim);display:block;margin-top:10px}
+  .aw-list{list-style:none;display:grid;gap:0}
+  .aw-list li{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:18px 0;border-bottom:1px solid var(--line);font-size:13px;color:#c3bfb4;align-items:baseline}
+  .aw-list li b{font-family:var(--serif);font-size:11px;color:var(--gold);letter-spacing:.08em}
+
+  /* QUOTE */
+  .quote{text-align:center;padding:120px 0;position:relative}
+  .quote:before{content:"“";font-family:var(--serif);font-size:170px;color:rgba(200,168,106,.15);position:absolute;top:50px;left:50%;transform:translateX(-50%);line-height:1}
+  blockquote{font-family:var(--serif);font-size:clamp(21px,2.7vw,34px);line-height:1.7;color:#f2eee5;max-width:880px;margin:0 auto;position:relative;z-index:2;letter-spacing:.02em}
+  cite{display:block;margin-top:32px;font-size:11px;letter-spacing:.24em;color:var(--gold);font-style:normal}
+
+  /* CONTACT */
+  .ct{background:linear-gradient(180deg,#111110,#191713)}
+  .ct-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:80px}
+  .ct-info h2{font-family:var(--serif);font-size:clamp(26px,3.2vw,40px);font-weight:500;line-height:1.35;color:#f2efe6}
+  .ct-rows{margin-top:44px;display:grid;gap:28px;font-size:13px}
+  .ct-r{border-left:1px solid var(--gold);padding-left:18px}
+  .ct-r span{display:block;font-size:10px;letter-spacing:.22em;color:var(--dim);margin-bottom:6px}
+  .ct-r b{font-family:var(--serif);font-size:17px;color:#e8e4da;font-weight:400;letter-spacing:.04em}
+  form{display:grid;gap:22px}
+  .fl{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .f label{display:block;font-size:10px;letter-spacing:.18em;color:var(--dim);margin-bottom:9px}
+  .f input,.f select,.f textarea{width:100%;background:transparent;border:none;border-bottom:1px solid rgba(200,168,106,.25);padding:9px 0;color:#ece8de;font-size:14px;font-family:var(--serif);outline:none;transition:.3s}
+  .f input:focus,.f select:focus,.f textarea:focus{border-bottom-color:var(--gold)}
+  .f select option{background:#171614}
+  .f textarea{min-height:80px;resize:vertical}
+  .full{grid-column:1/-1}
+  .sub-btn{margin-top:8px;justify-self:start;background:transparent;border:1px solid var(--gold);color:var(--gold);padding:15px 44px;font-size:12px;letter-spacing:.2em;cursor:pointer;transition:.35s;font-family:var(--sans)}
+  .sub-btn:hover{background:var(--gold);color:#111}
+  .ok{display:none;font-size:12px;color:var(--gold);letter-spacing:.1em}
+  .disc{font-size:10.5px;color:#5d5a52;line-height:1.8;margin-top:6px}
+
+  footer{border-top:1px solid var(--line);padding:50px 0 26px;background:#0c0c0b}
+  .ft{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-start}
+  .ft nav{display:flex;gap:34px;height:auto;font-size:11.5px;color:#7c796f;letter-spacing:.08em;flex-wrap:wrap}
+  .ft nav a:hover{color:var(--gold)}
+  .fc{margin-top:34px;padding-top:22px;border-top:1px solid rgba(255,255,255,.05);font-size:10px;color:#55524b;letter-spacing:.1em;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+  .rv{opacity:0;transform:translateY(26px);transition:.9s cubic-bezier(.2,.7,.3,1)}
+  .rv.in{opacity:1;transform:none}
+
+  @media(max-width:980px){
+    .hero{min-height:auto;padding:140px 0 80px}
+    .vert{display:none}
+    .sh{grid-template-columns:1fr;gap:18px}
+    .p-item{grid-template-columns:52px 1fr 40px;gap:14px}
+    .pd{display:none}
+    .team{grid-template-columns:1fr 1fr}
+    .aw-grid,.ct-grid{grid-template-columns:1fr;gap:48px}
+  }
+  @media(max-width:720px){
+    .nav-l,.tel{display:none}
+    .bg-menu{display:flex;flex-direction:column;gap:5px;cursor:pointer}
+    .bg-menu span{width:24px;height:1.5px;background:var(--gold)}
+    .nav-l.open{display:flex;position:absolute;top:88px;left:0;right:0;background:#111110;flex-direction:column;gap:0;padding:10px 34px 24px;border-bottom:1px solid var(--line)}
+    .nav-l.open a{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+    section{padding:76px 0}
+    .hero-meta{gap:32px;margin-top:56px}
+    .team{grid-template-columns:1fr}
+    .fl{grid-template-columns:1fr}
+    .aw-nums{grid-template-columns:1fr}
+    blockquote{font-size:20px}
+  }
+</style>
+</head>
+<body>
+
+<header id="hd">
+  <nav class="wrap">
+    <a class="brand" href="#">
+      <div class="seal">衡正</div>
+      <div><b>衡正律师事务所</b><small>HENG ZHENG LAW FIRM</small></div>
+    </a>
+    <div class="nav-l" id="nl">
+      <a href="#practice">业务领域</a>
+      <a href="#team">专业团队</a>
+      <a href="#awards">荣誉与业绩</a>
+      <a href="#contact">联系咨询</a>
+    </div>
+    <a class="tel" href="tel:4000000000">预约咨询 400-000-0000</a>
+    <div class="bg-menu" onclick="document.getElementById('nl').classList.toggle('open')"><span></span><span></span><span></span></div>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="est">EST. 2004 · BEIJING / SHANGHAI / SHENZHEN</div>
+    <h1>以专业与审慎<br>守护每一份<em>商业信任</em></h1>
+    <p class="hero-sub">衡正专注于商事争议解决、公司治理与资本市场法律服务。二十余年，我们代理的每一件案子，都以“可执行、可落地、可交代”为标准。</p>
+    <div class="hero-act">
+      <a class="link-a" href="#practice">查看业务领域 <span>→</span></a>
+      <a class="link-a" href="#contact">预约首次咨询 <span>→</span></a>
+    </div>
+    <div class="hero-meta">
+      <div class="hm"><b>20<i>年</i></b><span>执业积淀</span></div>
+      <div class="hm"><b>1,200<i>+</i></b><span>商事案件</span></div>
+      <div class="hm"><b>86<i>%</i></b><span>争议胜诉率</span></div>
+      <div class="hm"><b>42</b><span>执业律师</span></div>
+    </div>
+  </div>
+  <div class="vert">LAW · PRUDENCE · INTEGRITY · 2004</div>
+</div>
+
+<div class="strip">
+  <div class="t" id="st"></div>
+</div>
+
+<section id="practice">
+  <div class="wrap">
+    <div class="sh rv">
+      <div class="no">01 / PRACTICE</div>
+      <div>
+        <h2>我们只做<br>真正擅长的领域</h2>
+        <p>不在所有领域铺开，而是把六类商事法律事务做到可复制的高标准。</p>
+      </div>
+    </div>
+    <div class="prac">
+      <div class="p-item rv"><div class="pn">01</div><div class="pt">商事争议解决<small>LITIGATION & ARBITRATION</small></div><div class="pd">合同纠纷、股权争议、建设工程与买卖合同的诉讼与仲裁代理。</div><div class="pa">→</div></div>
+      <div class="p-item rv"><div class="pn">02</div><div class="pt">公司治理与合规<small>CORPORATE GOVERNANCE</small></div><div class="pd">股东协议、章程设计、董监高责任与内部合规体系搭建。</div><div class="pa">→</div></div>
+      <div class="p-item rv"><div class="pn">03</div><div class="pt">资本市场<small>CAPITAL MARKETS</small></div><div class="pd">IPO、再融资、并购重组与债券发行的法律尽职调查与意见书。</div><div class="pa">→</div></div>
+      <div class="p-item rv"><div class="pn">04</div><div class="pt">知识产权<small>INTELLECTUAL PROPERTY</small></div><div class="pd">商标专利布局、侵权诉讼、商业秘密保护与技术许可谈判。</div><div class="pa">→</div></div>
+      <div class="p-item rv"><div class="pn">05</div><div class="pt">劳动与人力资源<small>LABOR & EMPLOYMENT</small></div><div class="pd">劳动关系设计、竞业限制、裁员方案与劳动仲裁应对。</div><div class="pa">→</div></div>
+      <div class="p-item rv"><div class="pn">06</div><div class="pt">跨境与国际贸易<small>CROSS-BORDER TRADE</small></div><div class="pd">跨境合同、贸易合规、出口管制与涉外仲裁执行。</div><div class="pa">→</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="team" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh rv">
+      <div class="no">02 / TEAM</div>
+      <div><h2>办案的人，比名气更重要</h2><p>每个项目由合伙人亲自牵头，全程参与关键节点，不做“签约见合伙人、干活见实习生”。</p></div>
+    </div>
+    <div class="team">
+      <div class="tm rv">
+        <div class="por">
+          <svg viewBox="0 0 200 230"><circle cx="100" cy="78" r="34" fill="#3a3327"/><path d="M46 200c0-38 24-62 54-62s54 24 54 62" fill="#2d2820"/><rect x="88" y="108" width="24" height="20" fill="#3a3327"/></svg>
+          <span class="ini">H.Z.</span>
+        </div>
+        <div class="tm-info"><h4>周衡</h4><div class="role">创始合伙人 · 主任</div><p>商事争议解决。原某高级法院商事庭法官，执业 22 年。</p></div>
+      </div>
+      <div class="tm rv">
+        <div class="por">
+          <svg viewBox="0 0 200 230"><circle cx="100" cy="78" r="34" fill="#3a3327"/><path d="M46 200c0-38 24-62 54-62s54 24 54 62" fill="#2d2820"/><rect x="88" y="108" width="24" height="20" fill="#3a3327"/></svg>
+          <span class="ini">L.Y.</span>
+        </div>
+        <div class="tm-info"><h4>林一鸣</h4><div class="role">高级合伙人 · 资本市场</div><p>主导 30 余单 IPO 与并购项目，服务制造与消费行业。</p></div>
+      </div>
+      <div class="tm rv">
+        <div class="por">
+          <svg viewBox="0 0 200 230"><circle cx="100" cy="78" r="34" fill="#3a3327"/><path d="M46 200c0-38 24-62 54-62s54 24 54 62" fill="#2d2820"/><rect x="88" y="108" width="24" height="20" fill="#3a3327"/></svg>
+          <span class="ini">S.Q.</span>
+        </div>
+        <div class="tm-info"><h4>苏晴</h4><div class="role">合伙人 · 知识产权</div><p>理工与法律双重背景，专注技术类侵权与许可谈判。</p></div>
+      </div>
+      <div class="tm rv">
+        <div class="por">
+          <svg viewBox="0 0 200 230"><circle cx="100" cy="78" r="34" fill="#3a3327"/><path d="M46 200c0-38 24-62 54-62s54 24 54 62" fill="#2d2820"/><rect x="88" y="108" width="24" height="20" fill="#3a3327"/></svg>
+          <span class="ini">C.W.</span>
+        </div>
+        <div class="tm-info"><h4>陈维</h4><div class="role">合伙人 · 跨境贸易</div><p>曾驻新加坡办公室，处理多起涉外仲裁与裁决执行。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="awards" class="awards">
+  <div class="wrap aw-grid">
+    <div class="rv">
+      <div class="no" style="font-family:var(--serif);font-size:12px;letter-spacing:.24em;color:var(--gold);margin-bottom:26px">03 / TRACK RECORD</div>
+      <h2 class="serif" style="font-size:clamp(26px,3.2vw,42px);font-weight:500;line-height:1.35;color:#f2efe6">被客户反复选择，<br>是最真实的评价</h2>
+      <div class="aw-nums" style="margin-top:46px">
+        <div class="aw-n"><b>1,200<i>+</i></b><span>代理商事案件</span></div>
+        <div class="aw-n"><b>18<i>亿</i></b><span>累计挽回损失</span></div>
+        <div class="aw-n"><b>86<i>%</i></b><span>争议案件胜诉率</span></div>
+        <div class="aw-n"><b>93<i>%</i></b><span>客户续约率</span></div>
+      </div>
+    </div>
+    <div class="rv">
+      <div class="no" style="font-family:var(--serif);font-size:12px;letter-spacing:.24em;color:var(--gold);margin-bottom:26px">HONORS</div>
+      <ul class="aw-list">
+        <li><b>2025</b><span>《商法》年度杰出商事律所（争议解决）</span></li>
+        <li><b>2024</b><span>LEGALBAND 中国顶级律所榜单 · 公司合规</span></li>
+        <li><b>2023</b><span>全国优秀律师事务所</span></li>
+        <li><b>2022</b><span>ALB 中国十五佳成长律所</span></li>
+        <li><b>2021</b><span>省级律师行业先进基层党组织</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="quote">
+  <blockquote class="rv">律师的价值不在于把话说得多漂亮，<br>而在于让客户在关键时刻，<br>知道下一步该做什么。</blockquote>
+  <cite class="rv">周衡 · 创始合伙人</cite>
+</div>
+
+<section id="contact" class="ct">
+  <div class="wrap ct-grid">
+    <div class="ct-info rv">
+      <div style="font-family:var(--serif);font-size:11px;letter-spacing:.24em;color:var(--gold);margin-bottom:22px">04 / CONTACT</div>
+      <h2>把问题说清楚，<br>是解决它的第一步</h2>
+      <p style="color:var(--dim);font-size:13.5px;margin-top:18px;line-height:2">首次咨询 30 分钟内免费。我们会在接到需求后 4 小时内安排对应领域的律师与你沟通。</p>
+      <div class="ct-rows">
+        <div class="ct-r"><span>TEL</span><b>400-000-0000</b></div>
+        <div class="ct-r"><span>EMAIL</span><b>office@example.com</b></div>
+        <div class="ct-r"><span>ADDRESS</span><b>北京市朝阳区建国路 00 号 恒泰大厦 28 层</b></div>
+      </div>
+    </div>
+    <form class="rv" onsubmit="event.preventDefault();this.querySelector('.ok').style.display='block'">
+      <div class="fl">
+        <div class="f"><label>您的姓名</label><input required placeholder="先生 / 女士"></div>
+        <div class="f"><label>联系电话</label><input required placeholder="便于律师回电"></div>
+        <div class="f"><label>公司名称</label><input placeholder="选填"></div>
+        <div class="f"><label>事项类型</label>
+          <select><option>商事争议</option><option>公司治理</option><option>资本市场</option><option>知识产权</option><option>劳动人事</option><option>跨境贸易</option></select>
+        </div>
+      </div>
+      <div class="f full"><label>简要描述</label><textarea placeholder="请勿在表单中填写涉及商业秘密的敏感细节，正式委托后我们会签署保密协议。"></textarea></div>
+      <button class="sub-btn" type="submit">提交咨询 →</button>
+      <div class="ok">✓ 已收到，我们将在 4 小时内与你联系。（演示表单）</div>
+      <p class="disc">本页面为律师事务所网站演示模板，所载名称、数据与人员信息均为示例，不构成任何法律意见或委托关系。</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <a class="brand" href="#">
+        <div class="seal">衡正</div>
+        <div><b>衡正律师事务所</b><small>HENG ZHENG LAW FIRM</small></div>
+      </a>
+      <nav><a href="#practice">业务领域</a><a href="#team">专业团队</a><a href="#awards">荣誉业绩</a><a href="#contact">联系咨询</a><a href="#">隐私政策</a></nav>
+    </div>
+    <div class="fc"><span>© 2026 衡正律师事务所　京 ICP 备 00000000 号</span><span>本页为演示模板 · 不构成法律意见</span></div>
+  </div>
+</footer>
+
+<script>
+  const hd=document.getElementById('hd');
+  addEventListener('scroll',()=>hd.classList.toggle('on',scrollY>20));
+  const st=document.getElementById('st');
+  const words=['商事争议解决','公司治理','资本市场','知识产权','劳动人事','跨境贸易','合规体系','并购重组'];
+  st.innerHTML=words.map(w=>`<span><b>◆</b> ${w}</span>`).join('').repeat(2);
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+  document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4*80)+'ms';io.observe(el)});
+</script>
+</body>
+</html>

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>启衡资本 · 私募证券投资基金</title>
+<style>
+  :root{
+    --bg:#0c0c0c; --bg-2:#111111; --card:#161616; --gold:#d4af37; --gold-2:#b8942a;
+    --txt:#ece7dd; --dim:#9b968c; --line:rgba(212,175,55,.18);
+    --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",serif;
+    --sans:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;
+    --mono:"SFMono-Regular",Consolas,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--txt);font-family:var(--sans);line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 34px}
+  .serif{font-family:var(--serif)}
+  .mono{font-family:var(--mono)}
+
+  header{position:fixed;top:0;left:0;right:0;z-index:50;transition:.35s}
+  header.sc{background:rgba(12,12,12,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:84px}
+  .logo{display:flex;align-items:center;gap:13px}
+  .logo .mark{width:38px;height:38px;border:1px solid var(--gold);display:grid;place-items:center;font-family:var(--serif);color:var(--gold);font-size:16px;letter-spacing:-1px}
+  .logo b{font-family:var(--serif);font-size:18px;letter-spacing:.18em;color:#f0ebe0;font-weight:500}
+  .logo small{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.28em;color:var(--dim);margin-top:2px}
+  .nl{display:flex;gap:34px;font-size:13px;color:var(--dim)}
+  .nl a:hover{color:var(--gold)}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:12px 24px;font-size:13px;letter-spacing:.1em;font-weight:600;cursor:pointer;border:none;transition:.3s;font-family:var(--sans)}
+  .bg3{background:var(--gold);color:#0c0c0c}
+  .bg3:hover{background:#e5c55c;transform:translateY(-1px)}
+  .bo{border:1px solid rgba(212,175,55,.4);color:var(--gold);background:transparent}
+  .bo:hover{background:rgba(212,175,55,.1)}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+  .burger span{width:21px;height:1.4px;background:var(--gold)}
+
+  /* HERO */
+  .hero{padding:150px 0 0;position:relative;overflow:hidden}
+  .hero:before{content:"";position:absolute;left:-10%;bottom:-30%;width:900px;height:600px;background:radial-gradient(ellipse,rgba(212,175,55,.09),transparent 65%)}
+  .hg{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center;padding-bottom:66px}
+  .kick{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;color:var(--gold);border:1px solid rgba(212,175,55,.35);padding:7px 14px}
+  h1{font-family:var(--serif);font-size:clamp(34px,4.8vw,62px);line-height:1.22;letter-spacing:.01em;font-weight:500;margin-top:26px;color:#f5f1e8}
+  h1 em{font-style:normal;color:var(--gold)}
+  .hsub{margin-top:22px;font-size:14.5px;color:var(--dim);max-width:430px;line-height:1.95}
+  .hact{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+  .disc-h{margin-top:26px;font-size:11px;color:#6b675e;line-height:1.7;max-width:430px;border-left:1px solid rgba(212,175,55,.3);padding-left:14px}
+
+  .chartbox{border:1px solid var(--line);border-radius:14px;background:linear-gradient(170deg,#141414,#0e0e0e);padding:26px 24px 20px;position:relative;overflow:hidden}
+  .chartbox .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+  .chartbox .top b{font-family:var(--serif);font-size:22px;color:var(--gold);letter-spacing:.02em}
+  .chartbox .top span{font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:.14em}
+  .chartbox .chg{font-size:11.5px;color:var(--dim);margin-bottom:18px}
+  .chartbox .chg b{color:var(--gold);font-family:var(--serif);font-size:15px}
+  .cline{width:100%;height:220px;display:block}
+  .cbars{display:flex;gap:5px;align-items:flex-end;height:54px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(212,175,55,.12)}
+  .cbars i{flex:1;background:rgba(212,175,55,.24);display:block}
+  .cbars i:nth-child(3n){background:rgba(212,175,55,.12)}
+  .cfoot{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;color:#6b675e;margin-top:12px;letter-spacing:.1em}
+
+  /* NUMBERS */
+  .nbar{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(17,17,17,.6)}
+  .nbar .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+  .ni{padding:30px 0;text-align:center;border-right:1px solid rgba(212,175,55,.12)}
+  .ni:last-child{border-right:none}
+  .ni b{font-family:var(--serif);font-size:31px;color:#f0ece1;font-weight:500;letter-spacing:.01em;display:block;line-height:1.1}
+  .ni b i{font-style:normal;font-size:13px;color:var(--gold)}
+  .ni span{display:block;font-size:10.5px;color:var(--dim);margin-top:8px;letter-spacing:.1em}
+
+  section{padding:104px 0}
+  .sh{max-width:640px;margin-bottom:56px}
+  .stag{font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;color:var(--gold);display:block;margin-bottom:16px}
+  h2{font-family:var(--serif);font-size:clamp(26px,3.5vw,42px);line-height:1.28;font-weight:500;color:#f2eee4;letter-spacing:.01em}
+  .sdesc{margin-top:16px;color:var(--dim);font-size:14px;line-height:1.9}
+
+  /* STRATEGY */
+  .strats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .st{border:1px solid var(--line);background:linear-gradient(175deg,#141414,#101010);padding:34px 28px;position:relative;overflow:hidden;transition:.35s}
+  .st:hover{border-color:rgba(212,175,55,.4);transform:translateY(-4px)}
+  .st:before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.5),transparent);opacity:0;transition:.4s}
+  .st:hover:before{opacity:1}
+  .st .no{font-family:var(--mono);font-size:10.5px;color:var(--gold);letter-spacing:.14em}
+  .st h3{font-family:var(--serif);font-size:21px;font-weight:500;margin:16px 0 12px;color:#f0ece1}
+  .st p{font-size:13px;color:var(--dim);line-height:1.9}
+  .st .kv{display:flex;gap:30px;margin-top:24px;padding-top:20px;border-top:1px solid rgba(212,175,55,.12)}
+  .st .kv div b{font-family:var(--serif);font-size:17px;color:var(--gold);display:block}
+  .st .kv div span{font-size:10px;color:var(--dim);letter-spacing:.08em}
+
+  /* PHILOSOPHY */
+  .phil{background:var(--bg-2);border-block:1px solid var(--line);text-align:center;position:relative;overflow:hidden}
+  .phil:before{content:"“";font-family:var(--serif);font-size:200px;color:rgba(212,175,55,.1);position:absolute;top:20px;left:50%;transform:translateX(-50%);line-height:1}
+  .phil .wrap{position:relative;z-index:2;max-width:880px;margin:0 auto}
+  .phil blockquote{font-family:var(--serif);font-size:clamp(21px,2.8vw,34px);line-height:1.7;color:#f4f0e6;letter-spacing:.01em}
+  .phil cite{display:block;margin-top:34px;font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:var(--gold);font-style:normal}
+
+  /* TEAM */
+  .team{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .tm{border:1px solid var(--line);padding:30px 26px;background:rgba(22,22,22,.6);transition:.3s}
+  .tm:hover{border-color:rgba(212,175,55,.4)}
+  .tm .nm{font-family:var(--serif);font-size:19px;color:#f0ece1}
+  .tm .rl{font-size:10.5px;color:var(--gold);letter-spacing:.14em;margin-top:4px}
+  .tm p{font-size:12.5px;color:var(--dim);margin-top:14px;line-height:1.85}
+  .tm .bio{display:grid;gap:7px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(212,175,55,.12);font-family:var(--mono);font-size:10px;color:#7a766c}
+
+  /* COMPLIANCE */
+  .comp{background:var(--bg-2);border-block:1px solid var(--line)}
+  .comp-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  .comp-list{display:grid;gap:0;border-top:1px solid rgba(212,175,55,.14)}
+  .comp-i{display:grid;grid-template-columns:120px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid rgba(212,175,55,.14);font-size:13px;color:#c9c3b6;align-items:baseline}
+  .comp-i b{font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:.1em}
+
+  /* CONTACT */
+  .cta{padding:0 0 100px}
+  .ctag{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;border:1px solid rgba(212,175,55,.3);border-radius:20px;padding:64px;background:linear-gradient(150deg,#141414,#0e0e0e);position:relative;overflow:hidden}
+  .ctag:before{content:"";position:absolute;right:-120px;top:-120px;width:380px;height:380px;border:1px solid rgba(212,175,55,.15);border-radius:50%}
+  .ctag:after{content:"";position:absolute;right:-60px;top:-60px;width:280px;height:280px;border:1px solid rgba(212,175,55,.08);border-radius:50%}
+  .ctag h2{font-size:clamp(24px,3vw,36px)}
+  .cinfo{margin-top:36px;display:grid;gap:15px;font-size:13px;color:var(--dim)}
+  .cinfo div{display:flex;gap:13px}
+  .cinfo b{font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:.16em;width:90px;flex:0 0 auto;padding-top:3px}
+  .qform{background:#fff;color:#1a1a1a;border-radius:16px;padding:34px;position:relative;z-index:3}
+  .qform h3{font-family:var(--serif);font-size:17px;color:#0c0c0c}
+  .qform .hint{font-size:12px;color:#777;margin:4px 0 18px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .f{margin-bottom:12px}
+  .f label{display:block;font-size:11px;color:#666;margin-bottom:6px}
+  .f input,.f select{width:100%;border:1px solid #ddd;border-radius:8px;padding:11px 13px;font-size:13.5px;font-family:var(--sans);color:#1a1a1a;outline:none;background:#fbfaf8}
+  .f input:focus,.f select:focus{border-color:var(--gold-2);box-shadow:0 0 0 3px rgba(212,175,55,.15)}
+  .qform .bg3{width:100%;justify-content:center;padding:13px;margin-top:6px;color:#0c0c0c}
+  .ok{display:none;margin-top:12px;font-size:12px;color:#0b6b2c;background:#e8f5e9;padding:10px 13px;border-radius:8px}
+  .qform .note{font-size:10px;color:#999;margin-top:10px;line-height:1.7}
+
+  footer{background:#080808;border-top:1px solid rgba(212,175,55,.14);padding:52px 0 26px}
+  .fg{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;padding-bottom:38px}
+  footer h5{color:#ece7dd;font-family:var(--serif);font-size:13px;margin-bottom:14px;font-weight:500;letter-spacing:.06em}
+  footer ul{list-style:none;display:grid;gap:9px;font-size:12.5px;color:var(--dim)}
+  footer a:hover{color:var(--gold)}
+  .risk{border:1px solid rgba(212,175,55,.2);border-radius:10px;padding:18px 22px;font-size:11.5px;color:#8a857b;line-height:1.9;background:rgba(212,175,55,.03)}
+  .fc{border-top:1px solid rgba(255,255,255,.06);margin-top:26px;padding-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:9.5px;color:#5c5952;letter-spacing:.08em}
+
+  .rv{opacity:0;transform:translateY(26px);transition:.9s cubic-bezier(.2,.7,.3,1)}
+  .rv.in{opacity:1;transform:none}
+
+  @media(max-width:1000px){
+    .hg,.comp-grid,.ctag{grid-template-columns:1fr;gap:44px}
+    .strats,.team{grid-template-columns:1fr}
+    .nbar .wrap{grid-template-columns:1fr 1fr}
+    .ni{border-bottom:1px solid rgba(212,175,55,.12)}
+    .ni:nth-child(2){border-right:none}
+    .fg{grid-template-columns:1fr 1fr}
+    .ctag{padding:40px 26px}
+  }
+  @media(max-width:720px){
+    .nl{display:none}
+    .burger{display:flex}
+    .nl.open{display:flex;position:absolute;top:84px;left:0;right:0;background:#0c0c0c;flex-direction:column;gap:0;padding:6px 34px 18px;border-bottom:1px solid var(--line)}
+    .nl.open a{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+    nav>.btn{display:none}
+    .hero{padding-top:118px}
+    section{padding:70px 0}
+    .row2,.nbar .wrap,.fg{grid-template-columns:1fr}
+    .ni{border-right:none}
+    .comp-i{grid-template-columns:1fr;gap:6px}
+  }
+</style>
+</head>
+<body>
+
+<header id="hd">
+  <nav class="wrap">
+    <a class="logo" href="#"><div class="mark">启衡</div><div><b>启衡资本</b><small>QIHENG CAPITAL</small></div></a>
+    <div class="nl" id="nl">
+      <a href="#strat">投资策略</a>
+      <a href="#team">投资团队</a>
+      <a href="#comp">合规披露</a>
+      <a href="#cta4">合格投资者登记</a>
+    </div>
+    <button class="btn bo" onclick="document.getElementById('cta4').scrollIntoView({behavior:'smooth'})">投资者入口</button>
+    <div class="burger" onclick="document.getElementById('nl').classList.toggle('open')"><span></span><span></span><span></span></div>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="wrap hg">
+    <div>
+      <span class="kick">CHINA SECURITIES FUND · SINCE 2014</span>
+      <h1>在大多数人<br>转身的时候，<em>留下来</em></h1>
+      <p class="hsub">启衡资本是一家专注 A 股与港股的私募证券投资基金管理人。我们不追热点、不加杠杆做趋势，只在自己的能力圈里做深研与定价。</p>
+      <div class="hact">
+        <button class="btn bg3" onclick="document.getElementById('cta4').scrollIntoView({behavior:'smooth'})">合格投资者登记 →</button>
+        <a class="btn bo" href="#strat">了解我们的策略</a>
+      </div>
+      <p class="disc-h">本页所有业绩与数据均为演示示例，不构成任何投资建议。私募基金仅面向合格投资者，投资有风险，入市需谨慎。</p>
+    </div>
+    <div class="chartbox rv">
+      <div class="top"><b>启衡精选一期</b><span>NET NAVIGATION</span></div>
+      <div class="chg">累计收益（成立以来）<b>+312.6%</b>　同期沪深300 +86.4%</div>
+      <svg class="cline" viewBox="0 0 500 220" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="area2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4af37" stop-opacity=".22"/><stop offset="1" stop-color="#d4af37" stop-opacity="0"/></linearGradient>
+        </defs>
+        <g stroke="rgba(212,175,55,.1)" stroke-width="1">
+          <line x1="0" y1="44" x2="500" y2="44"/><line x1="0" y1="88" x2="500" y2="88"/><line x1="0" y1="132" x2="500" y2="132"/><line x1="0" y1="176" x2="500" y2="176"/>
+        </g>
+        <path d="M0 180 L40 172 L80 176 L120 150 L160 156 L200 120 L240 128 L280 96 L320 104 L360 66 L400 52 L440 30 L500 14 L500 220 L0 220 Z" fill="url(#area2)"/>
+        <path d="M0 180 L40 172 L80 176 L120 150 L160 156 L200 120 L240 128 L280 96 L320 104 L360 66 L400 52 L440 30 L500 14" fill="none" stroke="#d4af37" stroke-width="2.2"/>
+        <path d="M0 190 L60 188 L120 184 L180 172 L240 168 L300 150 L360 140 L420 132 L500 120" fill="none" stroke="rgba(155,150,140,.4)" stroke-width="1.4" stroke-dasharray="4 6"/>
+        <g fill="#d4af37"><circle cx="500" cy="14" r="3.4"/></g>
+      </svg>
+      <div class="cbars"><i style="height:30%"></i><i style="height:45%"></i><i style="height:38%"></i><i style="height:60%"></i><i style="height:72%"></i><i style="height:58%"></i><i style="height:80%"></i><i style="height:66%"></i><i style="height:90%"></i><i style="height:100%"></i></div>
+      <div class="cfoot"><span>QIHENG FUND I · DEMO DATA</span><span>2014 – 2026</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="nbar">
+  <div class="wrap">
+    <div class="ni"><b>42<i>亿</i></b><span>管理规模（元）</span></div>
+    <div class="ni"><b>12<i>年</i></b><span>成立以来</span></div>
+    <div class="ni"><b>6<i>只</i></b><span>存续产品</span></div>
+    <div class="ni"><b>8,600<i>+</i></b><span>合格投资者</span></div>
+  </div>
+</div>
+
+<section id="strat">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="stag">STRATEGY / 投资策略</span>
+      <h2>三条产品线，<br>对应三种耐心</h2>
+      <p class="sdesc">策略容量有上限，到规模就封盘，是我们对老持有人的基本责任。</p>
+    </div>
+    <div class="strats">
+      <div class="st rv">
+        <span class="no">01 / EQUITY</span>
+        <h3>启衡精选（主观多头）</h3>
+        <p>深度研究驱动的长线持仓，年度换手低于 150%。聚焦消费、制造业升级与公用事业，单票上限 15%。</p>
+        <div class="kv"><div><b>12 年</b><span>存续期</span></div><div><b>1.7 亿</b><span>策略容量</span></div></div>
+      </div>
+      <div class="st rv">
+        <span class="no">02 / MARKET-NEUTRAL</span>
+        <h3>启衡对冲（市场中性）</h3>
+        <p>多因子选股叠加股指对冲，剥离市场方向，追求与牛熊无关的绝对收益，回撤目标 3% 以内。</p>
+        <div class="kv"><div><b>3.2%</b><span>目标回撤</span></div><div><b>6 亿</b><span>策略容量</span></div></div>
+      </div>
+      <div class="st rv">
+        <span class="no">03 / BOND+</span>
+        <h3>启衡固收增强</h3>
+        <p>以利率债与高等级信用债打底，可转债与打新增强，适合低波动偏好的资金。</p>
+        <div class="kv"><div><b>AA+</b><span>持仓下限</span></div><div><b>25 亿</b><span>策略容量</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="phil">
+  <div class="wrap">
+    <blockquote class="rv">真正区分管理人的，不是牛市里涨得多快，<br>而是熊市里他还剩下多少筹码与耐心。</blockquote>
+    <cite class="rv">投资理念 · 启衡资本投委会</cite>
+  </div>
+</section>
+
+<section id="team">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="stag">TEAM / 投资团队</span>
+      <h2>研究是唯一的护城河</h2>
+      <p class="sdesc">团队 14 人，其中研究员 9 人，覆盖 6 大行业组；基金经理均自跟投旗下产品。</p>
+    </div>
+    <div class="team">
+      <div class="tm rv">
+        <div class="nm">沈启衡</div><div class="rl">创始人 · 投委会主席</div>
+        <p>21 年 A 股投资经验，曾任大型公募基金权益部总监，管理规模峰值 120 亿元。</p>
+        <div class="bio"><span>RESEARCH · 消费 / 制造</span><span>自跟投 · 6,000 万元</span></div>
+      </div>
+      <div class="tm rv">
+        <div class="nm">周衡之</div><div class="rl">合伙人 · 量化负责人</div>
+        <p>物理学博士，负责多因子模型与风控系统，曾在对冲基金任量化主管 9 年。</p>
+        <div class="bio"><span>RESEARCH · 因子 / 风控</span><span>自跟投 · 2,000 万元</span></div>
+      </div>
+      <div class="tm rv">
+        <div class="nm">崔一苇</div><div class="rl">合伙人 · 固收负责人</div>
+        <p>曾任股份制银行金融市场部投资经理，管理债券组合规模超 80 亿元。</p>
+        <div class="bio"><span>RESEARCH · 利率 / 信用</span><span>自跟投 · 1,500 万元</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="comp" class="comp">
+  <div class="wrap comp-grid">
+    <div class="rv">
+      <span class="stag">DISCLOSURE / 合规披露</span>
+      <h2>把丑话说在前面</h2>
+      <p class="sdesc" style="margin-top:14px">私募基金面向合格投资者。我们只在备案信息允许的渠道展示历史业绩，并且坚持展示完整区间——包括回撤最大的那几个月。</p>
+      <div class="risk" style="margin-top:30px">
+        投资者适当性提示：私募证券投资基金风险等级为中高（R4）至高（R5）。过往业绩不代表未来表现，基金净值可能发生重大回撤甚至本金损失。请完整阅读基金合同、风险揭示书，确认自身风险承受能力后再做决定。本演示页面不构成任何推介材料。
+      </div>
+    </div>
+    <div class="rv">
+      <div class="comp-list">
+        <div class="comp-i"><b>AMAC</b><span>中国基金业协会登记私募基金管理人（登记编号：P0000000，示例）</span></div>
+        <div class="comp-i"><b>CUSTODIAN</b><span>基金托管人：某股份制商业银行（示例）</span></div>
+        <div class="comp-i"><b>AUDIT</b><span>年度审计：某会计师事务所（示例）</span></div>
+        <div class="comp-i"><b>FEE</b><span>管理费 1.5%/年 · 业绩报酬 20%（高水位法计提）</span></div>
+        <div class="comp-i"><b>LOCK-UP</b><span>锁定期 6 个月，此后每月开放赎回</span></div>
+        <div class="comp-i"><b>DATA</b><span>净值每周通过托管复核后向持有人披露</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta" id="cta4">
+  <div class="wrap">
+    <div class="ctag rv">
+      <div style="position:relative;z-index:3">
+        <span class="stag">INVESTOR ACCESS / 投资者入口</span>
+        <h2>先确认你是合格投资者，<br>再谈产品</h2>
+        <div class="cinfo">
+          <div><b>QUALIFY</b><span>金融资产不低于 300 万元，或近三年年均收入不低于 50 万元</span></div>
+          <div><b>MINIMUM</b><span>单只产品认购起点 100 万元（示例）</span></div>
+          <div><b>PROCESS</b><span>登记 → 风险测评 → 合格投资者认证 → 预约路演</span></div>
+          <div><b>TEL</b><span>400-000-0000（工作日 9:00–18:00）</span></div>
+          <div><b>EMAIL</b><span>ir@example.com</span></div>
+        </div>
+      </div>
+      <form class="qform" onsubmit="event.preventDefault();this.querySelector('.ok').style.display='block'">
+        <h3>合格投资者登记</h3>
+        <p class="hint">提交后由投资者关系专员联系，完成认证后方可获取产品材料。</p>
+        <div class="row2">
+          <div class="f"><label>姓名</label><input required placeholder="与身份证一致"></div>
+          <div class="f"><label>手机号</label><input required placeholder="用于身份核验"></div>
+        </div>
+        <div class="row2">
+          <div class="f"><label>金融资产规模</label><select><option>300–500 万</option><option>500–1000 万</option><option>1000 万以上</option></select></div>
+          <div class="f"><label>关注产品线</label><select><option>主观多头</option><option>市场中性</option><option>固收增强</option><option>全部了解</option></select></div>
+        </div>
+        <div class="f"><label>投资经验（年）</label><input type="number" placeholder="例如 5"></div>
+        <button class="btn bg3" type="submit">提交登记 →</button>
+        <div class="ok">✓ 已提交，专员将在 1 个工作日内联系你完成认证。（演示表单）</div>
+        <p class="note">本页面为私募基金网站演示模板，全部机构、业绩与登记信息均为示例，不构成投资推介。私募基金不得向不特定公众宣传，请在完成合格投资者认证后获取正式材料。</p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div>
+        <a class="logo" href="#"><div class="mark">启衡</div><div><b>启衡资本</b><small>QIHENG CAPITAL</small></div></a>
+        <p style="margin-top:14px;font-size:12px;color:var(--dim);max-width:270px;line-height:1.8">专注 A 股与港股的私募证券投资基金管理人。研究驱动，容量封盘，长期陪伴。</p>
+      </div>
+      <div><h5>产品</h5><ul><li><a href="#strat">启衡精选</a></li><li><a href="#strat">启衡对冲</a></li><li><a href="#strat">固收增强</a></li><li><a href="#cta4">投资者登记</a></li></ul></div>
+      <div><h5>公司</h5><ul><li><a href="#team">投资团队</a></li><li><a href="#comp">合规披露</a></li><li><a href="#">重要声明</a></li><li><a href="#">联系我们</a></li></ul></div>
+      <div><h5>联系</h5><ul><li>400-000-0000</li><li>ir@example.com</li><li>上海市浦东新区陆家嘴环路 000 号</li></ul></div>
+    </div>
+    <div class="risk" style="margin-top:0">
+      风险提示：基金过往业绩不预示其未来表现。市场有风险，投资须谨慎。本演示页面所有内容（包括但不限于机构名称、登记编号、业绩曲线与人员信息）均为虚构示例，仅用于展示网站结构，不构成任何投资建议、要约或推介。私募基金仅面向合格投资者，非合格投资者请勿继续。
+    </div>
+    <div class="fc"><span>© 2026 启衡私募基金管理有限公司（示例）　登记编号 P00000000（示例）</span><span>本页为演示模板 · 所有数据均为虚构</span></div>
+  </div>
+</footer>
+
+<script>
+  const hd=document.getElementById('hd');
+  addEventListener('scroll',()=>hd.classList.toggle('sc',scrollY>16));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+  document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4*80)+'ms';io.observe(el)});
+</script>
+</body>
+</html>
